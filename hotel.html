@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Deals and Info | HotBeds.ca</title>
+<meta name="description" content="Check room details, location highlights, and upfront all-in CAD pricing for Canadian hotels on HotBeds.ca. Coming spring 2027.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotbeds.ca">
+<meta property="og:title" content="Hotel Deals and Info | HotBeds.ca">
+<meta property="og:description" content="Check room details, location highlights, and upfront all-in CAD pricing for Canadian hotels on HotBeds.ca. Coming spring 2027.">
+<meta property="og:url" content="https://hotbeds.ca/hotel.html">
+<meta property="og:image" content="https://hotbeds.ca/logo-transparent-clean.png">
+<meta property="og:locale" content="en_CA">
+<link rel="canonical" href="https://hotbeds.ca/hotel.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/logo-transparent-clean.png">
+<meta name="theme-color" content="#0b1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Montserrat:wght@250..850&display=swap">
+<meta name="robots" content="noindex, follow">
+<style>
+/* ---------- Shared ---------- */
+:root {
+  color-scheme: light;
+  --night: #0b1230; --harbour: #161f50; --night-soft: #b9c2e6; --night-rule: rgba(255,255,255,.14);
+  --red: #c92a37; --red-dark: #a51f2b; --ember: #ff6a5e; --peach: #ffe6c4;
+  --ice: #cdeaff; --ice-mid: #7cc4f5; --ice-ink: #0a3557;
+  --ink: #10163a; --soft: #565d7e; --rule: #dde1ee; --mist: #f3f5fb;
+  --display: Montserrat, "Avenir Next", "Segoe UI", sans-serif;
+  --text: Figtree, "Segoe UI", system-ui, sans-serif;
+  --gutter: max(clamp(20px, 3.4vw, 48px), calc((100vw - 1240px) / 2));
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h2 { font: 800 clamp(1.9rem, 1.35rem + 2.2vw, 3.05rem)/1.06 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button, select, summary { cursor: pointer; }
+svg { display: block; }
+[hidden] { display: none !important; }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dark :focus-visible, .dark:focus-visible { outline-color: var(--peach); }
+.search .go:focus-visible, #cal :focus-visible { outline-color: var(--ink); }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { padding-inline: var(--gutter); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s; }
+@media (hover: hover) { .btn:hover { background: var(--red-dark); } }
+.scroller { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+.scroller::-webkit-scrollbar { display: none; }
+.pills { gap: 8px; padding-block: 4px; }
+.pills button { flex: none; min-height: 44px; padding: 0 17px; border-radius: 99px; border: 1px solid var(--rule); background: #fff; font-weight: 600; font-size: 1rem; scroll-snap-align: start; transition: background .2s, color .2s, border-color .2s; }
+.pills button:hover { border-color: var(--ink); }
+.pills button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sample { font-size: .875rem; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.4A7 7 0 0 0 5 9.600C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.700" r="2.500"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-13M3 15h18M21 19v-5a3 3 0 0 0-3-3h-8v4M6.800 11.200a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.500 3.500h3l1.600 4.200-2 1.600a12 12 0 0 0 5.600 5.600l1.600-2 4.200 1.600v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M4 20V9.500L12 4l8 5.500V20M9.500 20v-6h5v6"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.700 4.500 12 6.800l2.300-2.300M9.700 19.500l2.300-2.300 2.300 2.300M4 11l3.100-.8L6.300 7M20 13l-3.100.8.800 3.200M6.300 17l.8-3.200L4 13M17.700 7l-.8 3.200 3.100.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 3 2.700 5.700 6.300.9-4.600 4.400 1.100 6.200L12 17.200l-5.500 3 1.100-6.200L3 9.600l6.300-.9Z"/></symbol>
+  <symbol id="i-flame" viewBox="676 20 100 106"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M 728.3 23.3 C 727.8 23.5 727.1 23.8 726.6 24 C 721.6 26 713.1 34.3 711 39.2 C 708.6 44.7 708.5 45.6 708.4 52.6 C 708.4 56.5 708.5 58.1 708.7 59.2 C 710.2 68.1 706.7 74.5 700.6 73.8 C 696.3 73.3 694.7 70.5 694.6 63.7 C 694.6 59.1 694.3 58.7 692.3 60.1 C 690.7 61.3 686.4 66.7 685 69.4 C 684.7 70 684.2 70.8 683.9 71.3 C 683.6 71.8 683.1 72.8 682.8 73.5 C 682.5 74.2 682 75.3 681.7 75.9 C 681.4 76.5 680.9 77.9 680.6 79 C 680.3 80.2 679.9 81.5 679.7 81.9 C 679.4 82.8 678.6 86.6 678.4 88.6 C 678.4 89.1 678.2 90.4 678 91.4 C 677.6 93.9 677.5 95.8 677.6 97.3 C 677.7 98 677.9 99.7 678.1 101 C 678.5 104.3 679.1 107.6 679.6 108.7 C 679.8 109.2 680.3 110.2 680.5 111 C 682 115.2 686.3 122.2 687.9 123.1 C 688.7 123.6 689.7 123.3 691.8 121.8 C 694.2 120.2 696.6 118.6 697.4 118.2 C 697.9 118 698.7 117.5 699.2 117.2 C 699.7 116.9 700.6 116.5 701.2 116.2 C 708 113.5 708.7 112.1 706 106.3 C 705.7 105.7 705.2 104.5 704.9 103.6 C 704.6 102.7 704.2 101.6 704 101.3 C 703.8 100.9 703.3 99.8 702.9 98.8 C 702.5 97.8 702 96.5 701.8 96.1 C 700.8 93.6 702.4 93.2 706 95 C 706.7 95.4 707.9 96 708.7 96.3 C 709.4 96.6 710.4 97.1 710.8 97.3 C 711.2 97.6 712 97.9 712.5 98.2 C 713 98.4 713.8 98.8 714.3 99 C 717 100.4 717.9 99.7 719.1 95.5 C 719.4 94.3 719.9 92.8 720.1 92.3 C 720.3 91.7 720.7 90.3 721 89.1 C 721.3 87.9 721.8 86.3 722.1 85.5 C 722.4 84.7 722.9 83 723.2 81.8 C 724.7 76.3 725.9 75.7 727.1 80 C 727.3 80.9 727.7 81.8 727.8 82.2 C 728.1 82.7 728.9 85.4 729.2 86.8 C 729.3 87 729.6 87.7 729.8 88.3 C 730.1 88.9 730.5 90.3 730.7 91.4 C 731 92.5 731.3 93.8 731.5 94.3 C 731.7 94.8 732.1 95.9 732.3 96.8 C 733.1 99.2 733.4 99.7 734.5 99.7 C 735 99.7 739 98 740.3 97.3 C 740.7 97 741.8 96.6 742.6 96.3 C 743.4 95.9 744.6 95.4 745.3 95.1 C 749.2 93.1 750.1 94.5 747.9 99.1 C 747.5 99.9 746.9 101.1 746.6 101.8 C 746.4 102.5 746 103.4 745.8 103.7 C 745.5 104.1 745.1 105.1 744.8 106 C 744.5 106.9 743.9 108.2 743.6 109 C 742.2 112.1 742.6 113.3 745.4 114.5 C 749.8 116.3 753.4 118.2 754.8 119.2 C 755.1 119.5 755.9 120.1 756.6 120.5 C 757.2 120.9 758.4 121.7 759.1 122.2 C 761.6 124 762.2 124.2 763.4 123.3 C 764.3 122.6 766.4 120 766.9 118.9 C 767.2 118.5 767.6 117.7 767.9 117.1 C 768.3 116.6 768.8 115.4 769.2 114.5 C 769.6 113.5 770.1 112.5 770.2 112.2 C 770.4 112 770.8 110.7 771.2 109.4 C 771.6 108.1 772.1 106.7 772.3 106.3 C 773.5 103.6 773.8 89.7 772.7 88.2 C 772.1 87.3 772 87.4 769.2 90.4 C 763.9 96.3 759 92.8 762.1 85.3 C 764 80.8 763.9 69.1 762 64.7 C 761.7 64.1 761.3 62.9 761.1 62.2 C 759.7 57.7 755.5 52.4 751.7 50.1 C 749.8 48.9 749.5 49.3 749.8 52.4 C 750.7 61.5 745.3 65.1 739.4 59.4 C 736.8 57 733.3 52 731.7 48.8 C 729.5 44.1 729 42.9 728.5 39.4 C 727.9 35.1 728.5 30.4 730.4 25.9 C 731.5 23.2 730.7 22.2 728.3 23.3 "/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18.500 7H20M4 17h1.500M11 17h9"/><circle cx="15.750" cy="7" r="2.500"/><circle cx="8.250" cy="17" r="2.500"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M4.500 15.500 8 19l3.500-3.500M16 19V5M12.500 8.500 16 5l3.500 3.500"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.500 14.500-14C20 14 15 19 8.500 17.500M5 19c1.500-4 4-7 8-9"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M6.500 14.800h4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 5H6.500A2.500 2.500 0 0 0 4 7.500v10A2.500 2.500 0 0 0 6.500 20h10a2.500 2.500 0 0 0 2.500-2.500V14M14 4h6v6M20 4l-9 9"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path d="M11 17.800h2"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.500 9.500 12 4l8.500 5.500ZM5.500 9.500V17M10 9.500V17M14 9.500V17M18.500 9.500V17M3.500 20h17"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.8" r="1.9"/><path d="M5.5 15.5c.6-1.3 1.7-2 3-2s2.4.7 3 2M14.5 10h3.7M14.5 13.5h2.7"/></symbol>
+  <symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3.5v17M4.5 3.5V8A2.5 2.5 0 0 0 7 10.5 2.5 2.5 0 0 0 9.5 8V3.5M17.3 20.5v-7h-2.6c0-5 1-8.3 2.6-10Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 17v-4.3l2-4.9a2 2 0 0 1 1.9-1.3h8.2A2 2 0 0 1 18 7.8l2 4.9V17ZM4.3 12.5h15.4M6 17v2M18 17v2M7.3 14.8h.01M16.7 14.8h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0ZM3 20.2h18M12 9V6.3M9.8 6.3h4.4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5.500A2.500 2.500 0 0 1 3 14.500v-3A2.500 2.500 0 0 1 5.500 9h13a2.500 2.500 0 0 1 2.500 2.500v3a2.500 2.500 0 0 1-2.500 2.500H17M7 14h10v6H7Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6.500A2.500 2.500 0 0 0 13 4H6.500A2.500 2.500 0 0 0 4 6.500V13a2.500 2.500 0 0 0 2.500 2.500h2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v4.500M9.750 15.250h4.500"/></symbol>
+  <symbol id="logo" viewBox="0 0 957 325"><path fill="#e41e25" fill-rule="evenodd" d="M148.8 10.8c-1.4.1-6 .9-7.5 1.2a38 38 0 0 0-7.3 3.1l-1.7 1.1c-.9.5-3.9 2.9-5.4 4.4-2.6 2.3-5.2 6-6.2 8.8l-1 2.2-1.2 3.6-1 3.8a26 26 0 0 0-.1 8.8l.7 2.6a20 20 0 0 0 1.5 4.6l1.1 2.5q.6 1.7 1 2.3l.9 2 1.2 2.5 1.1 2.1a80 80 0 0 0 6.6 11.4 323 323 0 0 0 13.6 18.7c3.4 4.5 4.7 5.6 6 5.2 1.3-.5 7-7.4 11.3-13.9l1.1-1.5 1.4-1.9 1.8-2.6 1.6-2.3a86 86 0 0 0 5.7-9.4c.7-1.3 4.4-8.5 4.8-9.8l.9-1.9 2.1-5.2c2-5.4 2-14.9 0-19.5l-1.1-2.6c-1.1-2.6-3.8-7-5.7-9.3a33 33 0 0 0-20.8-10.5 18 18 0 0 0-5.4-.5m579.5 12.5-1.7.7c-5 2-13.5 10.3-15.6 15.2a25 25 0 0 0-2.6 13.4c0 3.9.1 5.5.3 6.6 1.5 8.9-2 15.3-8.1 14.6-4.3-.5-5.9-3.3-6-10.1 0-4.6-.3-5-2.3-3.6a43 43 0 0 0-7.3 9.3l-1.1 1.9-1.1 2.2-1.1 2.4-1.1 3.1-.9 2.9a50 50 0 0 0-1.7 9.5q-.6 3.7-.4 5.9l.5 3.7a38 38 0 0 0 1.5 7.7q.5 1 .9 2.3a37 37 0 0 0 7.4 12.1c.8.5 1.8.2 3.9-1.3l5.6-3.6 1.8-1 2-1c6.8-2.7 7.5-4.1 4.8-9.9l-1.1-2.7-.9-2.3-1.1-2.5-1.1-2.7q-1.4-3.8 4.2-1.1l2.7 1.3 2.1 1 1.7.9 1.8.8c2.7 1.4 3.6.7 4.8-3.5l1-3.2.9-3.2 1.1-3.6 1.1-3.7q2.2-8.2 3.9-1.8l.7 2.2 1.4 4.6.6 1.5c.3.6.7 2 .9 3.1l.8 2.9.8 2.5c.8 2.4 1.1 2.9 2.2 2.9a38 38 0 0 0 5.8-2.4c.4-.3 1.5-.7 2.3-1l2.7-1.2q5.9-3 2.6 4l-1.3 2.7-.8 1.9q-.5.8-1 2.3l-1.2 3c-1.4 3.1-1 4.3 1.8 5.5a56 56 0 0 1 13.7 7.7c2.5 1.8 3.1 2 4.3 1.1a19 19 0 0 0 4.5-6.2c.4-.5.9-1.7 1.3-2.6l1-2.3c.2-.2.6-1.5 1-2.8l1.1-3.1c1.2-2.7 1.5-16.6.4-18.1-.6-.9-.7-.8-3.5 2.2-5.3 5.9-10.2 2.4-7.1-5.1a38 38 0 0 0-1-23.1 25 25 0 0 0-9.4-12.1c-1.9-1.2-2.2-.8-1.9 2.3.9 9.1-4.5 12.7-10.4 7a45 45 0 0 1-7.7-10.6 27 27 0 0 1-3.2-9.4q-1-6.6 1.9-13.5 1.6-4.1-2.1-2.6m-457.4 3.3q-1 .2-1.5.5l-3.1.9-3.5 1.1-3.2 1-3.2 1-3.4 1.1-3.7 1-3.4 1-3.9 1.2-3 .9-2 .7-3 1-3.4 1.1c-.5.3-1.9.8-3 1.1a42 42 0 0 0-6.1 1.9l-3.3 1-3.1.9-3.8 1.1-3.5 1-3.1 1-2.2.7c-2.5.8-1.9 2.2 2.8 5.6l4 3 4 3.1c5.8 4.3 5.9 4.5 3.7 7.1-7 7.9-12.9 13.7-18.8 18.4l-2.7 2.3-3.2 2.6-4.3 3.4a140 140 0 0 1-18.1 12.2l-5.2 3.3-2 1.2-1.8 1.1c-2 1.2-14.2 7.4-22.3 11.2l-5.7 2.8-2.1 1-2 1-2.3 1.1-2.2 1-2.2 1q-1.5.5-2 .9l-2.5 1-2.7 1.2-1.9.8q-1.2.3-2.5 1l-2.6 1.1-11.3 5.3c-3.5 1.8-7.8 4-16.3 8.7l-3.7 2-3.3 1.9-2.8 1.7c-3.5 2.1-10.4 7-14 9.9l-3 2.3c-3.5 2.6-8.7 7.2-12 10.5a94 94 0 0 0-15.6 20.1l-2.1 3.4-1 1.8-.9 1.7q-.9 1.6-1.3 2.8l-.9 1.9c-.9 1.6-2.7 6.5-3.1 8.3l-.8 2.2c-.4 1.2-1.3 4.4-1.3 5l-.6 2c-.6 1.9-1 3.7-1.3 7.1l-.7 3.7a82 82 0 0 0 .7 26.7 38 38 0 0 0 1.9 10.4c.3 2.1.8 4.1 1.2 5.1l1 3.1c.4 1.3.8 2.7 1.1 3.2l1 2.7 1 2.4 1.1 2.4 1 2.3.8 1.6c2 5.2 5.5 10.2 6.2 9.1.2-.2-.2-8.4-.4-10.6a109 109 0 0 1 .2-19.9c.2-3.9.4-4.8.7-6.2.5-1.7.9-4.5 1.4-7.5.1-1.1.4-2.6.7-3.5l1-4.2a67 67 0 0 0 2.9-9.5l1-2.7 1.3-3 .8-2a40 40 0 0 1 3.2-6.1l1-1.8c.5-1 1.7-2.9 2.5-4l1.3-1.8a73 73 0 0 1 5.1-6.9l2.2-2.7A92 92 0 0 1 65.9 203l3.3-2.8a139 139 0 0 1 19.8-14l1.6-1 4.5-2.4 4.1-2.1 1.4-.8 3-1.6c3.4-1.8 7.5-3.8 8.8-4.3l2.3-1 2.4-1 2.6-1 3.2-1.1 3.2-1.1 3.5-1 3.5-1.1c1.8-.6 2-.7 4.6-1 5.5-.8 12.3-1.3 14.4-1.1 3.7.3 5.3.5 8.3.9l5 .8 2.7.6c.6.3 2.1.7 3.3 1l3.3 1.1 2.6 1q2.4.8 8.3 3.9a57 57 0 0 1 18.2 16.9 40 40 0 0 1 4 7l1 2.1 1.1 2.5 1.1 3.4c.3 1.3.7 2.9 1 3.6.4 1 .6 2.2 1 4.8.6 4.5.8 4.9 2 5.6.8.5.8.5 15.2.6l22.8.1c10.9.1 10.6.3 9.8-5.9l-.3-3.7-.6-3.9-.6-3.3q-.3-3.9-1.4-6.8l-1-3.5-1.1-3.2-1-2.7-.9-2.5-1-2.4-1.1-2.5-1.1-2.3-.8-1.7-.9-1.9a90 90 0 0 0-25.6-30.4l-9.9-6.7c-1.3-.9-3.8-2.1-5.2-2.7-1.1-.4-3.9-1.7-6.9-3.3-4-2.1-3.7-2.6 5-8.6l2.4-1.7 7.5-6.2a105 105 0 0 0 10.3-8.9c4.7-4.5 11.7-11.6 14.7-15 3.7-4 4.1-4.1 7.5-1l2.6 2.3 2.5 2.1c7.7 6.9 8.6 7.3 9.2 3.6l.4-2.4.6-4.1.4-3.4.4-4a129 129 0 0 0 1.9-15.3c.1-2.2.3-3.7.7-5.4s1.1-7 1.3-9.9l.6-4.3c.5-2.1 1.2-7.8 1.4-11.7.2-2.1.3-3.1.7-4.6 1.4-5.3.7-6.7-2.6-6m-122.6 2.3a15.2 15.2 0 0 0-11.6 19.9c1 3.5 4.8 6.9 9.6 8.6.9.4 4.1.5 6.2.3 13.6-1.5 16.9-20.8 4.6-27-3-1.5-6.7-2.2-8.8-1.8M43.2 44.5c-1.4.1-1.8.3-2.1 1s-.4 93.1-.1 109.3c.1 9.1 0 9 5.1 5l3.5-2.6 2.8-2.1 3.1-2.2 2.7-1.9 3-1.9 3.5-2.2 2.9-1.7 2.9-1.8a114 114 0 0 1 11.1-6c7.4-3.7 7.6-3.9 8.2-4.9.4-.9.6-84.7.2-86.3q-.3-1.3-1.9-1.5c-.9-.2-42.9-.4-44.9-.2m47.3 153.7a113 113 0 0 0-31.3 28.4l-1.4 1.9a57 57 0 0 0-7.2 11.6 64 64 0 0 0-3.8 8.2l-.8 2c-.5.9-.8 1.9-1.3 3.8l-.8 2.3q-.8 1.9-1.3 5.3c-.1.9-.4 2.3-.7 2.9-.8 2.4-.8 2.7-.8 25.4 0 24.6-.2 22.6 2 23 1.9.3 44.6-.1 45.3-.4 1.4-.7 1.3.3 1.5-13.6.2-21.4 0-19.6 1.5-20.3.7-.4 118.8-.6 121-.2 2.5.4 2.4-.1 2.4 18.2 0 15.9 0 15.6 1.6 16.1 1.2.4 45.8.3 46.4-.1 1.2-.6 1.2-.6 1.2-8.7.1-15.3 0-71.8-.1-72.1q-.2-.7-1.1-1.2c-.5-.3-7.2-.3-86-.3H91.4l-.6-.5c-.9-.9-1-2-.6-12.3.3-9.5.7-13.3 1.7-15.8q1.8-4.6-1.4-3.6m42.4 1c-13.3.1-14.1.2-18.4 2.5s-8.4 7-9.6 10.9c-1.2 4.1-1.4 4.7-1.4 5.8q0 2 1.3 2.5c.9.5 90.9.5 91.8.1 2.1-1.2.5-8.3-3-13.5q-4.4-6.5-12.9-7.9c-3-.5-22.3-.7-47.8-.4"/><path fill="#fff" fill-rule="evenodd" d="M317.9 92.8c-1 .4-.9-4.3-.9 57.5 0 63-.1 57.4 1.2 57.4h8.4c11.2.1 13.9 0 14.4-.5.3-.4.3-.4.3-19.2 0-24.2.2-27.3 1.3-31 4.5-14.7 25.7-17.7 32.3-4.6 2.2 4.4 2.2 3.9 2.2 31.2.1 23.3.1 23.3.5 23.7s21.5.7 23 .3c.9-.2.9 1.3.9-25.6 0-25.2 0-25.9-.6-30.7a31 31 0 0 0-13.5-22.8c-11.8-7.8-32.7-6.9-43.2 2-3 2.6-2.7 4.5-2.8-17.8 0-20.1 0-19.4-.9-19.8-.4-.2-22.2-.2-22.6-.1m273 0c-4.4.1-4.4.1-4.8.5-.4.7-.5 113.4 0 113.9s1 .6 7.3.5c7.9-.1 7 .7 7-6.1 0-7-.1-6.8 3.2-3.6 9.5 9.6 23.2 13 38.5 9.5 25-5.9 37.1-34.5 25.5-60.8-10.1-23.1-45-29.7-63.3-12-3.3 3.1-3 4.6-3-15 0-21.8-.1-25.9-.6-26.5-.4-.5-1.3-.6-9.8-.4m261.5 0-5 .2c-.6.5-.6.6-.6 21.9 0 24.8.3 22.7-2.6 19.9-19.1-18.4-53.7-11.2-64.3 13.5a46 46 0 0 0 4.2 44.2c14.6 19.3 45.1 22.2 60.5 5.8 2.7-2.9 2.6-3 2.7 3.6.1 5.1.1 5.1.5 5.4.6.5 13.3.5 13.9.1.4-.4.5-113 .1-113.9q-.3-.8-2.9-.8zm-328.8 11.8c-1.2.2-1.2-.1-1.3 10.5-.1 10.2-.1 10.2-.8 10.5l-5.5.1c-6.9.1-6.2-1.1-6.1 10 0 10.3-.9 9 6.2 9.1s6.1-3 6.2 19.9c.2 21 .1 20.4 1.2 24.5 4 15 18.5 22.2 38.1 18.9q12.5-2 10.9-6.6l-2.1-5.8c-3.5-10-3.3-9.8-6.1-8.5-7.6 3.7-14.8 1.7-17-4.7-.8-2.3-1-36.7-.2-37.3.4-.4.8-.4 10.3-.4 11 0 10.4.1 10.7-1 .2-.9 0-16.9-.2-17.3-.4-.6-.8-.7-10.4-.7s-10.2 0-10.5-.7c-.2-.2-.2-3-.3-9.5 0-10.1 0-10.1-.6-10.6-.3-.3-20.5-.7-22.5-.4m-67.2 18.7a43 43 0 0 0-40.8 33.8 42 42 0 0 0 35.9 51.2c30.3 4.5 53.9-13.7 53.9-41.6 0-24.6-16.6-41.7-42-43.4zm263.8 1.5a41.7 41.7 0 0 0-36.6 51.8c5.4 23.3 25.8 35.3 53.6 31.4 7.4-1 16.4-5.5 21.4-10.4 2.2-2.2 2.2-2.3-1.3-6-5.7-6.1-5.3-5.8-6.8-4.5l-2 1.6c-13.2 10.9-34.8 9.2-45-3.5-3.1-3.8-6-10.5-5.4-12.6.2-.8-1.1-.8 33.7-.8 32.7 0 32.7 0 33.2-.4.6-.7.7-1.6.6-5.9-.7-25.9-19.8-43-45.4-40.7m189.3 0-2.5.2c-18.9 1.8-30.5 14.3-27.3 29.5 2.3 10.7 10 15.4 31.2 18.8 11.2 1.8 14.9 2.9 17.7 5.3a8.6 8.6 0 0 1-.7 13.6c-9.3 6.2-28.6 4.7-41.6-3.3-4-2.5-3.2-3-7.1 4.5-2.9 5.6-2.9 5.4.3 7.3 20.6 12.4 53.6 10.3 63.7-4.1 5.9-8.3 4.7-21.7-2.4-27.4-5.8-4.6-12.3-6.6-29.5-9.3-9.9-1.5-14.7-4.1-16.1-8.7-4.2-13.4 22.1-18.7 40.6-8.1 1.9 1.1 2 1 4-2.8l2.6-4.8c1.8-3.3 1.8-3.2-1.9-5.1-4.8-2.6-9.3-4-16.3-5.1-2.7-.5-12-.8-14.7-.5m-188 12.6q-13.9 1.7-20.6 13.5c-2 3.4-3.4 8.7-2.6 9.6.6.6 51 .7 52 .1.5-.4.5-1.3-.1-3.8a26 26 0 0 0-28.7-19.4m-94.7.4c-32.3 2.9-34.8 51.8-2.9 57.5 18.7 3.3 34.1-11.3 32.6-30.9-1.2-16.8-13.8-28.1-29.7-26.6m188.4.2c-17 2.3-27 18.8-22.5 36.9 7.1 28.5 47.6 27.6 53.6-1.3 4.2-20.7-11.1-38.3-31.1-35.6m-358.5 5.6c-24.8 4.1-22.6 43.8 2.5 45.2 13.9.8 23.8-11.7 21.5-27a21 21 0 0 0-24-18.2"/><path fill="#c9cede" fill-rule="evenodd" d="M386 231.5c-27.8 2.4-44.2 26.8-36.4 54 5.9 20.3 29.1 32.7 51.3 27.4q13.4-3.3 20.6-13c3-4 3.1-3.8-3.8-7.9l-3.3-1.9c-1.6-1-2-.9-3.8 1.6-9.3 12.4-30.3 12.4-41.1.1a32 32 0 0 1-6.7-24.5c4.5-22.9 31-31.3 47.1-14.9 3.4 3.5 2.3 3.7 10.6-1.8 3.7-2.5 3.7-2.5 1.9-5-7.4-10-21.4-15.4-36.4-14.1m79.8 0c-9.8.4-20 3.6-27.5 8.7-2.8 1.9-2.8 1.8.1 6.6l2.2 3.7c1.1 2.1 1.8 2.3 3.9.9l3-1.8a38 38 0 0 1 25.6-5.2q16.1 2.6 16.2 19.5c0 2.3 1.2 2.1-12.1 2.1-19.9 0-24.6.6-31.9 4.4-11.8 6.1-15.3 19.9-8.2 31.9 8 13.7 38 15.8 50.2 3.6 2.9-2.9 2.9-2.9 2.9 1.8 0 3.9.1 4.5.8 4.9.9.5 12.4.3 12.9-.2.7-.5.7-50.3.1-55q-3.9-27.2-38.2-25.9m-3.2 45.3c-18.3 1.6-19.3 23.3-1.2 25.3 13.9 1.6 25.3-4.2 27.7-14.2.4-1.7.3-10.2-.1-10.8-.3-.3-22.8-.6-26.4-.3m-138.4 16c-10.1 2.7-10.2 17.9-.1 20.5 7.3 1.9 13.6-2.9 13.6-10.3 0-7-6.6-12-13.5-10.2"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5.500" y="3.500" width="13" height="13.500" rx="3"/><path d="M5.500 10.500h13M9 13.800h.010M15 13.800h.010M8.500 17 6 20.500M15.500 17l2.500 3.500"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.200 13.800 3.500 12l1.300-1.600 6.400.300L15.500 6c1.200-1.300 3-2 4-1.500.500 1-.200 2.800-1.500 4l-4.700 4.300.300 6.400L12 20.500Z"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><path d="M4 20V8.500L11 5v15M11 10h9v10M3 20h18M7.500 10v.010M7.500 13.500v.010M7.500 17v.010M14.500 13.500h2M14.500 16.800h2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4H12l8 8-7.500 8L4 12ZM8.300 8.300h.010"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2ZM9 8.500h6M9 12.500h6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9.500 7 7 7-7"/></symbol>
+</svg>
+
+<a class="skip" href="#stay">Skip to the rooms</a>
+
+<!-- ============================== Top bar and menu: the same as the homepage ============================== -->
+<style>
+.skip { position: fixed; z-index: 90; inset: 10px auto auto 10px; padding: 12px 18px; border-radius: 12px; background: #fff; font-weight: 700; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.bar { position: fixed; z-index: 60; inset: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 64px; padding: 0 max(12px, var(--gutter) - 8px) 0 var(--gutter); padding-top: env(safe-area-inset-top); box-sizing: content-box; color: #fff; transition: background .25s; }
+.bar.solid { background: var(--night); box-shadow: 0 1px 0 var(--night-rule); }
+.logo { flex: none; border-radius: 6px; margin-right: auto; }
+.logo svg { height: 40px; width: auto; }
+.bar a:not(.logo), .bar button { display: flex; align-items: center; min-height: 44px; padding: 0 9px; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; background: none; border: 0; white-space: nowrap; }
+.bar a:not(.logo):hover, .bar button:hover { background: rgba(255,255,255,.12); }
+.bar a.wide:not(.logo), .bar .pick.wide { display: none; }
+.pick { position: relative; display: flex; align-items: center; }
+.pick select { appearance: none; field-sizing: content; min-height: 44px; padding: 0 30px 0 12px; border: 0; border-radius: 10px; background: transparent; color: #fff; font-weight: 600; }
+.pick select:hover { background: rgba(255,255,255,.12); }
+.pick select option { color: var(--ink); background: #fff; }
+.pick .icon { position: absolute; right: 10px; width: 14px; pointer-events: none; transform: rotate(90deg); }
+.member { gap: 8px; }
+.member i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--peach); color: var(--ink); font-style: normal; font-weight: 800; }
+#menu { width: 100%; max-width: 440px; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--night); color: #fff; overflow: hidden auto; }
+#menu::backdrop { background: rgba(5,8,26,.6); }
+#menu[open] { animation: menu .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes menu { from { transform: translateX(40px); opacity: 0; } }
+#menu .in { position: relative; display: flex; flex-direction: column; min-height: 100%; padding: 10px 20px calc(190px + env(safe-area-inset-bottom)); }
+#menu .top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+#menu .top button { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; border: 0; background: none; border-radius: 12px; }
+#menu li a { display: flex; align-items: center; min-height: 60px; font: 700 1.75rem/1 var(--display); letter-spacing: -.035em; text-decoration: none; }
+#menu li + li { border-top: 1px solid var(--night-rule); }
+#menu nav { margin-block: 14px 22px; }
+#menu .set { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#menu .set label { display: block; font-size: .9375rem; color: var(--night-soft); margin-bottom: 5px; }
+#menu .set .pick { width: 100%; } #menu .set .pick select { width: 100%; background: var(--harbour); }
+#menu canvas { position: absolute; inset: auto 0 0; width: 100%; height: 170px; z-index: -1; }
+@media (min-width: 1000px) {
+  .bar { height: 76px; gap: 4px; }
+  .logo { margin-right: 26px; } .logo svg { height: 46px; }
+  .bar a.wide:not(.logo), .bar .pick.wide { display: flex; } .bar .narrow { display: none !important; }
+  .bar .push { margin-left: auto; }
+}
+</style>
+<style>.member i:empty { display: none; }</style>
+<header class="bar dark">
+  <a class="logo" href="index.html"><svg role="img" aria-label="Hotbeds.ca" viewBox="0 0 957 325"><use href="#logo"/></svg></a>
+  <a class="wide" href="index.html#cities">Cities</a>
+  <a class="wide" href="index.html#deal">Deals</a>
+  <a class="wide" href="club.html">Club</a>
+  <a href="index.html#help">Help</a>
+  <a class="member push" id="signin" href="manage-booking.html"><i id="user-avatar-badge"></i><span>Sign in</span></a>
+  <button class="narrow" type="button" id="menu-open" aria-haspopup="dialog" aria-label="Menu"><svg class="icon" style="width:26px;height:26px"><use href="#i-menu"/></svg></button>
+</header>
+
+<dialog id="menu" class="dark" aria-label="Menu">
+  <div class="in">
+    <div class="top"><span class="logo"><svg role="img" aria-label="Hotbeds.ca" viewBox="0 0 957 325"><use href="#logo"/></svg></span><button type="button" data-close aria-label="Close the menu"><svg class="icon" style="width:28px;height:28px"><use href="#i-close"/></svg></button></div>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="index.html#cities">Cities</a></li>
+        <li><a href="index.html#deal">Deals</a></li>
+        <li><a href="club.html">Club</a></li>
+        <li><a href="index.html#help">Help</a></li>
+        <li><a href="manage-booking.html">Sign in</a></li>
+      </ul>
+    </nav>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</dialog>
+
+<main>
+<style>
+.hero { position: relative; background: var(--night); color: #fff; isolation: isolate; }
+.hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.stage { padding-block: calc(82px + env(safe-area-inset-top)) 190px; }
+h1 { font: 300 clamp(2.05rem, 9.2vw, 4rem)/1.02 var(--display); letter-spacing: -.055em; } h1 b { display: block; font-weight: 800; }
+.pitch p { margin-top: 12px; color: #e3e8fb; max-width: 32em; }
+/* The voucher: hotel and dates on one side, the stub to show at the desk on the other */
+.voucher { position: relative; z-index: 2; margin-top: -120px; }
+.card { display: grid; border-radius: 28px; background: #fff; box-shadow: 0 30px 70px -22px rgba(3,6,24,.6), 0 0 0 1px rgba(16,22,58,.06); }
+.main { padding: 24px 22px 22px; } .tag { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 15px 0 11px; border-radius: 99px; background: #e2f3ff; color: #0f4c75; font-weight: 700; } .tag .icon { width: 19px; height: 19px; stroke-width: 2.4; } .tag.wait { background: #fff0dc; color: #7a4300; } .tag.off, .tag.no { background: #fdeeee; color: var(--red-dark); }
+.main h2 { margin-top: 15px; font-size: clamp(1.625rem, 1.2rem + 1.9vw, 2.375rem); } .main .room { margin-top: 7px; font-weight: 650; font-size: 1.125rem; } .main .at { margin-top: 2px; color: var(--soft); }
+.days { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border-block: 1px solid var(--rule); } .days > div { padding: 15px 0; } .days > div + div { padding-left: 18px; border-left: 1px solid var(--rule); } .days span, .days small { display: block; font-size: .9688rem; line-height: 1.35; color: var(--soft); } .days b { display: block; font: 700 1.25rem/1.35 var(--display); letter-spacing: -.03em; } #stay-summary { margin-top: 14px; font-weight: 600; } :is(.room, .at, #stay-summary, .days small):empty { display: none; }
+.stub { position: relative; padding: 24px 22px; border-radius: 0 0 28px 28px; background: linear-gradient(150deg, #1f2a6c, #0f173f 75%); color: #fff; } .stub::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 2px; background: repeating-linear-gradient(90deg, #aab1ca 0 7px, transparent 7px 15px); }
+.id-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #dbe2fb; } #copy { display: flex; align-items: center; gap: 7px; min-height: 44px; margin: -6px -10px -6px 0; padding: 0 10px; border: 0; border-radius: 12px; background: none; font-weight: 650; color: #fff; } #copy:hover { background: rgba(255,255,255,.12); } #copy .icon { width: 19px; height: 19px; color: var(--peach); } .stub .ref { display: block; margin-top: 2px; font: 800 clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem)/1.12 var(--display); letter-spacing: -.03em; overflow-wrap: anywhere; user-select: all; }
+.take { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; } .take :is(button, a) { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 10px; border: 1px solid rgba(255,255,255,.32); border-radius: 15px; background: none; color: #fff; font-weight: 650; line-height: 1.2; text-decoration: none; } .take :is(button, a):hover { background: rgba(255,255,255,.12); } .take .icon { width: 20px; height: 20px; color: var(--peach); } .take .first { grid-column: 1 / -1; background: #fff; color: var(--ink); border-color: #fff; } .take .first .icon { color: var(--red); } .take .first:hover { background: var(--peach); }
+.rest { display: grid; gap: clamp(40px, 5vw, 60px); padding-block: clamp(42px, 5.4vw, 72px) clamp(56px, 7vw, 104px); } .rest h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); letter-spacing: -.035em; } .rest section > p { margin-top: 9px; color: var(--soft); max-width: 40em; }
+.list { margin: 14px 0 0; border-top: 1px solid var(--rule); } .list > div { display: grid; gap: 1px 20px; padding: 12px 0; border-bottom: 1px solid var(--rule); } .list dt { color: var(--soft); } .list dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.bill { margin-top: 12px; } .bill > div { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding: 11px 0; border-bottom: 1px solid var(--rule); } .bill dt { line-height: 1.4; } .bill dd { flex: none; margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; } .bill .less { color: #17618f; font-weight: 650; } .bill .note { color: var(--soft); } .bill .note dd { font-weight: 550; }
+.bill .sum { align-items: end; padding: 18px 0 16px; border-bottom: 0; } .bill .sum dt { font-weight: 700; font-size: 1.125rem; } .bill .sum small { display: block; margin-top: 2px; font-weight: 450; font-size: .9375rem; color: var(--soft); } .bill .sum dd { font: 800 clamp(1.875rem, 1.6rem + 1.3vw, 2.5rem)/1 var(--display); letter-spacing: -.05em; } .bill .sum dd small { display: inline; margin: 0; font: 600 1rem/1 var(--text); letter-spacing: 0; }
+
+.bill .sum dd { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); } .method:not(:empty) { display: inline-flex; margin-top: 12px; padding: 5px 13px; border-radius: 10px; background: var(--mist); font-weight: 650; }
+.steps { display: grid; gap: 4px; margin-top: 12px; } .steps li, .perk-list li { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center; padding: 9px 0; line-height: 1.45; } :is(.steps, .perk-list) i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--mist); color: var(--red); } :is(.steps, .perk-list) .icon { width: 24px; height: 24px; }
+.perks { padding: 26px 24px; border-radius: 28px; background: var(--mist); } .perks .perk-list { display: grid; margin-top: 10px; } .perks i { background: #fff; } .perk-list b { display: block; } .perk-list span { color: var(--soft); }
+.contract ul { display: grid; gap: 12px; margin-top: 16px; } .contract li { position: relative; padding-left: 26px; line-height: 1.58; } .contract li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 8px; height: 11px; border-radius: 2px; background: var(--red); } .contract h3 { margin-top: 30px; font: 700 1.25rem/1.3 var(--display); letter-spacing: -.025em; } .contract p { line-height: 1.58; } .contract .fine { margin-top: 16px; } .contract a { font-weight: 650; }
+.calm { background: var(--mist); color: var(--ink); } .calm:hover { background: #e4e8f5; }
+.wait-box, .trouble { position: relative; z-index: 2; margin-top: -72px; padding-bottom: clamp(56px, 7vw, 104px); } .wait-box > div, .trouble > div { padding: 26px 24px; border-radius: 28px; background: #fff; box-shadow: 0 30px 70px -22px rgba(3,6,24,.6); } .wait-box i { display: block; height: 22px; border-radius: 9px; background: linear-gradient(100deg, var(--mist) 40%, #e4e8f5 50%, var(--mist) 60%) 0 0 / 300% 100%; animation: wait 1.4s linear infinite; } .wait-box i + i { width: 62%; margin-top: 12px; } @keyframes wait { from { background-position: 100% 0; } to { background-position: 0 0; } } .trouble .row { display: grid; gap: 10px; } @media (min-width: 560px) { .trouble .row { display: inline-flex; padding: 20px; } }
+@media (max-width: 379px) { .take { grid-template-columns: 1fr; } }
+@media (min-width: 560px) { .list > div { grid-template-columns: 11rem 1fr; } .perks .perk-list { grid-template-columns: 1fr 1fr; gap: 4px 24px; } }
+@media (min-width: 900px) {
+  .stage { padding-block: 112px 176px; } .pitch { max-width: 58%; } .voucher { margin-top: -124px; } .card { grid-template-columns: minmax(0, 1fr) 380px; } .main { padding: 34px 38px 32px; }
+  .stub { display: flex; flex-direction: column; justify-content: center; padding: 34px 32px 34px 38px; border-radius: 0 28px 28px 0; } .stub::before { left: -1px; right: auto; top: 26px; bottom: 26px; width: 2px; height: auto; background: repeating-linear-gradient(0deg, #aab1ca 0 7px, transparent 7px 15px); }
+  .rest { grid-template-columns: 1fr 1fr; gap: 64px 72px; } .rest .wide-part { grid-column: 1 / -1; } .contract .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 72px; } .contract h3 { margin-top: 22px; } .perks { padding: 36px 40px; } .perks .perk-list { grid-template-columns: repeat(3, 1fr); }
+}
+.paper { display: none; }
+@media print {
+  @page { margin: 14mm; } .bar, .hero, .take, .perks, footer, .skip, .no-print { display: none !important; } body { font-size: 10.5pt; color: #000; } .wrap { padding: 0; } .paper { display: flex; justify-content: space-between; align-items: end; margin-bottom: 10pt; } .paper b { font: 800 19pt/1 var(--display); letter-spacing: -.04em; }
+  .voucher { margin: 0; } .card { grid-template-columns: 1fr 220px; box-shadow: none; border: 1px solid #555; } .main { padding: 14pt; } .stub { padding: 14pt; background: none; color: #000; border-radius: 0; } .id-top { color: #333; } #copy { display: none; } .main h2 { font-size: 18pt; margin-top: 8pt; } .tag { border: 1px solid #555; background: none !important; }
+  .rest { grid-template-columns: 1fr 1fr; gap: 16pt 26pt; padding: 16pt 0 0; } .rest h2 { font-size: 13pt; } .list > div { grid-template-columns: 7rem 1fr; padding: 4pt 0; } .bill > div { padding: 4pt 0; } .bill .sum dd { font-size: 16pt; } .rest .wide-part { grid-column: 1 / -1; } .contract { break-before: page; } .contract .two { display: block; } .contract li { break-inside: avoid; } .steps li { grid-template-columns: 1fr; padding: 3pt 0; } .steps i { display: none; }
+}
+</style>
+<style>
+.search { position: relative; display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,1fr); gap: 8px; margin-top: clamp(118px, 17.5vh, 158px); padding: 12px; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px -18px rgba(3,6,24,.75); scroll-margin-top: 74px; }
+.f { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 15px; background: var(--mist); text-align: left; transition: background .2s, box-shadow .2s; }
+.f:hover { background: #e9edf8; }
+.f:focus-within, .f[aria-expanded=true] { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.f label, .f > span { font-size: .875rem; line-height: 1.25; color: var(--soft); }
+.f input, .f select, .f b { width: 100%; padding: 0; border: 0; background: none; font-weight: 650; font-size: 1.0625rem; line-height: 1.35; outline: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.f input::placeholder { color: #6b7293; font-weight: 500; opacity: 1; }
+.f input, .f select { position: absolute; inset: 0; height: 100%; padding: 22px 14px 4.5px; border-radius: inherit; } .f select { appearance: none; } .f label { position: relative; z-index: 1; margin-bottom: 23px; pointer-events: none; }
+.f:has(select)::after { content: ""; position: absolute; right: 14px; bottom: 19px; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.f:has(select) select { padding-right: 30px; }
+@media (max-width: 639px) { .when, .who { padding-inline: 13px 8px; } .f:has(select)::after { display: none; } .f:has(select) select { padding-inline: 13px 4px; } }
+.where { grid-column: 1 / -1; padding-right: 52px; } .where input { padding-right: 52px; }
+.where button { z-index: 2; position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--soft); border-radius: 12px; }
+.go { grid-column: 1 / -1; min-height: 56px; border-radius: 16px; font-size: 1.125rem; }
+.quick { grid-column: 1 / -1; display: flex; gap: 6px; }
+.quick button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 13px; background: #fff; font-weight: 600; font-size: .9688rem; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+.quick button:hover { border-color: var(--ink); } @media (max-width: 999px) { .quick button:focus-visible { outline-color: var(--ink); } }
+.quick button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; }
+#where-list { position: absolute; z-index: 30; left: 12px; right: 12px; top: 80px; max-height: min(360px, 52vh); overflow: auto; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px -14px rgba(3,6,24,.55), 0 0 0 1px var(--rule); }
+#where-list[hidden] { display: none; }
+#where-list [role=presentation] { padding: 8px 10px 4px; font-size: .875rem; color: var(--soft); }
+#where-list [role=option] { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 6px 10px; border-radius: 12px; font-weight: 650; cursor: pointer; }
+#where-list [role=option] .icon { color: var(--red); }
+#where-list [role=option] small { display: block; font-weight: 450; font-size: .9063rem; color: var(--soft); }
+#where-list [aria-selected=true] { background: var(--mist); }
+
+#cal { width: min(720px, 100vw); max-width: none; margin: 0; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px -16px rgba(3,6,24,.6); overflow: hidden; }
+#cal::backdrop { background: transparent; }
+#cal .head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 0; }
+#cal .head button { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 13px; background: var(--mist); }
+#cal .head button:disabled { opacity: .3; cursor: default; }
+#cal .months { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: -46px; padding: 0 20px 6px; }
+#cal h3 { height: 46px; display: grid; place-items: center; font: 700 1.125rem/1 var(--display); letter-spacing: -.02em; }
+#cal .days { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 3px; margin-top: 8px; text-align: center; }
+#cal .days > span { padding: 6px 0; font-size: .875rem; color: var(--soft); }
+#cal .days button { position: relative; height: 44px; padding: 0; border: 0; background: none; font-weight: 600; font-variant-numeric: tabular-nums; z-index: 0; }
+#cal .days button::before { content: ""; position: absolute; inset: 0 calc(50% - 22px); border-radius: 13px; z-index: -1; }
+#cal .days button:hover::before { background: #e4e8f5; }
+#cal .days button:disabled { color: #a9aec4; font-weight: 450; cursor: default; } #cal .days button:disabled::before { background: none; }
+#cal .days .mid { background: #fbe9ea; } #cal .days .a.b2 { background: linear-gradient(90deg, transparent 50%, #fbe9ea 50%); } #cal .days .b { background: linear-gradient(90deg, #fbe9ea 50%, transparent 50%); }
+#cal .days .a, #cal .days .b { color: #fff; } #cal .days .a::before, #cal .days .b::before { background: var(--red) !important; }
+#cal .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 12px 20px; border-top: 1px solid var(--rule); font-weight: 600; }
+@media (max-width: 760px) {
+  #cal { position: fixed; inset: auto 0 0; width: 100%; border-radius: 26px 26px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  #cal::backdrop { background: rgba(5,8,26,.62); }
+  #cal[open] { animation: sheet .34s cubic-bezier(.2,.85,.25,1); } @keyframes sheet { from { transform: translateY(100%); } }
+  #cal .months { grid-template-columns: 1fr; padding-inline: 14px; } #cal .months > :nth-child(2) { display: none; }
+  #cal .days button { height: 46px; }
+}
+
+/* Who is coming: opens the same way as the calendar */
+#party { width: min(420px, 100vw); max-width: none; max-height: min(680px, 94dvh); margin: 0; padding: 0; border: 0; border-radius: 24px; background: #fff; color: var(--ink); box-shadow: 0 30px 80px -16px rgba(3,6,24,.6); overflow: hidden auto; }
+#party::backdrop { background: transparent; } #party :focus-visible { outline-color: var(--ink); }
+#party .in { display: grid; gap: 20px; padding: 22px 20px 20px; }
+#party fieldset { margin: 0; padding: 0; border: 0; } #party legend { padding: 0 0 10px; font-weight: 700; font-size: 1.0625rem; } #party b { font-weight: 700; font-size: 1.0625rem; } #party small { display: block; font-size: .9375rem; line-height: 1.35; color: var(--soft); }
+.seg { display: grid; grid-template-columns: 1fr 1fr 1fr 1.7fr; gap: 8px; } .seg label { position: relative; cursor: pointer; } .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { display: grid; place-items: center; min-height: 50px; border: 1px solid var(--rule); border-radius: 14px; font-weight: 650; white-space: nowrap; transition: background .2s, color .2s; } .seg label:hover span { border-color: var(--ink); } .seg :checked + span { background: var(--ink); border-color: var(--ink); color: #fff; } .seg :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.kids, .passport { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.count { display: flex; align-items: center; gap: 4px; } .count button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 14px; background: var(--mist); } .count button:hover { background: #e4e8f5; } .count button:disabled { opacity: .35; cursor: default; } .count output { width: 40px; text-align: center; font: 800 1.375rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ages { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ages:empty, .need:empty { display: none; } .ages label { font-size: .9375rem; color: var(--soft); }
+.box { position: relative; display: block; } .box select { appearance: none; width: 100%; min-height: 50px; margin-top: 3px; padding: 0 34px 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #fff; color: var(--ink); font-size: 1.0625rem; font-weight: 600; text-overflow: ellipsis; } .box select:hover { border-color: var(--ink); } .box select[aria-invalid=true] { border: 2px solid var(--red); }
+.box::after { content: ""; position: absolute; right: 16px; bottom: 22px; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.passport .box { flex: 0 1 190px; } .need { margin-top: -8px; font-weight: 600; color: var(--red); }
+#party .foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--rule); background: #fff; font-weight: 600; }
+@media (max-width: 760px) { #party { position: fixed; inset: auto 0 0; width: 100%; border-radius: 26px 26px 0 0; padding-bottom: env(safe-area-inset-bottom); } #party::backdrop { background: rgba(5,8,26,.62); } #party[open] { animation: sheet .34s cubic-bezier(.2,.85,.25,1); } }
+
+.search { margin-top: 64px; }
+@media (min-width: 640px) and (max-width: 999px) { .search { grid-template-columns: 1.4fr 1.1fr 1fr; margin-top: 118px; } .where, .go { grid-column: auto; } .go { grid-column: 1 / -1; } }
+
+/* Quick Filter City */
+.towns { position: relative; display: flex; gap: 7px; margin: 12px calc(var(--gutter) * -1) 0; padding: 2px var(--gutter); overflow-x: auto; scrollbar-width: none; } .towns::-webkit-scrollbar { display: none; }
+#city-pills-container { display: contents; } .towns #city-pills-container span { display: none; }
+.towns button { flex: none; min-height: 44px; padding: 0 15px; border: 1px solid rgba(255,255,255,.3); border-radius: 13px; background: rgba(11,18,48,.55); color: #fff; font-weight: 600; font-size: .9688rem; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+.towns button:hover { border-color: #fff; }
+.towns button[aria-pressed=true] { background: #fff; border-color: #fff; color: var(--ink); }
+.towns .pick { flex: none; border: 1px solid rgba(255,255,255,.3); border-radius: 13px; background: rgba(11,18,48,.55); } .towns .pick select { min-height: 42px; font-size: .9688rem; } .towns .pick:hover { border-color: #fff; }
+@media (min-width: 640px) { .towns .pick { display: none; } }
+
+@media (min-width: 1000px) {
+  .stage { padding-block: 92px 18px; }
+  .club-line { margin-block: 3px -6px; font-size: 1.0625rem; }
+  .search { grid-template-columns: 1.5fr 1.25fr 1fr auto; gap: 0; margin: 28px 0 0; padding: 10px; border-radius: 24px; }
+  .where, .go { grid-column: auto; } .f { min-height: 66px; padding-inline: 20px; background: none; } .f input, .f select { padding: 26px 20px 8.5px; } .where input { padding-right: 52px; } .f + .f::before, .where + .f::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--rule); }
+  .f:focus-within::before, .f[aria-expanded=true]::before { opacity: 0; }
+  .go { min-width: 168px; min-height: 66px; }
+  .quick { position: absolute; left: 0; top: calc(100% + 14px); } .quick button { padding: 0 18px; border-color: rgba(255,255,255,.3); background: rgba(11,18,48,.55); color: #fff; } .quick button:hover { border-color: #fff; } .quick button[aria-pressed=true] { background: #fff; border-color: #fff; color: var(--ink); }
+  #where-list { left: 0; right: auto; width: 420px; top: calc(100% + 10px); max-height: 400px; }
+  .towns { align-items: center; gap: 2px; margin: 14px 0 0 408px; padding: 0; color: var(--night-soft); }
+  .towns #city-pills-container span { display: inline; flex: none; margin: 0 4px 0 auto; }
+  .towns button { padding: 0 10px; border-color: transparent; border-radius: 10px; background: none; font-size: 1rem; } .towns button:hover { background: rgba(255,255,255,.12); border-color: transparent; }
+  .towns button[aria-pressed=true] { background: #fff; color: var(--ink); }
+}
+
+.stage { padding-bottom: 176px; } .pitch .stars { display: flex; gap: 3px; margin: 0 0 12px; color: var(--peach); } .stars .icon { width: 20px; height: 20px; fill: currentColor; } .pitch .stars:empty { display: none; } #name { font-weight: 800; text-wrap: balance; } #name.long { font-size: clamp(1.8rem, 6.6vw, 3.1rem); }
+.pitch .facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; } .facts:empty { display: none; } .facts span { display: inline-flex; align-items: center; min-height: 34px; padding: 0 13px; border-radius: 99px; background: rgba(9,14,40,.74); font-weight: 650; }
+.lift { position: relative; z-index: 2; margin-top: -104px; }
+.lift .search { margin-top: 0; box-shadow: 0 30px 70px -22px rgba(3,6,24,.6), 0 0 0 1px rgba(16,22,58,.06); }
+.bad { padding: 14px 18px; border-radius: 16px; background: #fdeeee; color: var(--red-dark); font-weight: 600; } .bad:empty { display: none; }
+.trouble { margin-top: -104px; } .trouble h2 { font-size: 1.625rem; } .trouble p { margin: 8px 0 18px; color: var(--soft); max-width: 36em; } .trouble .row { padding: 0 !important; }
+#hotel { padding-bottom: clamp(56px, 7vw, 104px); } #hotel > section { margin-top: clamp(42px, 5vw, 68px); } #hotel h2 { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem); } #hotel section > p { margin-top: 10px; max-width: 44em; }
+/* photos: only the ones the hotel sends */
+.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 18px !important; } .photos button { position: relative; padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--mist); aspect-ratio: 4 / 3; } .photos button:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; } .photos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; } .photos button:hover img { transform: scale(1.03); } .photos b { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 99px; background: rgba(9,14,40,.8); color: #fff; }
+@media (min-width: 900px) { .photos { grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: 200px; } .photos button, .photos button:first-child { aspect-ratio: auto; } .photos button:first-child { grid-column: 1; grid-row: 1 / 3; } .photos[data-n="1"] { grid-template-columns: 1fr; } .photos[data-n="1"] button { grid-row: auto; height: 400px; } }
+#gallery { width: min(1080px, 100vw); max-width: none; max-height: 100dvh; margin: auto; padding: 14px; border: 0; border-radius: 26px; background: var(--night); color: #fff; } #gallery::backdrop { background: rgba(5,8,26,.82); } #gallery img { display: block; width: 100%; max-height: 74dvh; object-fit: contain; border-radius: 16px; } #gallery .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; } #gallery button { display: grid; place-items: center; min-width: 48px; min-height: 48px; border: 0; border-radius: 14px; background: rgba(255,255,255,.12); color: #fff; font-weight: 650; } #gallery [data-close] { padding: 0 18px; }
+/* rooms */
+.room-tools { margin-top: 16px; } #rooms { margin-top: 8px; }
+.option { display: grid; gap: 14px 26px; padding: 24px 0; border-top: 1px solid var(--rule); } #rooms > :first-child { border-top: 0; } .option .pic { width: 100%; aspect-ratio: 8 / 5; border-radius: 20px; object-fit: cover; } .option h3 { font: 700 1.3125rem/1.22 var(--display); letter-spacing: -.028em; } .option .chips { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: var(--soft); } .option .yes { display: flex; align-items: center; gap: 7px; margin-top: 10px; font-weight: 650; } .option .yes .icon { color: #1e6fb0; stroke-width: 2.4; } .option .left { display: inline-flex; margin-top: 10px; padding: 4px 12px; border-radius: 99px; background: #fff0dc; color: #7a4300; font-weight: 700; }
+.option .sum b { font: 800 2rem/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .option .sum small { display: block; margin-top: 4px; color: var(--soft); font-size: 1rem; } .option .total { margin-top: 5px; font-weight: 650; } .option .tax { font-size: .9375rem; line-height: 1.4; color: var(--soft); } .option .btn { width: 100%; margin-top: 14px; } .option .btn[disabled] { opacity: .6; cursor: default; }
+@media (min-width: 760px) { .option { grid-template-columns: minmax(0,1fr) 224px; } .option.has-pic { grid-template-columns: 250px minmax(0,1fr) 224px; } .option .pic { height: 100%; min-height: 176px; max-height: 230px; aspect-ratio: auto; } .option .cost { padding-left: 24px; border-left: 1px solid var(--rule); } }
+.none { display: grid; justify-items: start; gap: 6px; margin-top: 8px; padding: 30px 26px; border-radius: 28px; background: var(--mist); } .none h3 { font: 800 1.375rem/1.15 var(--display); letter-spacing: -.035em; }
+.with { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .with li { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 13px; background: var(--mist); font-weight: 600; } .with .icon { color: var(--red); }
+.pair { display: grid; gap: 42px; } @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; gap: 72px; } } .spots { margin-top: 12px; } .spots li { display: flex; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--rule); } .spots .icon { margin-top: 2px; color: var(--red); }
+.away { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 650; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.club-note { padding: 26px 24px; border-radius: 28px; background: linear-gradient(150deg, #1f2a6c, #0f173f 75%); color: #fff; } .club-note p { color: var(--night-soft); } .club-note a { color: #fff; font-weight: 650; }
+.dock { position: fixed; z-index: 45; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); background: #fff; } .dock b { display: block; font: 800 1.375rem/1.1 var(--display); letter-spacing: -.045em; } .dock small { font-size: .9375rem; color: var(--soft); } @media (min-width: 760px) { .dock { display: none; } } @media (max-width: 759px) { body:has(.dock:not([hidden])) footer { padding-bottom: 84px; } }
+#hotel[aria-busy] #rooms { opacity: .45; }
+@media (min-width: 1000px) { .lift .search { grid-template-columns: 1fr 1fr auto; } .lift .search .quick { position: static; grid-column: auto; align-items: center; margin: 0; padding: 0 6px; } .lift .quick button, .lift .quick button:hover { background: #fff; color: var(--ink); border: 1px solid var(--rule); padding: 0 16px; } .lift .quick button:hover { border-color: var(--ink); } .lift .quick button[aria-pressed=true] { background: var(--ink); color: #fff; border-color: var(--ink); } .lift .quick button:focus-visible { outline-color: var(--ink); } }
+</style>
+<!-- ============================== The hotel ============================== -->
+<section class="hero dark" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap stage"><div class="pitch"><p class="stars" id="stars"></p><h1 id="name">Loading the hotel</h1><p id="address"></p><p class="facts" id="facts"></p></div></div>
+</section>
+
+<div class="wrap trouble" id="trouble" hidden><div data-over><h2>Live rates are out of reach</h2><p id="trouble-text">We could not reach live rates for this hotel. No rooms are shown, because none were confirmed.</p><div class="row"><button type="button" class="btn" id="again">Try again</button><a class="btn calm" href="results.html" id="back">Back to search</a></div></div></div>
+
+<div id="stay" tabindex="-1" hidden>
+  <div class="wrap lift"><div class="search" data-over>
+    <button class="f when" type="button" id="when" aria-haspopup="dialog" aria-expanded="false"><span id="when-label">When</span><b id="when-text">Tonight, 1 night</b></button>
+    <button class="f who" type="button" id="who" aria-haspopup="dialog" aria-expanded="false"><span>Who</span><b id="who-text">2 adults, 1 room</b></button>
+    <div class="quick" role="group" aria-label="Quick dates"><button type="button" data-quick="tonight">Tonight</button><button type="button" data-quick="weekend">This weekend</button><button type="button" data-quick="next">Next weekend</button></div>
+    <input type="hidden" id="checkin"><input type="hidden" id="checkout"><span id="who-fields" hidden></span>
+  </div></div>
+  <div class="wrap" id="hotel">
+    <section class="photos" id="photos" aria-label="Photos"></section>
+    <section id="rooms-part" aria-labelledby="t-rooms"><h2 id="t-rooms">Choose your room</h2><p id="price-line"></p>
+      <div class="scroller pills room-tools" id="room-tools" role="group" aria-label="Which rooms"><button type="button" data-show="all" aria-pressed="true">All rooms</button><button type="button" data-show="free" aria-pressed="false">Free cancellation</button><button type="button" data-show="suite" aria-pressed="false">Suites and executive</button></div>
+      <p class="bad" id="notice" role="alert"></p><div id="rooms"></div></section>
+    <section id="about" aria-labelledby="t-about"><h2 id="t-about">About this hotel</h2><p id="description"></p></section>
+    <section id="amenities" aria-labelledby="t-with"><h2 id="t-with">What it has</h2><ul class="with" id="with"></ul></section>
+    <div class="pair" style="margin-top:clamp(42px,5vw,68px)">
+      <section aria-labelledby="t-where"><h2 id="t-where">Around the hotel</h2><p id="around"></p><ul class="spots" id="spots"></ul><a class="away" id="guide" href="cities.html">City guides</a></section>
+      <section aria-labelledby="t-rules"><h2 id="t-rules">House rules and taxes</h2><dl class="list" id="rules"></dl><p>All rates are in Canadian dollars. Cancellation terms, taxes and the full total are shown before you pay.</p><button type="button" class="btn calm" id="share" style="margin-top:16px"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span id="share-word" aria-live="polite">Copy link to this hotel</span></button></section>
+    </div>
+    <section class="club-note dark" aria-labelledby="t-club"><h2 id="t-club">Local perks are included</h2><p>Your booking comes with access to discounted products and services in the city. Your first reservation also enrolls you in the <a href="club.html">Hot Beds Club</a>, free.</p></section>
+  </div>
+</div>
+<div class="dock" id="dock" hidden><p><small>Rooms from</small><b id="dock-price"></b></p><a class="btn" href="#rooms-part">Choose a room</a></div>
+<dialog id="gallery" aria-label="Photos"><img id="shot" alt=""><div class="row"><button type="button" id="shot-back" aria-label="Previous photo"><svg class="icon"><use href="#i-left"/></svg></button><span id="shot-n" aria-live="polite"></span><button type="button" data-close>Close</button><button type="button" id="shot-next" aria-label="Next photo"><svg class="icon"><use href="#i-right"/></svg></button></div></dialog>
+<div>  <dialog id="cal" aria-label="Choose your dates">
+    <div class="head"><button type="button" id="cal-prev" aria-label="Earlier month"><svg class="icon"><use href="#i-left"/></svg></button><button type="button" id="cal-next" aria-label="Later month"><svg class="icon"><use href="#i-right"/></svg></button></div>
+    <div class="months" id="cal-months"></div>
+    <div class="foot"><span id="cal-text" role="status"></span><button type="button" class="btn" data-close>Done</button></div>
+  </dialog>
+
+  <dialog id="party" aria-label="Who is coming">
+    <div class="in">
+      <fieldset><legend>Adults</legend><div class="seg" id="adults"><label><input type="radio" name="adults" value="1"><span>1</span></label><label><input type="radio" name="adults" value="2" checked><span>2</span></label><label><input type="radio" name="adults" value="3"><span>3</span></label><label><input type="radio" name="adults" value="4"><span>4 or more</span></label></div></fieldset>
+      <div class="kids"><p><b>Children</b><small>Ages 0 to 17</small></p><div class="count" role="group" aria-label="Children"><button type="button" id="kids-less" aria-label="One child fewer"><svg class="icon"><path d="M6 12h12"/></svg></button><output id="kids-n" aria-live="polite">0</output><button type="button" id="kids-more" aria-label="One child more"><svg class="icon"><path d="M6 12h12M12 6v12"/></svg></button></div></div>
+      <div class="ages" id="ages"></div>
+      <p class="need" id="ages-need" role="status"></p>
+      <div class="passport"><label for="residency"><b>Passport</b><small>Some hotel prices depend on it</small></label><span class="box"><select id="residency"></select></span></div>
+    </div>
+    <div class="foot"><span id="party-text" role="status"></span><button type="button" class="btn" data-close>Done</button></div>
+  </dialog>
+</div>
+</main>
+<style>
+footer { background: var(--night); color: var(--night-soft); }
+footer > canvas { display: block; width: 100%; height: clamp(230px, 30vw, 380px); }
+footer .in { display: grid; gap: 34px; padding-block: 34px 36px; }
+footer h3 { font: 700 1.0625rem/1.3 var(--display); color: #fff; letter-spacing: -.015em; margin-bottom: 6px; }
+footer li a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; } footer li a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+footer .logo svg { height: 56px; } footer .say { margin-top: 12px; font: 700 1.25rem/1.2 var(--display); color: #fff; letter-spacing: -.03em; } footer .say span { font-weight: 300; }
+footer .law { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--night-rule); font-size: .9375rem; display: grid; gap: 6px; }
+@media (min-width: 640px) { footer .in { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { footer .in { grid-template-columns: 1.5fr 1fr 1.1fr 1.2fr; gap: 48px; } }
+</style>
+<footer class="dark">
+  <h2 class="hide">More from Hotbeds</h2>
+  <canvas id="shore" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <div><a class="logo" href="index.html"><svg role="img" aria-label="Hotbeds.ca" viewBox="0 0 957 325"><use href="#logo"/></svg></a><p class="say"><span>Search less.</span> Save more.</p></div>
+    <div><h3>Hotbeds</h3><ul><li><a href="cities.html">City Guides</a></li><li><a href="club.html">Hot Beds Club</a></li><li><a href="manage-booking.html">Manage a Booking</a></li><li><a href="index.html#help">Help and Contact</a></li></ul></div>
+    <div><h3>For Businesses</h3><ul><li><a href="corporate.html">Corporate</a></li><li><a href="corporate.html">Group Booking</a></li><li><a href="partners.html">Partner with Us</a></li></ul></div>
+    <div><h3>Policies</h3><ul><li><a href="legal.html">Legal</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li></ul></div>
+    <div class="law"><p>© <span id="year">2026</span> Hotbeds Inc. All rights reserved. Registered in Alberta, Canada.</p><p>Compliant with the Alberta Consumer Protection Act (Internet Sales Contract Regulation).</p></div>
+  </div>
+</footer>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Artwork, shared with the homepage. Canada at dusk, drawn in code: no photos to load.
+   Scene.hero(canvas, cam)      cam 0..6 = BC, Alberta, Prairies, home, Ontario, Quebec, Atlantic
+   Scene.portrait(canvas, art)  a stand-in picture for a hotel until its real photo arrives
+--------------------------------------------------------------------------- */
+const Scene = (() => {
+  const SEG = 1500;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const rgba = (h, a) => `rgba(${hex(h).join(',')},${a})`;
+  const random = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // Dusk in the west, full night in the east.
+  const SKY = [
+    ['#101b4b', '#2f2f78', '#8a3f82', '#ec6a78', '#ffc39b'],
+    ['#0f1945', '#2b2c70', '#733b7c', '#d95770', '#ffae88'],
+    ['#0e173f', '#282a66', '#653876', '#c84d67', '#f99a76'],
+    ['#0c1438', '#21265e', '#523270', '#b64262', '#f4806a'],
+    ['#0b1233', '#1d2257', '#462d68', '#9c3a5c', '#e56962'],
+    ['#0a102d', '#191f4f', '#3a2a62', '#7f355b', '#cb5a62'],
+    ['#080d26', '#141b48', '#262a5e', '#46366a', '#7d4a70'],
+  ];
+  const sky = cam => { const i = clamp(Math.floor(cam), 0, 5), t = clamp(cam - i, 0, 1); return SKY[i].map((c, j) => mix(c, SKY[i + 1][j], t)); };
+
+  const NEAR = s => ({ face: '#161f50', shade: '#0e1539', edge: rgba(s[4], .7), top: '#1e2a66', lit: '#ffe6c4', lit2: '#ffc58c', dim: 'rgba(150,170,240,.17)' });
+  const MID = s => { const f = mix(s[3], '#1a2156', .62); return { face: f, shade: mix(f, '#0e1539', .34), edge: rgba(s[4], .45), top: f, lit: 'rgba(255,226,190,.82)', lit2: 'rgba(255,196,140,.7)', dim: 'rgba(255,255,255,.05)' }; };
+
+  /* ---- pieces ---- */
+  function windows(c, k, x, top, w, h, cols, rows, o = {}) {
+    const r = random(o.seed || 7), ww = o.ww || 3.6, wh = o.wh || 5.4, lit = o.lit ?? .4, gx = w / cols, gy = h / rows, a = new Path2D(), b = new Path2D(), d = new Path2D();
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const v = r(); (v < lit * .72 ? a : v < lit ? b : d).rect(x + gx * (i + .5) - ww / 2, top + gy * (j + .5) - wh / 2, ww, wh);
+    }
+    c.fillStyle = k.dim; c.fill(d); c.fillStyle = k.lit2; c.fill(b); c.fillStyle = k.lit; c.fill(a);
+  }
+  function block(c, k, x, w, h, o = {}) {
+    const y = o.y || 0;
+    c.fillStyle = k.face; c.fillRect(x, y - h, w, h + 1);
+    c.fillStyle = k.shade; c.fillRect(x + w * .68, y - h, w * .32, h + 1);
+    c.fillStyle = k.edge; c.fillRect(x, y - h, 1.5, h);
+    const roof = o.roof;
+    if (roof === 'box') { c.fillStyle = k.shade; c.fillRect(x + w * .24, y - h - 7, w * .42, 7.5); }
+    if (roof === 'slant') { c.fillStyle = k.face; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w, y - h - w * .42); c.lineTo(x + w, y - h + 1); c.lineTo(x, y - h + 1); c.fill(); c.fillStyle = k.shade; c.beginPath(); c.moveTo(x + w * .68, y - h - w * .285); c.lineTo(x + w, y - h - w * .42); c.lineTo(x + w, y - h + 1); c.lineTo(x + w * .68, y - h + 1); c.fill(); }
+    if (roof === 'step') { block(c, k, x + w * .18, w * .64, 12, { y: y - h }); block(c, k, x + w * .34, w * .32, 9, { y: y - h - 12 }); }
+    if (roof === 'mast') { c.fillStyle = k.shade; c.fillRect(x + w * .3, y - h - 6, w * .4, 6.5); c.fillRect(x + w * .5 - .7, y - h - 34, 1.4, 30); }
+    if (roof === 'dome') { c.fillStyle = k.face; c.beginPath(); c.ellipse(x + w / 2, y - h, w * .34, w * .4, 0, Math.PI, 0); c.fill(); c.fillRect(x + w / 2 - .8, y - h - w * .4 - 14, 1.6, 15); }
+    if (o.cols) windows(c, k, x + 3, y - h + 5, w - 6, h - (o.foot ?? 8) - 5, o.cols, o.rows, o);
+  }
+  function gable(c, k, x, w, h, rise, roofColour, o = {}) {
+    block(c, k, x, w, h, o); const y = (o.y || 0) - h;
+    c.fillStyle = roofColour; c.beginPath(); c.moveTo(x - 3, y); c.lineTo(x + w / 2, y - rise); c.lineTo(x + w + 3, y); c.fill();
+    c.fillStyle = 'rgba(6,10,34,.34)'; c.beginPath(); c.moveTo(x + w / 2, y - rise); c.lineTo(x + w + 3, y); c.lineTo(x + w * .56, y); c.fill();
+  }
+  function hip(c, x, w, y, rise, inset, colour) { // steep hipped roof
+    c.fillStyle = colour; c.beginPath(); c.moveTo(x - 2, y); c.lineTo(x + inset, y - rise); c.lineTo(x + w - inset, y - rise); c.lineTo(x + w + 2, y); c.fill();
+    c.fillStyle = 'rgba(6,10,34,.32)'; c.beginPath(); c.moveTo(x + w * .66, y); c.lineTo(x + w * .66, y - rise); c.lineTo(x + w - inset, y - rise); c.lineTo(x + w + 2, y); c.fill();
+  }
+  function turret(c, k, x, w, h, rise, roof) {
+    block(c, k, x, w, h, { cols: 1, rows: Math.max(2, Math.round(h / 16)), seed: x + 91, lit: .7, foot: 4 });
+    c.fillStyle = roof; c.beginPath(); c.moveTo(x - 3, -h); c.lineTo(x + w / 2, -h - rise); c.lineTo(x + w + 3, -h); c.fill();
+    c.fillStyle = 'rgba(6,10,34,.34)'; c.beginPath(); c.moveTo(x + w / 2, -h - rise); c.lineTo(x + w + 3, -h); c.lineTo(x + w * .55, -h); c.fill();
+  }
+  function fir(c, x, h, colour, y = 0) {
+    c.fillStyle = colour; c.beginPath(); c.moveTo(x, y - h);
+    const n = 4, w = h * .23;
+    for (let i = 1; i <= n; i++) { const yy = y - h + h * .92 * i / n, ww = w * i / n + 1; c.quadraticCurveTo(x + ww * .3, yy - h * .07, x + ww, yy); if (i < n) c.lineTo(x + ww * .42, yy - h * .015); }
+    c.lineTo(x + 1.6, y - h * .08); c.lineTo(x + 1.6, y + 1); c.lineTo(x - 1.6, y + 1); c.lineTo(x - 1.6, y - h * .08);
+    for (let i = n; i >= 1; i--) { const yy = y - h + h * .92 * i / n, ww = w * i / n + 1; c.lineTo(x - ww, yy); c.quadraticCurveTo(x - ww * .3, yy - h * .07, x - (w * (i - 1) / n + 1) * .42, y - h + h * .92 * (i - 1) / n - (i > 1 ? h * .015 : 0)); }
+    c.fill();
+  }
+  function forest(c, x0, x1, h, colour, seed, y = 0) { const r = random(seed); for (let x = x0; x < x1; x += 6 + r() * 11) fir(c, x, h * (.55 + r() * .6), colour, y); }
+  function peak(c, s, x, w, h, o = {}) {
+    const base = o.base || mix(s[2], s[1], .35), light = mix(base, s[4], o.warm ?? .3), y = o.y || 0, r = random(Math.round(x * 13 + w * 7 + 5e4)), L = x - w * (.52 + r() * .08), R = x + w * (.5 + r() * .08);
+    c.fillStyle = base; c.beginPath(); c.moveTo(L, y); c.lineTo(x - w * .2, y - h * .58); c.lineTo(x - w * .12, y - h * .62); c.lineTo(x, y - h); c.lineTo(x + w * .13, y - h * .7); c.lineTo(x + w * .2, y - h * .64); c.lineTo(R, y); c.fill();
+    c.fillStyle = light; c.beginPath(); c.moveTo(L, y); c.lineTo(x - w * .2, y - h * .58); c.lineTo(x - w * .12, y - h * .62); c.lineTo(x, y - h); c.lineTo(x + w * .025, y - h * .8); c.lineTo(x - w * .035, y - h * .62); c.lineTo(x + w * .05, y - h * .4); c.lineTo(x - w * .05, y - h * .2); c.lineTo(x + w * .02, y); c.fill();
+    if (o.snow === 0) return;
+    const f = o.snow || .4, a = mix('#fff4ee', s[4], .25), b = mix('#aab4ea', s[2], .28);
+    c.fillStyle = b; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w * .13 * f / .3 * .82, y - h * (1 - f * .82)); c.lineTo(x + w * .085, y - h * (1 - f * .66)); c.lineTo(x + w * .07, y - h * (1 - f)); c.lineTo(x + w * .03, y - h * (1 - f * .74)); c.lineTo(x, y - h * (1 - f * .95)); c.fill();
+    c.fillStyle = a; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w * .022, y - h * (1 - f * .5)); c.lineTo(x - w * .012, y - h * (1 - f * .92)); c.lineTo(x - w * .05, y - h * (1 - f * .7)); c.lineTo(x - w * .1, y - h * (1 - f * 1.02)); c.lineTo(x - w * .12, y - h * .62 - h * (.38 - f) * .4); c.fill();
+  }
+  function hills(c, x0, x1, h, colour, seed, y = 0, step = 150) {
+    const r = random(seed); c.fillStyle = colour; c.beginPath(); c.moveTo(x0 - 110, y); let x = x0, py = y - h * .3; c.quadraticCurveTo(x0 - 30, y - h * .06, x, py);
+    while (x < x1) { const nx = x + step * (.7 + r() * .7), ny = y - h * (.35 + r() * .65); c.bezierCurveTo(x + (nx - x) * .4, py, nx - (nx - x) * .4, ny, nx, ny); x = nx; py = ny; }
+    c.quadraticCurveTo(x + 60, py + (y - py) * .7, x + 170, y); c.fill();
+  }
+  function glints(c, x0, x1, y0, y1, colour, n, seed, spread = 1) {
+    const r = random(seed); c.fillStyle = colour;
+    for (let i = 0; i < n; i++) { const t = r(), y = y0 + (y1 - y0) * t * t, m = (x0 + x1) / 2, half = (x1 - x0) / 2 * (1 - (1 - spread) * t), w = (4 + r() * 20) * (1 - t * .4); c.globalAlpha = (1 - t) * .8; c.fillRect(m + (r() * 2 - 1) * half - w / 2, y, w, 1.3); }
+    c.globalAlpha = 1;
+  }
+  function bridge(c, k, x0, x1, towers, h, deck, lights) {
+    const alpha = c.globalAlpha;
+    c.strokeStyle = k.shade; c.fillStyle = k.shade; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, -deck); c.quadraticCurveTo((x0 + x1) / 2, -deck - 9, x1, -deck); c.stroke();
+    const xs = [x0, ...towers, x1], hs = [deck, ...towers.map(() => h), deck];
+    c.lineWidth = 1.5; c.strokeStyle = k.face; const dots = [];
+    for (let i = 0; i < xs.length - 1; i++) {
+      const a = xs[i], b = xs[i + 1], ya = -hs[i], yb = -hs[i + 1], end = i === 0 || i === xs.length - 2, sag = end ? 0 : h - deck - 12;
+      c.beginPath(); for (let t = 0; t <= 1.001; t += .04) { const x = a + (b - a) * t, y = ya + (yb - ya) * (end ? (i === 0 ? t * t : 1 - (1 - t) * (1 - t)) : t) + sag * 4 * t * (1 - t); t ? c.lineTo(x, y) : c.moveTo(x, y); if (Math.round(t * 25) % 2 === 0) dots.push([x, y]); } c.stroke();
+      c.lineWidth = .7; c.globalAlpha = alpha * .6; for (let t = .08; t < 1; t += .08) { const x = a + (b - a) * t, y = ya + (yb - ya) * (end ? (i === 0 ? t * t : 1 - (1 - t) * (1 - t)) : t) + sag * 4 * t * (1 - t); c.beginPath(); c.moveTo(x, y); c.lineTo(x, -deck - 3); c.stroke(); } c.globalAlpha = alpha; c.lineWidth = 1.5;
+    }
+    towers.forEach(x => { c.fillStyle = k.face; c.fillRect(x - 5, -h - 4, 3.4, h + 6); c.fillRect(x + 1.6, -h - 4, 3.4, h + 6); [.18, .46, .74].forEach(t => c.fillRect(x - 5, -h + (h - deck) * t, 10, 3)); c.fillRect(x - 6, -h - 5, 12, 3); });
+    c.fillStyle = lights; dots.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 1.15, 0, 7); c.fill(); });
+  }
+  function chateau(c, k, x, u, roof) { // a grand railway hotel
+    const w = u * 1.0;
+    [[-1.5, .62, .6], [.88, .62, .6]].forEach(([a, b, d], i) => { block(c, k, x + a * w, b * w, d * w, { cols: 7, rows: 5, seed: 31 + i, lit: .55, ww: u * .035, wh: u * .055, foot: u * .06 }); hip(c, x + a * w, b * w, -d * w, u * .26, u * .09, roof); [.22, .5, .78].forEach(t => dormer(c, k, x + a * w + b * w * t, -d * w - u * .05, u * .07, roof)); });
+    block(c, k, x - .9 * w, 1.8 * w, .74 * w, { cols: 15, rows: 6, seed: 47, lit: .55, ww: u * .035, wh: u * .055, foot: u * .09 }); hip(c, x - .9 * w, 1.8 * w, -.74 * w, u * .3, u * .16, roof);
+    [-.7, -.5, .5, .7].forEach(t => dormer(c, k, x + t * w, -.74 * w - u * .06, u * .08, roof));
+    block(c, k, x - .32 * w, .64 * w, 1.2 * w, { cols: 5, rows: 10, seed: 63, lit: .6, ww: u * .036, wh: u * .06, foot: u * .1 }); hip(c, x - .36 * w, .72 * w, -1.2 * w, u * .46, u * .2, roof);
+    [-.18, 0, .18].forEach(t => dormer(c, k, x + t * w, -1.2 * w - u * .08, u * .09, roof));
+    turret(c, k, x - .96 * w, .17 * w, .86 * w, u * .34, roof); turret(c, k, x + .79 * w, .17 * w, .86 * w, u * .34, roof);
+    c.fillStyle = k.lit; c.beginPath(); c.arc(x, -u * .035, u * .05, Math.PI, 0); c.fill(); c.fillRect(x - u * .05, -u * .036, u * .1, u * .036);
+  }
+  function dormer(c, k, x, y, s, roof) { c.fillStyle = k.face; c.fillRect(x - s / 2, y - s * .75, s, s * .85); c.fillStyle = roof; c.beginPath(); c.moveTo(x - s * .68, y - s * .72); c.lineTo(x, y - s * 1.5); c.lineTo(x + s * .68, y - s * .72); c.fill(); c.fillStyle = k.lit; c.fillRect(x - s * .2, y - s * .55, s * .4, s * .5); }
+  function glow(c, x, y, r, colour, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); [[0, 1], [.12, .62], [.28, .32], [.5, .12], [.75, .03], [1, 0]].forEach(([t, q]) => g.addColorStop(t, rgba(colour, a * q))); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+
+  /* ---- the far line of the land, region by region ---- */
+  const FAR = [
+    (c, s) => { peak(c, s, -520, 520, 250); peak(c, s, 380, 620, 300, { snow: .44 }); peak(c, s, -90, 560, 214); peak(c, s, 640, 420, 190); peak(c, s, 130, 330, 150, { snow: .3 }); },
+    (c, s) => { peak(c, s, -430, 420, 300, { snow: .5 }); peak(c, s, 430, 470, 330, { snow: .5 }); peak(c, s, -30, 560, 390, { snow: .52 }); peak(c, s, -250, 360, 230); peak(c, s, 230, 360, 246); },
+    (c, s) => { hills(c, -900, 900, 20, mix(s[2], s[1], .3), 5, 0, 260); },
+    (c, s) => { peak(c, s, -560, 520, 190, { snow: .3 }); hills(c, -800, 800, 112, mix(s[2], s[1], .3), 21, 0, 220); },
+    (c, s) => { hills(c, -900, 900, 54, mix(s[2], s[1], .35), 17, 0, 260); },
+    (c, s) => { hills(c, -900, 900, 128, mix(s[2], s[1], .35), 23, 0, 240); },
+    (c, s) => { hills(c, -900, -160, 46, mix(s[2], s[1], .4), 41, 0, 190); hills(c, 330, 900, 34, mix(s[2], s[1], .4), 43, 0, 200); },
+  ];
+  /* ---- the city behind ---- */
+  const run = (c, k, list) => list.forEach(([x, w, h, roof, cols, rows], i) => block(c, k, x, w, h, { roof, cols, rows, seed: 11 + i * 17 + Math.abs(x), lit: .34, ww: 2.7, wh: 4 }));
+  const BACK = [
+    (c, s, k) => run(c, k, [[-250, 34, 92, 'box', 4, 9], [-206, 30, 128, 'slant', 3, 12], [-168, 36, 108, '', 4, 10], [-120, 28, 150, 'box', 3, 14], [-80, 36, 118, 'slant', 4, 11], [-34, 30, 164, 'mast', 3, 15], [6, 38, 126, 'box', 4, 12], [54, 30, 98, '', 3, 9], [94, 36, 74, 'box', 4, 7]]),
+    (c, s, k) => { hills(c, -540, 540, 78, mix(k.face, '#151c4c', .3), 9, 0, 190); run(c, k, [[-430, 34, 96, 'box', 4, 9], [-388, 30, 132, 'slant', 3, 12], [-350, 40, 112, '', 4, 10], [-300, 28, 82, 'box', 3, 7]]); },
+    (c, s, k) => run(c, k, [[-470, 36, 58, 'box', 4, 5], [-426, 32, 92, 'box', 3, 8], [-388, 40, 70, '', 4, 6], [-340, 34, 110, 'mast', 3, 10], [-298, 60, 48, 'dome', 6, 3], [-228, 36, 64, 'box', 4, 5]]),
+    (c, s, k) => run(c, k, [[-460, 38, 60, 'box', 4, 5], [-414, 34, 92, 'step', 3, 8], [-372, 42, 74, '', 4, 6], [-322, 32, 108, 'box', 3, 10], [250, 36, 104, 'slant', 4, 9], [294, 32, 82, 'box', 3, 7], [334, 42, 64, '', 5, 5], [384, 34, 92, 'step', 3, 8]]),
+    (c, s, k) => run(c, k, [[-440, 38, 96, 'box', 4, 9], [-394, 34, 146, 'box', 3, 14], [-352, 42, 122, 'step', 4, 11], [-302, 34, 184, 'mast', 3, 17], [-260, 40, 150, '', 4, 14], [-150, 36, 168, 'slant', 4, 15], [60, 40, 176, 'box', 4, 16], [108, 34, 214, 'mast', 3, 20], [150, 42, 152, 'step', 4, 14], [200, 36, 122, '', 4, 11], [246, 40, 92, 'box', 4, 8]]),
+    (c, s, k) => run(c, k, [[-470, 38, 70, 'box', 4, 6], [-424, 34, 104, 'step', 3, 9], [-382, 40, 82, 'dome', 4, 7], [250, 36, 88, 'box', 4, 8], [294, 34, 118, 'mast', 3, 11], [336, 42, 76, '', 4, 7]]),
+    (c, s, k) => bridge(c, { face: k.face, shade: k.shade }, 90, 560, [210, 430], 96, 34, 'rgba(255,226,190,.8)'),
+  ];
+  /* ---- the front ---- */
+  const FRONT = [
+    (c, s, k) => { bridge(c, k, -700, -140, [-560, -290], 150, 44, k.lit); forest(c, -760, -640, 74, '#0d1438', 71); hills(c, 170, 760, 40, '#0f1740', 8, 0, 130); forest(c, 210, 740, 92, '#0b1132', 77, -12); boat(c, k, 40, .9); block(c, k, 128, 64, 34, { cols: 7, rows: 2, seed: 5, lit: .8 }); },
+    (c, s, k) => { hills(c, -760, 760, 26, '#101844', 12, 0, 170); forest(c, -740, -190, 86, '#0c1336', 55, -6); lodge(c, k, 40, 1); forest(c, 250, 740, 98, '#0b1132', 57, -4); fir(c, -150, 118, '#0a0f2d'); fir(c, -122, 88, '#0a0f2d'); fir(c, 232, 126, '#0a0f2d'); },
+    (c, s, k) => { hills(c, -760, 760, 14, '#141b49', 14, 0, 260); elevator(c, k, -60, 1.12, '#8f2f45'); elevator(c, k, 74, .92, '#b0405a'); elevator(c, k, 188, .78, '#7b2c48'); train(c, k, 330, -8); poles(c, -740, 740); },
+    (c, s, k) => { block(c, k, -262, 62, 78, { cols: 6, rows: 5, seed: 3, lit: .5, roof: 'box' }); block(c, k, 190, 74, 92, { cols: 7, rows: 6, seed: 4, lit: .5, roof: 'step' }); block(c, k, -356, 82, 56, { cols: 8, rows: 3, seed: 6, lit: .5 }); block(c, k, 274, 92, 62, { cols: 9, rows: 4, seed: 9, lit: .45 }); home(c, k); forest(c, -760, -366, 74, '#0c1336', 61); forest(c, 372, 760, 80, '#0c1336', 63); fir(c, -196, 54, '#0a0f2d'); fir(c, 186, 58, '#0a0f2d'); },
+    (c, s, k) => { c.save(); c.scale(1, .92); needle(c, k, -34); c.restore(); block(c, k, -214, 74, 128, { cols: 7, rows: 9, seed: 13, lit: .5, roof: 'box' }); block(c, k, -128, 60, 92, { cols: 6, rows: 6, seed: 14, lit: .5 }); stadium(c, k, 74); block(c, k, 180, 66, 146, { cols: 6, rows: 11, seed: 15, lit: .48, roof: 'slant' }); block(c, k, 256, 84, 96, { cols: 8, rows: 7, seed: 16, lit: .46, roof: 'step' }); block(c, k, -330, 104, 74, { cols: 10, rows: 5, seed: 18, lit: .44, roof: 'box' }); block(c, k, 352, 96, 60, { cols: 9, rows: 4, seed: 19, lit: .44 }); boat(c, k, -420, 1.05); },
+    (c, s, k) => { c.fillStyle = '#111945'; c.beginPath(); c.moveTo(-430, 0); c.bezierCurveTo(-330, -6, -250, -58, -170, -62); c.lineTo(190, -62); c.bezierCurveTo(260, -58, 330, -10, 420, 0); c.fill(); c.save(); c.translate(0, -60); chateau(c, k, 8, 112, '#2f6f78'); c.restore(); forest(c, -178, 196, 40, '#0b1132', 65, -4); town(c, k, -420, 11); town(c, k, -168, 15); town(c, k, 40, 16); town(c, k, 250, 12); steeple(c, k, -196, 1); steeple(c, k, 468, .84); },
+    (c, s, k) => { rowhouses(c, k, -560, 11); c.fillStyle = '#0b1132'; c.beginPath(); c.moveTo(60, 2); c.bezierCurveTo(96, -20, 120, -50, 158, -54); c.bezierCurveTo(214, -58, 246, -36, 300, -30); c.bezierCurveTo(356, -24, 392, -8, 420, 2); c.fill(); c.fillStyle = '#141c4c'; c.beginPath(); c.moveTo(60, 2); c.bezierCurveTo(96, -20, 120, -50, 158, -54); c.lineTo(168, -30); c.lineTo(140, 2); c.fill(); lighthouse(c, k, 184, -52); boat(c, k, -60, 1.1); },
+  ];
+  function boat(c, k, x, u) { c.save(); c.translate(x, 6); c.scale(u, u); c.fillStyle = '#0a0f2d'; c.beginPath(); c.moveTo(-34, -7); c.lineTo(36, -7); c.lineTo(28, 4); c.lineTo(-27, 4); c.fill(); c.fillStyle = k.face; c.fillRect(-16, -17, 32, 10.5); c.fillRect(-8, -24, 14, 7.5); c.fillStyle = k.lit; for (let i = 0; i < 6; i++) c.fillRect(-13.5 + i * 5, -14, 2.8, 3.6); c.fillRect(-5, -21.5, 8, 2.8); c.fillStyle = k.shade; c.fillRect(1, -36, 1.2, 13); c.restore(); }
+  function lodge(c, k, x, u) { c.save(); c.translate(x, 0); c.scale(u, u); const roof = '#3a2f63'; block(c, k, -92, 208, 46, { cols: 17, rows: 3, seed: 21, lit: .7, foot: 6, ww: 4, wh: 6 }); hip(c, -92, 208, -46, 34, 26, roof); gable(c, k, -58, 48, 60, 46, roof, { cols: 3, rows: 3, seed: 22, lit: .9, foot: 6, ww: 5, wh: 8 }); gable(c, k, 30, 48, 60, 46, roof, { cols: 3, rows: 3, seed: 23, lit: .9, foot: 6, ww: 5, wh: 8 }); [-20, 14, 92].forEach(a => dormer(c, k, a, -52, 12, roof)); c.fillStyle = k.shade; c.fillRect(-78, -96, 8, 26); c.fillRect(96, -92, 8, 24); c.restore(); }
+  function elevator(c, k, x, u, colour) { c.save(); c.translate(x, 0); c.scale(u, u); const dark = mix(colour, '#0b1132', .42), light = mix(colour, '#ffb48c', .24); c.fillStyle = colour; c.beginPath(); c.moveTo(-34, 1); c.lineTo(-34, -118); c.lineTo(-20, -142); c.lineTo(-20, -168); c.lineTo(-13, -180); c.lineTo(13, -180); c.lineTo(20, -168); c.lineTo(20, -142); c.lineTo(34, -118); c.lineTo(34, 1); c.fill(); c.fillStyle = dark; c.beginPath(); c.moveTo(8, 1); c.lineTo(8, -180); c.lineTo(13, -180); c.lineTo(20, -168); c.lineTo(20, -142); c.lineTo(34, -118); c.lineTo(34, 1); c.fill(); c.fillStyle = light; c.fillRect(-34, -118, 2, 118); c.fillRect(-20, -168, 2, 26); c.fillStyle = dark; c.fillRect(34, -48, 40, 49); c.beginPath(); c.moveTo(32, -48); c.lineTo(54, -62); c.lineTo(76, -48); c.fill(); c.fillStyle = k.lit; c.fillRect(-7, -160, 7, 9); c.fillRect(-22, -36, 8, 10); c.fillRect(48, -34, 9, 11); c.restore(); }
+  function train(c, k, x, y) { c.save(); c.translate(x, y); for (let i = 0; i < 5; i++) { const a = -i * 118; c.fillStyle = i ? k.face : mix(k.face, '#c92a37', .72); c.beginPath(); c.roundRect ? c.roundRect(a - 112, -23, 112, 19, i ? 3 : [3, 13, 4, 3]) : c.rect(a - 112, -23, 112, 19); c.fill(); c.fillStyle = k.edge; c.fillRect(a - 110, -23, 104, 1.2); c.fillStyle = k.lit; for (let j = 0; j < (i ? 9 : 5); j++) c.fillRect(a - 105 + j * 11.4, -18.5, 7.6, 5.6); c.fillStyle = '#090e2a'; c.fillRect(a - 104, -4, 22, 4); c.fillRect(a - 30, -4, 22, 4); } glow(c, 6, -13, 46, '#ffe6c4', .5); c.restore(); }
+  function poles(c, x0, x1) { c.strokeStyle = 'rgba(9,14,42,.85)'; c.fillStyle = 'rgba(9,14,42,.9)'; c.lineWidth = .8; for (let x = x0; x < x1; x += 150) { c.fillRect(x, -62, 2, 62); c.fillRect(x - 9, -58, 20, 1.6); c.beginPath(); c.moveTo(x - 8, -58); c.quadraticCurveTo(x + 75, -48, x + 142, -58); c.moveTo(x + 10, -58); c.quadraticCurveTo(x + 85, -47, x + 160, -58); c.stroke(); } }
+  function needle(c, k, x) { c.fillStyle = k.face; c.beginPath(); c.moveTo(x - 8, 1); c.quadraticCurveTo(x - 3.4, -120, x - 3, -252); c.lineTo(x + 3, -252); c.quadraticCurveTo(x + 3.4, -120, x + 8, 1); c.fill(); c.fillStyle = k.shade; c.beginPath(); c.moveTo(x + 1.4, 1); c.lineTo(x + 1, -252); c.lineTo(x + 3, -252); c.quadraticCurveTo(x + 3.4, -120, x + 8, 1); c.fill(); c.fillStyle = k.face; c.beginPath(); c.moveTo(x - 6, -222); c.lineTo(x - 15, -234); c.lineTo(x - 13, -243); c.lineTo(x + 13, -243); c.lineTo(x + 15, -234); c.lineTo(x + 6, -222); c.fill(); c.fillStyle = k.lit; c.fillRect(x - 13.5, -236.6, 27, 2.6); c.fillStyle = k.face; c.fillRect(x - 1, -304, 2, 54); c.fillRect(x - 4, -262, 8, 9); glow(c, x, -304, 18, '#ff4757', .85); c.fillStyle = '#ff8a90'; c.beginPath(); c.arc(x, -304, 1.9, 0, 7); c.fill(); }
+  function stadium(c, k, x) { c.fillStyle = k.top; c.beginPath(); c.ellipse(x, -24, 66, 37, 0, Math.PI, 0); c.fill(); c.fillStyle = k.shade; c.beginPath(); c.moveTo(x + 14, -24); c.quadraticCurveTo(x + 26, -52, x + 8, -60.5); c.bezierCurveTo(x + 44, -58, x + 64, -42, x + 66, -24); c.fill(); c.fillStyle = k.face; c.fillRect(x - 70, -25, 140, 26); c.fillStyle = k.lit2; for (let i = 0; i < 17; i++) c.fillRect(x - 65 + i * 7.9, -18, 4.6, 5); }
+  function town(c, k, x, seed) { const r = random(seed), roofs = ['#8f3047', '#5b2f63', '#2f6f78', '#7a3552']; for (let i = 0; i < 6; i++) { const w = 28 + r() * 14, h = 26 + r() * 20; gable(c, k, x, w, h, 13 + r() * 9, roofs[i % 4], { cols: 3, rows: 2, seed: seed * 9 + i, lit: .72, foot: 5, ww: 4, wh: 6 }); x += w + 1; } }
+  function steeple(c, k, x, u) { c.save(); c.translate(x, 0); c.scale(u, u); block(c, k, -12, 24, 78, { cols: 1, rows: 3, seed: 8, lit: 1, ww: 6, wh: 11, foot: 20 }); c.fillStyle = '#c3cbe8'; c.beginPath(); c.moveTo(-14, -78); c.lineTo(0, -146); c.lineTo(14, -78); c.fill(); c.fillStyle = '#7f89b8'; c.beginPath(); c.moveTo(0, -146); c.lineTo(14, -78); c.lineTo(3, -78); c.fill(); c.fillStyle = '#c3cbe8'; c.fillRect(-.7, -158, 1.4, 13); c.fillRect(-3.4, -154, 6.8, 1.4); c.restore(); }
+  function rowhouses(c, k, x, n) { const cols = ['#b23a52', '#2f7f86', '#d98a54', '#4a5bb0', '#c9566b', '#3c8a72', '#8a4a86', '#dba45c', '#3b6fae', '#a83a48', '#5a7f9e'], r = random(77); for (let i = 0; i < n; i++) { const w = 38, h = 52 + r() * 16, face = mix(cols[i], '#141c4c', .4), kk = { ...k, face, shade: mix(face, '#0b1132', .42) }; block(c, kk, x, w, h, { seed: i + 3 }); c.fillStyle = '#0d1438'; c.fillRect(x - 1, -h - 3, w + 2, 4); c.fillStyle = k.lit; [[8, 14], [24, 14], [8, 33], [24, 33]].forEach(([a, b], j) => { c.fillStyle = r() < .72 ? k.lit : 'rgba(12,18,52,.65)'; c.fillRect(x + a - 1, -h + b - 6, 7.6, 10.5); }); c.fillStyle = 'rgba(12,18,52,.7)'; c.fillRect(x + 15, -11, 8, 12); x += w; } }
+  function lighthouse(c, k, x, y) { c.save(); c.translate(x, y); const g = c.createLinearGradient(0, 0, -560, -46); g.addColorStop(0, 'rgba(255,236,206,.5)'); g.addColorStop(.35, 'rgba(255,236,206,.2)'); g.addColorStop(1, 'rgba(255,236,206,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, -103); c.lineTo(-600, -178); c.lineTo(-600, -76); c.fill(); c.fillStyle = '#eef0fa'; c.beginPath(); c.moveTo(-14, 4); c.lineTo(-8.6, -92); c.lineTo(8.6, -92); c.lineTo(14, 4); c.fill(); c.save(); c.clip(); c.fillStyle = '#c92a37'; c.fillRect(-20, -78, 40, 17); c.fillRect(-20, -42, 40, 19); c.fillStyle = 'rgba(24,30,84,.42)'; c.beginPath(); c.moveTo(3, 4); c.lineTo(1.8, -92); c.lineTo(20, -92); c.lineTo(20, 4); c.fill(); c.restore(); c.fillStyle = '#0b1132'; c.fillRect(-12, -95, 24, 4); c.fillStyle = k.lit; c.fillRect(-6.4, -109, 12.8, 14); c.fillStyle = '#c92a37'; c.beginPath(); c.moveTo(-9, -109); c.quadraticCurveTo(0, -122, 9, -109); c.fill(); c.fillRect(-.8, -124, 1.6, 8); glow(c, 0, -102, 44, '#ffe6c4', .75); c.restore(); gable(c, k, x + 30, 40, 22, 15, '#8f3047', { y: y + 10, cols: 3, rows: 1, lit: 1, ww: 5, wh: 7, foot: 5 }); }
+
+  // The Hotbeds sign, lit once and reused.
+  let sign = null;
+  function makeSign() {
+    const d = Scene.signPaths; if (!d) return null;
+    const a = document.createElement('canvas'), z = 1.5; a.width = 760 * z; a.height = 300 * z; const c = a.getContext('2d'); c.scale(z, z); c.translate(-260, 40);
+    const word = new Path2D(d.word), flame = new Path2D(d.flame);
+    c.save(); c.shadowColor = '#ff4d5a'; c.shadowBlur = 46 * z; c.fillStyle = '#ff5964'; c.fill(word, 'evenodd'); c.fill(flame, 'evenodd'); c.restore();
+    c.fillStyle = '#fff1e6'; c.fill(word, 'evenodd'); c.fillStyle = '#ff4552'; c.fill(flame, 'evenodd'); return a;
+  }
+  function home(c, k) {
+    const tier = (x, w, y, h, cols, rows, seed, lit) => { block(c, k, x, w, h, { y, cols, rows, seed, lit, foot: 5, ww: 4.4, wh: 6.6 }); c.fillStyle = k.edge; c.fillRect(x - 3, y - h - 1.5, w + 6, 2.2); };
+    tier(-82, 164, -146, 64, 12, 4, 83, .62); tier(-124, 248, -90, 58, 19, 4, 82, .5); tier(-168, 336, -30, 62, 26, 4, 81, .5);
+    c.fillStyle = k.shade; c.fillRect(-172, -31, 344, 32); for (let i = 0; i < 16; i++) { if (i > 5 && i < 10) continue; c.fillStyle = i % 5 === 3 ? k.lit2 : k.lit; c.beginPath(); c.arc(-157 + i * 21, -17, 6, Math.PI, 0); c.rect(-163 + i * 21, -17, 12, 18); c.fill(); }
+    c.fillStyle = k.shade; [-66, -22, 22, 66].forEach(x => c.fillRect(x - 1.1, -230, 2.2, 22)); c.fillRect(-78, -221, 156, 1.7); c.fillRect(-78, -229, 156, 1.7);
+    c.fillStyle = '#c92a37'; c.beginPath(); c.moveTo(-34, -31); c.lineTo(34, -31); c.lineTo(42, -20); c.lineTo(-42, -20); c.fill(); c.fillStyle = '#fff2df'; c.fillRect(-26, -19, 52, 20); c.fillStyle = 'rgba(20,28,76,.5)'; [-9, 8].forEach(x => c.fillRect(x, -19, 1.6, 20)); glow(c, 0, -10, 74, '#ffd9a8', .6);
+    if (!sign) sign = makeSign(); if (sign) c.drawImage(sign, -108, -294, 216, 85);
+  }
+
+  function stars(c, w, h, cam, no) { const r = random(99), n = Math.round(w / 8), a = clamp(.25 + cam * .13, .25, 1); c.fillStyle = '#fff'; for (let i = 0; i < n; i++) { const x = r() * w, y = r() * r() * h * .72; if (no && x > no[0] && x < no[2] && y > 58 && y < no[3]) { r(); r(); continue; } c.globalAlpha = a * (.25 + r() * .75); const s = r() < .12 ? 1.7 : 1; c.fillRect(x, y, s, s); } c.globalAlpha = 1; }
+  function moon(c, x, y, r, a, high = 1) { const tone = mix('#ffc9a0', '#f6f3ff', high); c.globalAlpha = a; glow(c, x, y, r * 9, mix('#ffb58c', '#dfe6ff', high), .42); c.fillStyle = tone; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = 'rgba(150,160,215,.28)'; [[-.3, -.2, .24], [.28, .18, .3], [-.12, .42, .16]].forEach(([dx, dy, q]) => { c.beginPath(); c.arc(x + dx * r, y + dy * r, q * r, 0, 7); c.fill(); }); c.globalAlpha = 1; }
+
+  function fit(canvas, max = 2.5) {
+    const d = Math.min(devicePixelRatio || 1, max), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
+    const c = canvas.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, w, h, d];
+  }
+
+  let veil = null; const SKYSTOPS = (ground, zoom) => [0, clamp(1 - 330 * zoom / ground, .2, .62), clamp(1 - 190 * zoom / ground, .4, .8), clamp(1 - 74 * zoom / ground, .6, .92), 1];
+  /* ground = px from the top to the waterline; zoom = size of one drawing unit */
+  function hero(canvas, cam, { ground, zoom = 1, focus = .5, fast = false, clear = null, haze = null }) {
+    const [c, w, h] = fit(canvas, fast ? 1.5 : 2.5); if (!w) return;
+    const s = sky(cam), g = c.createLinearGradient(0, 0, 0, ground);
+    SKYSTOPS(ground, zoom).forEach((t, i) => g.addColorStop(t, s[i]));
+    c.fillStyle = g; c.fillRect(0, 0, w, ground + 1);
+    stars(c, w, ground, cam, clear); const mid = w * focus;
+    if (cam > 2.3) moon(c, mid + Math.min(w * .36, 330 * zoom), Math.max(clear ? clear[3] + 24 : -99, ground - (cam - 2.3) * 84 * zoom - 4), 17 * Math.max(zoom, .75), 1, clamp((cam - 2.6) / 2.6, 0, 1));
+    const sun = clamp(1 - cam / 3.2, 0, 1); if (sun) { c.globalAlpha = sun; glow(c, mid - 120 * zoom, ground - 14, 520 * zoom, '#ffdcb8', .85); c.globalAlpha = 1; }
+    const TALL = [.9, .69, 1, 1, 1, 1, 1]; // keeps every peak below the words
+    const layer = (list, speed, kit) => { for (let i = 0; i < 7; i++) { const x = mid + (i - cam) * SEG * speed * zoom; if (x < -900 * zoom || x > w + 900 * zoom) continue; c.save(); c.translate(x, ground); const q = zoom * (list === FAR ? TALL[i] : 1); c.scale(q, q); list[i](c, s, kit); c.restore(); } };
+    layer(FAR, .5); layer(BACK, .72, MID(s));
+    // water
+    const q = c.createLinearGradient(0, ground, 0, ground + Math.min(h - ground, 300 * zoom)); q.addColorStop(0, mix(s[3], '#141b49', .5)); q.addColorStop(.28, mix(s[2], '#0d1438', .6)); q.addColorStop(1, '#0b1230');
+    c.fillStyle = q; c.fillRect(0, ground, w, h - ground);
+    if (h > ground + 4) { const n = Math.round(w / 9); glints(c, 0, w, ground + 3, h, rgba(s[4], .75), n, 5); glints(c, mid - 260 * zoom, mid + 260 * zoom, ground + 3, h, '#ffe6c4', Math.round(n * .6), 9, .4); }
+    if (h > ground + 24 && !fast) { c.save(); c.beginPath(); c.rect(haze ? haze[1] : 0, ground, w, h - ground); c.clip(); c.globalAlpha = .2; for (let i = 0; i < 7; i++) { const x = mid + (i - cam) * SEG * zoom; if (x < -900 * zoom || x > w + 900 * zoom) continue; c.save(); c.translate(x, ground); c.scale(zoom, -zoom * .55); FRONT[i](c, s, NEAR(s)); c.restore(); } c.restore(); const f = c.createLinearGradient(0, ground, 0, h); f.addColorStop(.3, 'rgba(11,18,48,0)'); f.addColorStop(.96, '#0b1230'); c.fillStyle = f; c.fillRect(0, ground, w, h - ground); }
+    layer(FRONT, 1, NEAR(s));
+    if (haze) { // the land dissolves into open sky behind the words: haze = [clear up to, faded in by] in px
+      const o = veil || (veil = document.createElement('canvas')), d = c.getTransform().a, H = Math.ceil(ground); o.width = Math.ceil(haze[1] * d); o.height = Math.ceil(H * d);
+      const q = o.getContext('2d'); q.scale(d, d); const v = q.createLinearGradient(0, 0, 0, ground); SKYSTOPS(ground, zoom).forEach((t, i) => v.addColorStop(t, s[i])); q.fillStyle = v; q.fillRect(0, 0, haze[1], H);
+      q.globalCompositeOperation = 'destination-in'; const m = q.createLinearGradient(haze[0], 0, haze[1], 0); m.addColorStop(0, '#000'); m.addColorStop(.5, 'rgba(0,0,0,.86)'); m.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = m; q.fillRect(0, 0, haze[1], H);
+      c.drawImage(o, 0, 0, haze[1], H); c.save(); c.beginPath(); c.rect(0, 0, haze[0], ground); c.clip(); stars(c, w, ground, cam, clear); c.restore();
+    }
+  }
+
+  /* ---- hotel pictures ---- */
+  const BUILD = {
+    slab: (c, k) => { block(c, k, -118, 236, 176, { cols: 15, rows: 9, seed: 5, lit: .5, ww: 7, wh: 10, foot: 28, roof: 'box' }); c.fillStyle = k.shade; c.fillRect(-150, -28, 300, 29); c.fillStyle = k.lit; for (let i = 0; i < 13; i++) c.fillRect(-142 + i * 22.4, -21, 15, 17); porch(c, k, 0); },
+    tower: (c, k) => { block(c, k, -66, 132, 232, { cols: 9, rows: 14, seed: 6, lit: .5, ww: 7, wh: 9, foot: 34, roof: 'box' }); block(c, k, 66, 74, 118, { cols: 5, rows: 6, seed: 7, lit: .5, ww: 7, wh: 9, foot: 34 }); c.fillStyle = k.shade; c.fillRect(-150, -32, 300, 33); c.fillStyle = k.lit; for (let i = 0; i < 13; i++) c.fillRect(-142 + i * 22.4, -24, 15, 19); porch(c, k, -10); },
+    terrace: (c, k) => {
+      const f = [[-146, 296], [-146, 284], [-146, 254], [-146, 212], [-146, 160], [-128, 96]];
+      f.forEach(([x, w], i) => {
+        const y = -i * 26; c.fillStyle = k.face; c.fillRect(x, y - 26, w, 26.5); c.fillStyle = k.shade; c.fillRect(x + w - 44, y - 26, 44, 26.5);
+        const r = random(40 + i); for (let j = 0; j * 21 < w - 16; j++) { c.fillStyle = r() < .62 ? k.lit : r() < .5 ? k.lit2 : k.dim; c.fillRect(x + 8 + j * 21, y - 20, 15, 16); }
+        c.fillStyle = '#2a3678'; c.fillRect(x - 4, y - 28, w + 10, 3); c.fillStyle = k.edge; c.fillRect(x - 4, y - 28, w + 10, 1);
+        if (i && i < 5) { fir(c, x + w + 12, 12, '#0b1132', y); fir(c, x + w + 20, 9, '#0b1132', y); }
+      });
+      c.fillStyle = k.shade; c.fillRect(-112, -170, 54, 13); porch(c, k, -86);
+    },
+    chateau: (c, k) => chateau(c, k, 0, 128, '#33757c'),
+    grand: (c, k) => chateau(c, k, 0, 136, '#2c6a62'),
+    lodge: (c, k) => { c.save(); c.translate(-16, 0); c.scale(1.26, 1.26); lodge(c, k, 0, 1); c.restore(); },
+    mansion: (c, k) => { block(c, k, 34, 92, 214, { cols: 7, rows: 13, seed: 8, lit: .5, ww: 6.5, wh: 9, foot: 30, roof: 'box' }); const m = { ...k, face: '#39407c', shade: '#252b5e' }; block(c, m, -128, 176, 116, { seed: 9 }); c.fillStyle = '#4a3b74'; c.beginPath(); c.moveTo(-132, -116); c.lineTo(-118, -148); c.lineTo(38, -148); c.lineTo(52, -116); c.fill(); [-96, -40, 16].forEach(x => dormer(c, m, x, -120, 20, '#5a4887')); c.fillStyle = m.edge; c.fillRect(-132, -118, 184, 2.4); for (let j = 0; j < 2; j++) for (let i = 0; i < 6; i++) { const x = -114 + i * 27.5, y = -88 + j * 46; c.fillStyle = (i + j) % 4 === 3 ? k.lit2 : k.lit; c.beginPath(); c.arc(x + 6.5, y, 6.5, Math.PI, 0); c.rect(x, y, 13, 18); c.fill(); } porch(c, k, -40); },
+  };
+  Object.assign(BUILD, {
+    // two wings around a taller centre
+    wings: (c, k) => { block(c, k, -158, 104, 92, { cols: 7, rows: 5, seed: 12, lit: .56, ww: 7, wh: 9, foot: 6 }); block(c, k, 56, 104, 92, { cols: 7, rows: 5, seed: 17, lit: .5, ww: 7, wh: 9, foot: 6 }); block(c, k, -60, 122, 152, { cols: 8, rows: 8, seed: 15, lit: .54, ww: 7, wh: 9, foot: 30 }); [[-162, 110, -92], [54, 110, -92], [-64, 130, -152]].forEach(([x, w, y]) => { c.fillStyle = '#2a3678'; c.fillRect(x, y - 4, w, 4.5); c.fillStyle = k.edge; c.fillRect(x, y - 4, w, 1); }); c.fillStyle = k.lit; [-54, -43, 36, 47].forEach(x => c.fillRect(x, -23, 7.5, 18)); porch(c, k, 0); },
+    // a tall tower with a lit crown and a lower hall
+    crown: (c, k) => { block(c, k, -150, 92, 74, { cols: 6, rows: 4, seed: 22, lit: .55, ww: 7, wh: 9, foot: 8 }); block(c, k, -58, 118, 214, { cols: 8, rows: 13, seed: 23, lit: .52, ww: 7, wh: 9, foot: 34 }); c.fillStyle = k.lit2; c.fillRect(-58, -218, 118, 4); c.fillStyle = k.shade; c.fillRect(-42, -230, 86, 12); block(c, k, 60, 74, 142, { cols: 5, rows: 8, seed: 24, lit: .5, ww: 7, wh: 9, foot: 34 }); c.fillStyle = k.shade; c.fillRect(-58, -32, 192, 33); c.fillStyle = k.lit; for (let i = 0; i < 8; i++) c.fillRect(-50 + i * 23, -24, 15, 19); porch(c, k, 0); },
+    // a stone corner building with a cornice and arched ground floor
+    corner: (c, k) => { const m = { ...k, face: '#2c3370', shade: '#1b2154' }; block(c, m, -112, 200, 168, { cols: 10, rows: 7, seed: 33, lit: .58, ww: 8, wh: 12, foot: 40 }); c.fillStyle = '#4a4f92'; c.fillRect(-120, -176, 216, 8); c.fillStyle = m.edge; c.fillRect(-120, -176, 216, 1.4); c.fillStyle = '#4a4f92'; c.fillRect(-114, -46, 204, 4); for (let i = 0; i < 8; i++) { if (i === 3 || i === 4) continue; c.fillStyle = i % 3 === 1 ? k.lit2 : k.lit; c.beginPath(); c.arc(-94 + i * 23.5, -25, 7.5, Math.PI, 0); c.rect(-101.5 + i * 23.5, -25, 15, 21); c.fill(); } porch(c, k, -12); },
+    // steep gables, balconies, log fires
+    alpine: (c, k) => { const roof = '#43376c', g = (x, w, h, r, o) => gable(c, k, x, w, h, r, roof, { lit: .84, foot: 5, ww: 8, wh: 10, ...o }); g(-150, 92, 82, 48, { cols: 5, rows: 4, seed: 41 }); g(56, 100, 90, 52, { cols: 6, rows: 4, seed: 42 }); g(-66, 134, 124, 74, { cols: 8, rows: 6, seed: 43 }); c.fillStyle = k.edge; [-28, -48, -68, -88, -108].forEach(y => c.fillRect(-64, y - 1, 130, 1)); c.fillStyle = k.lit; c.beginPath(); c.moveTo(-15, -132); c.lineTo(1, -164); c.lineTo(17, -132); c.fill(); c.fillStyle = k.face; c.fillRect(0, -164, 2, 33); c.fillStyle = k.shade; c.fillRect(-128, -132, 9, 24); c.fillRect(126, -142, 9, 26); porch(c, k, 1); },
+    // a bright grid, like its name
+    grid: (c, k) => { const r = random(77); block(c, k, -92, 184, 196, { seed: 5 }); for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const v = r(); c.fillStyle = v < .4 ? k.lit : v < .62 ? k.lit2 : k.dim; c.fillRect(-84 + i * 19, -188 + j * 17, 14, 12); } c.fillStyle = k.shade; c.fillRect(-120, -32, 240, 33); c.fillStyle = k.lit; for (let i = 0; i < 11; i++) c.fillRect(-113 + i * 21, -24, 15, 19); c.fillStyle = k.edge; c.fillRect(-92, -197.5, 184, 2); porch(c, k, 0); },
+  });
+  // What stands behind a hotel when the skyline alone would not say where it is.
+  const PLACE = {
+    airport: (c, s, k) => { c.fillStyle = k.face; c.beginPath(); c.moveTo(116, 1); c.lineTo(120, -116); c.lineTo(136, -116); c.lineTo(140, 1); c.fill(); c.beginPath(); c.moveTo(106, -116); c.lineTo(100, -136); c.lineTo(156, -136); c.lineTo(150, -116); c.fill(); c.fillStyle = k.lit; c.fillRect(103, -132, 50, 8); c.fillStyle = k.face; c.fillRect(110, -143, 36, 7); c.fillRect(127, -166, 1.6, 24); glow(c, 128, -166, 15, '#ff4757', .8); },
+    plane: c => { c.save(); c.translate(-122, -124); c.rotate(-.2); c.scale(.86, .86); const g = c.createLinearGradient(-90, 0, -24, 0); g.addColorStop(0, 'rgba(255,230,205,0)'); g.addColorStop(1, 'rgba(255,230,205,.6)'); c.fillStyle = g; c.beginPath(); c.moveTo(-90, 1.5); c.lineTo(-20, -1); c.lineTo(-20, 2.5); c.fill(); c.fillStyle = '#f2ecff'; c.beginPath(); c.moveTo(-26, -1); c.lineTo(-33, -12); c.lineTo(-27, -12); c.lineTo(-15, -3); c.lineTo(20, -3); c.quadraticCurveTo(29, -1, 30, 1); c.quadraticCurveTo(26, 4, 18, 4); c.lineTo(-20, 4); c.fill(); c.fillStyle = '#b9bfe4'; c.beginPath(); c.moveTo(4, 2); c.lineTo(-13, 17); c.lineTo(-7, 17); c.lineTo(15, 3); c.fill(); c.restore(); },
+    parliament: (c, s, k) => { const roof = mix('#2f7a80', s[3], .34); c.save(); c.translate(40, 0); c.scale(.8, .8); c.fillStyle = mix(k.face, '#151c4c', .35); c.beginPath(); c.moveTo(-200, 1); c.bezierCurveTo(-120, -4, -80, -30, -20, -32); c.lineTo(170, -32); c.bezierCurveTo(210, -30, 230, -10, 260, 1); c.fill(); c.translate(0, -31); block(c, k, -6, 176, 46, { cols: 15, rows: 3, seed: 3, lit: .66, foot: 4 }); hip(c, -6, 176, -46, 28, 14, roof); [22, 54, 122, 150].forEach(x => dormer(c, k, x, -50, 9, roof)); [-12, 156].forEach(x => { block(c, k, x, 20, 62, { cols: 1, rows: 3, seed: 8, lit: .7, foot: 4 }); c.fillStyle = roof; c.beginPath(); c.moveTo(x - 2, -62); c.lineTo(x + 10, -98); c.lineTo(x + 22, -62); c.fill(); }); block(c, k, 70, 26, 142, { cols: 2, rows: 8, seed: 9, lit: .4, foot: 10 }); c.fillStyle = k.face; c.fillRect(67, -146, 32, 5); c.fillStyle = k.lit; c.beginPath(); c.arc(83, -127, 8, 0, 7); c.fill(); c.strokeStyle = k.shade; c.lineWidth = 1.3; c.beginPath(); c.moveTo(83, -132); c.lineTo(83, -127); c.lineTo(87, -125); c.stroke(); c.fillStyle = roof; c.beginPath(); c.moveTo(68, -146); c.lineTo(83, -200); c.lineTo(98, -146); c.fill(); c.fillStyle = 'rgba(6,10,34,.26)'; c.beginPath(); c.moveTo(83, -200); c.lineTo(98, -146); c.lineTo(86, -146); c.fill(); c.fillStyle = k.face; c.fillRect(82.4, -222, 1.3, 24); c.fillStyle = '#e4606a'; c.fillRect(84, -221, 14, 8); c.restore(); },
+    gondola: (c, s, k) => { c.strokeStyle = 'rgba(235,225,255,.5)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(-230, -96); c.quadraticCurveTo(0, -150, 236, -250); c.stroke(); [[-91, -132.5], [86, -190.5]].forEach(([x, y]) => { c.fillStyle = 'rgba(235,225,255,.7)'; c.fillRect(x - .6, y, 1.2, 9); c.fillStyle = '#c92a37'; c.beginPath(); c.roundRect ? c.roundRect(x - 10, y + 8, 20, 16, 4) : c.rect(x - 10, y + 8, 20, 16); c.fill(); c.fillStyle = k.lit; c.fillRect(x - 7, y + 11, 14, 6); }); },
+    falls: (c, s, k) => { // the Horseshoe: near at the sides, far in the middle, mist where it lands
+      const r = random(19), u = x => (x - 88) / 122, top = x => -122 + 30 * (1 - u(x) ** 2), foot = x => 6 - 8 * (1 - u(x) ** 2);
+      c.fillStyle = '#141b48'; c.beginPath(); c.moveTo(-260, 40); c.lineTo(-260, -82); c.lineTo(-70, -88); c.lineTo(-44, -128); c.lineTo(-30, -124); c.lineTo(-30, 40); c.fill(); c.beginPath(); c.moveTo(206, 40); c.lineTo(206, -124); c.lineTo(224, -134); c.lineTo(300, -130); c.lineTo(300, 40); c.fill(); forest(c, 208, 300, 30, '#0b1132', 14, -128);
+      c.fillStyle = mix(s[3], '#4a58ac', .62); c.fillRect(-30, -97, 236, 60);
+      const g = c.createLinearGradient(0, -124, 0, 12); g.addColorStop(0, '#ffe9de'); g.addColorStop(.14, '#d6daf8'); g.addColorStop(.5, '#8f9ce2'); g.addColorStop(1, '#6b7bd0'); c.fillStyle = g; c.beginPath(); c.moveTo(-34, foot(-34)); for (let x = -34; x <= 210; x += 4) c.lineTo(x, top(x)); for (let x = 210; x >= -34; x -= 4) c.lineTo(x, foot(x)); c.fill();
+      for (let i = 0; i < 110; i++) { const x = -32 + r() * 240, y = top(x) + 3 + r() * 30, h = (foot(x) - y) * (.4 + r() * .6); c.fillStyle = r() < .6 ? 'rgba(255,255,255,.34)' : 'rgba(46,60,150,.34)'; c.fillRect(x, y, .8 + r() * 2.2, h); }
+      c.strokeStyle = '#fff1e6'; c.lineWidth = 1.8; c.beginPath(); for (let x = -34; x <= 210; x += 4) x === -34 ? c.moveTo(x, top(x)) : c.lineTo(x, top(x)); c.stroke();
+      [[88, 0, 84, .95], [24, 2, 62, .75], [152, 2, 66, .75], [88, 4, 130, .5]].forEach(([x, y, q, a]) => glow(c, x, y, q, '#eef1ff', a)); },
+  };
+  function porch(c, k, x) { c.fillStyle = '#c92a37'; c.beginPath(); c.moveTo(x - 30, -33); c.lineTo(x + 30, -33); c.lineTo(x + 37, -22); c.lineTo(x - 37, -22); c.fill(); c.fillStyle = '#fff2df'; c.fillRect(x - 21, -21, 42, 22); c.fillStyle = 'rgba(20,28,76,.55)'; c.fillRect(x - 1, -21, 2, 22); glow(c, x, -8, 78, '#ffd9a8', .55); }
+  function lamp(c, x) { c.fillStyle = '#0a0f2d'; c.fillRect(x - 1, -46, 2, 47); c.fillRect(x - 1, -46, 11, 1.8); glow(c, x + 9, -43, 34, '#ffe6c4', .8); c.fillStyle = '#fff2df'; c.fillRect(x + 5.5, -45, 7, 3); }
+  function portrait(canvas, stay) {
+    const [c, w, h] = fit(canvas); if (!w) return; const cam = stay.cam, s = sky(cam), z = Math.min(w / 356, h / 246), ground = h - Math.max(26, h * .13), k = NEAR(s);
+    const g = c.createLinearGradient(0, 0, 0, ground); [0, .3, .56, .82, 1].forEach((t, i) => g.addColorStop(t, s[i])); c.fillStyle = g; c.fillRect(0, 0, w, h); stars(c, w, ground, cam);
+    if (cam > 3 && stay.moon !== 0) moon(c, w * (stay.moon || .82), h * .2, 11 * z, 1);
+    const at = (x, q, f) => { c.save(); c.translate(x, ground); c.scale(q, q); f(); c.restore(); };
+    at(w / 2 + (stay.far || 0) * z, z * .82, () => FAR[Math.round(cam)](c, s)); if (stay.back !== 0) at(w / 2 + (stay.back || 0) * z, z * .92, () => BACK[Math.round(cam)](c, s, MID(s)));
+    (stay.place || []).forEach(n => at(w / 2 + (stay.off || 0) * z, z, () => PLACE[n](c, s, MID(s))));
+    const water = stay.water, q = c.createLinearGradient(0, ground, 0, h); if (water) { q.addColorStop(0, mix(s[3], '#141b49', .5)); q.addColorStop(1, '#0d1438'); } else { q.addColorStop(0, '#1a2353'); q.addColorStop(1, '#0c1233'); }
+    c.fillStyle = q; c.fillRect(0, ground, w, h - ground + 1); if (water) { glints(c, 0, w, ground + 2, h, rgba(s[4], .8), 46, 7); glints(c, w * .24, w * .76, ground + 2, h, '#ffe6c4', 38, 3, .7); }
+    if (stay.trees) at(w / 2, z, () => { forest(c, -250, -118, 96, '#0f1741', 31 + stay.cam * 5); forest(c, 126, 250, 104, '#0f1741', 37 + stay.cam * 5); });
+    at(w / 2 + (stay.x || 0) * z, z * (stay.size || 1), () => BUILD[stay.build](c, k));
+    at(w / 2, z, () => { if (stay.trees) { fir(c, -166, 74, '#0a0f2d', 6); fir(c, 172, 88, '#0a0f2d', 6); } if (!water) { lamp(c, -140); lamp(c, 128); } if (water) boat(c, k, 128, .62); });
+  }
+  return { hero, portrait, signPaths: null, reset: () => { sign = null; } };
+})();
+Scene.signPaths = {"word":"M317.9 92.8c-1 .4-.9-4.3-.9 57.5 0 63-.1 57.4 1.2 57.4h8.4c11.2.1 13.9 0 14.4-.5.3-.4.3-.4.3-19.2 0-24.2.2-27.3 1.3-31 4.5-14.7 25.7-17.7 32.3-4.6 2.2 4.4 2.2 3.9 2.2 31.2.1 23.3.1 23.3.5 23.7s21.5.7 23 .3c.9-.2.9 1.3.9-25.6 0-25.2 0-25.9-.6-30.7a31 31 0 0 0-13.5-22.8c-11.8-7.8-32.7-6.9-43.2 2-3 2.6-2.7 4.5-2.8-17.8 0-20.1 0-19.4-.9-19.8-.4-.2-22.2-.2-22.6-.1m273 0c-4.4.1-4.4.1-4.8.5-.4.7-.5 113.4 0 113.9s1 .6 7.3.5c7.9-.1 7 .7 7-6.1 0-7-.1-6.8 3.2-3.6 9.5 9.6 23.2 13 38.5 9.5 25-5.9 37.1-34.5 25.5-60.8-10.1-23.1-45-29.7-63.3-12-3.3 3.1-3 4.6-3-15 0-21.8-.1-25.9-.6-26.5-.4-.5-1.3-.6-9.8-.4m261.5 0-5 .2c-.6.5-.6.6-.6 21.9 0 24.8.3 22.7-2.6 19.9-19.1-18.4-53.7-11.2-64.3 13.5a46 46 0 0 0 4.2 44.2c14.6 19.3 45.1 22.2 60.5 5.8 2.7-2.9 2.6-3 2.7 3.6.1 5.1.1 5.1.5 5.4.6.5 13.3.5 13.9.1.4-.4.5-113 .1-113.9q-.3-.8-2.9-.8zm-328.8 11.8c-1.2.2-1.2-.1-1.3 10.5-.1 10.2-.1 10.2-.8 10.5l-5.5.1c-6.9.1-6.2-1.1-6.1 10 0 10.3-.9 9 6.2 9.1s6.1-3 6.2 19.9c.2 21 .1 20.4 1.2 24.5 4 15 18.5 22.2 38.1 18.9q12.5-2 10.9-6.6l-2.1-5.8c-3.5-10-3.3-9.8-6.1-8.5-7.6 3.7-14.8 1.7-17-4.7-.8-2.3-1-36.7-.2-37.3.4-.4.8-.4 10.3-.4 11 0 10.4.1 10.7-1 .2-.9 0-16.9-.2-17.3-.4-.6-.8-.7-10.4-.7s-10.2 0-10.5-.7c-.2-.2-.2-3-.3-9.5 0-10.1 0-10.1-.6-10.6-.3-.3-20.5-.7-22.5-.4m-67.2 18.7a43 43 0 0 0-40.8 33.8 42 42 0 0 0 35.9 51.2c30.3 4.5 53.9-13.7 53.9-41.6 0-24.6-16.6-41.7-42-43.4zm263.8 1.5a41.7 41.7 0 0 0-36.6 51.8c5.4 23.3 25.8 35.3 53.6 31.4 7.4-1 16.4-5.5 21.4-10.4 2.2-2.2 2.2-2.3-1.3-6-5.7-6.1-5.3-5.8-6.8-4.5l-2 1.6c-13.2 10.9-34.8 9.2-45-3.5-3.1-3.8-6-10.5-5.4-12.6.2-.8-1.1-.8 33.7-.8 32.7 0 32.7 0 33.2-.4.6-.7.7-1.6.6-5.9-.7-25.9-19.8-43-45.4-40.7m189.3 0-2.5.2c-18.9 1.8-30.5 14.3-27.3 29.5 2.3 10.7 10 15.4 31.2 18.8 11.2 1.8 14.9 2.9 17.7 5.3a8.6 8.6 0 0 1-.7 13.6c-9.3 6.2-28.6 4.7-41.6-3.3-4-2.5-3.2-3-7.1 4.5-2.9 5.6-2.9 5.4.3 7.3 20.6 12.4 53.6 10.3 63.7-4.1 5.9-8.3 4.7-21.7-2.4-27.4-5.8-4.6-12.3-6.6-29.5-9.3-9.9-1.5-14.7-4.1-16.1-8.7-4.2-13.4 22.1-18.7 40.6-8.1 1.9 1.1 2 1 4-2.8l2.6-4.8c1.8-3.3 1.8-3.2-1.9-5.1-4.8-2.6-9.3-4-16.3-5.1-2.7-.5-12-.8-14.7-.5m-188 12.6q-13.9 1.7-20.6 13.5c-2 3.4-3.4 8.7-2.6 9.6.6.6 51 .7 52 .1.5-.4.5-1.3-.1-3.8a26 26 0 0 0-28.7-19.4m-94.7.4c-32.3 2.9-34.8 51.8-2.9 57.5 18.7 3.3 34.1-11.3 32.6-30.9-1.2-16.8-13.8-28.1-29.7-26.6m188.4.2c-17 2.3-27 18.8-22.5 36.9 7.1 28.5 47.6 27.6 53.6-1.3 4.2-20.7-11.1-38.3-31.1-35.6m-358.5 5.6c-24.8 4.1-22.6 43.8 2.5 45.2 13.9.8 23.8-11.7 21.5-27a21 21 0 0 0-24-18.2","flame":"M 728.3 23.3 C 727.8 23.5 727.1 23.8 726.6 24 C 721.6 26 713.1 34.3 711 39.2 C 708.6 44.7 708.5 45.6 708.4 52.6 C 708.4 56.5 708.5 58.1 708.7 59.2 C 710.2 68.1 706.7 74.5 700.6 73.8 C 696.3 73.3 694.7 70.5 694.6 63.7 C 694.6 59.1 694.3 58.7 692.3 60.1 C 690.7 61.3 686.4 66.7 685 69.4 C 684.7 70 684.2 70.8 683.9 71.3 C 683.6 71.8 683.1 72.8 682.8 73.5 C 682.5 74.2 682 75.3 681.7 75.9 C 681.4 76.5 680.9 77.9 680.6 79 C 680.3 80.2 679.9 81.5 679.7 81.9 C 679.4 82.8 678.6 86.6 678.4 88.6 C 678.4 89.1 678.2 90.4 678 91.4 C 677.6 93.9 677.5 95.8 677.6 97.3 C 677.7 98 677.9 99.7 678.1 101 C 678.5 104.3 679.1 107.6 679.6 108.7 C 679.8 109.2 680.3 110.2 680.5 111 C 682 115.2 686.3 122.2 687.9 123.1 C 688.7 123.6 689.7 123.3 691.8 121.8 C 694.2 120.2 696.6 118.6 697.4 118.2 C 697.9 118 698.7 117.5 699.2 117.2 C 699.7 116.9 700.6 116.5 701.2 116.2 C 708 113.5 708.7 112.1 706 106.3 C 705.7 105.7 705.2 104.5 704.9 103.6 C 704.6 102.7 704.2 101.6 704 101.3 C 703.8 100.9 703.3 99.8 702.9 98.8 C 702.5 97.8 702 96.5 701.8 96.1 C 700.8 93.6 702.4 93.2 706 95 C 706.7 95.4 707.9 96 708.7 96.3 C 709.4 96.6 710.4 97.1 710.8 97.3 C 711.2 97.6 712 97.9 712.5 98.2 C 713 98.4 713.8 98.8 714.3 99 C 717 100.4 717.9 99.7 719.1 95.5 C 719.4 94.3 719.9 92.8 720.1 92.3 C 720.3 91.7 720.7 90.3 721 89.1 C 721.3 87.9 721.8 86.3 722.1 85.5 C 722.4 84.7 722.9 83 723.2 81.8 C 724.7 76.3 725.9 75.7 727.1 80 C 727.3 80.9 727.7 81.8 727.8 82.2 C 728.1 82.7 728.9 85.4 729.2 86.8 C 729.3 87 729.6 87.7 729.8 88.3 C 730.1 88.9 730.5 90.3 730.7 91.4 C 731 92.5 731.3 93.8 731.5 94.3 C 731.7 94.8 732.1 95.9 732.3 96.8 C 733.1 99.2 733.4 99.7 734.5 99.7 C 735 99.7 739 98 740.3 97.3 C 740.7 97 741.8 96.6 742.6 96.3 C 743.4 95.9 744.6 95.4 745.3 95.1 C 749.2 93.1 750.1 94.5 747.9 99.1 C 747.5 99.9 746.9 101.1 746.6 101.8 C 746.4 102.5 746 103.4 745.8 103.7 C 745.5 104.1 745.1 105.1 744.8 106 C 744.5 106.9 743.9 108.2 743.6 109 C 742.2 112.1 742.6 113.3 745.4 114.5 C 749.8 116.3 753.4 118.2 754.8 119.2 C 755.1 119.5 755.9 120.1 756.6 120.5 C 757.2 120.9 758.4 121.7 759.1 122.2 C 761.6 124 762.2 124.2 763.4 123.3 C 764.3 122.6 766.4 120 766.9 118.9 C 767.2 118.5 767.6 117.7 767.9 117.1 C 768.3 116.6 768.8 115.4 769.2 114.5 C 769.6 113.5 770.1 112.5 770.2 112.2 C 770.4 112 770.8 110.7 771.2 109.4 C 771.6 108.1 772.1 106.7 772.3 106.3 C 773.5 103.6 773.8 89.7 772.7 88.2 C 772.1 87.3 772 87.4 769.2 90.4 C 763.9 96.3 759 92.8 762.1 85.3 C 764 80.8 763.9 69.1 762 64.7 C 761.7 64.1 761.3 62.9 761.1 62.2 C 759.7 57.7 755.5 52.4 751.7 50.1 C 749.8 48.9 749.5 49.3 749.8 52.4 C 750.7 61.5 745.3 65.1 739.4 59.4 C 736.8 57 733.3 52 731.7 48.8 C 729.5 44.1 729 42.9 728.5 39.4 C 727.9 35.1 728.5 30.4 730.4 25.9 C 731.5 23.2 730.7 22.2 728.3 23.3 "};
+</script>
+<script>
+{
+/* ===========================================================================
+   LIVE PAGE. No hotel, room, price, tax, policy or review is written in this file. It shows only what your server sends, and hides the rest.
+
+   GET  /api/hotel?id&checkin&checkout&adults&children&child_age[]&residency
+        { data: { id, name, address, city, citySlug, region, stars, score, reviews, badge, demand, description, images[], amenities[], landmarks[],
+                  location_summary, checkin_time, checkout_time, front_desk, id_requirement, taxes_not_included: [ { name, amount } ], tax_note, hasEcoFee, ecoFeePerNight,
+                  rooms: [ { book_hash, name, category, beds, sleeps, sqft, price, img, left, free_cancellation_before, cancellation_note, non_refundable, taxes_not_included, tax_note } ] } }
+   POST /api/prebook { book_hash }  ->  { prebook_hash, price, currency }        Any error status means the rate is gone.
+
+   price is for one night. No price is ever passed to checkout from this page: only the prebook hash is.
+=========================================================================== */
+/* ---------- small helpers, as on the homepage ---------- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const query = list => list.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&');
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const REGIONS = { ALL: 'All Canada', ON: 'Ontario', BC: 'British Columbia', AB: 'Alberta', QC: 'Quebec', PR: 'Prairies', AT: 'Atlantic' };
+
+/* ---------- the skyline, as on the booking page ---------- */
+const CAM = { BC: 0, AB: 1, PR: 2, ALL: 3, ON: 4, QC: 5, AT: 6 }; let cam = CAM.ALL, flight = 0;
+function paint(fast) {
+  const sky = $('#sky'), h = sky.clientHeight, top = sky.getBoundingClientRect(), range = document.createRange(), wide = innerWidth >= 1000, words = $$('.pitch > *').filter(n => n.offsetParent);
+  const right = n => { range.selectNodeContents(n); return Math.max(0, ...[...range.getClientRects()].filter(r => r.width).map(r => r.right)); }, text = Math.max(...words.flatMap(n => [...n.childNodes]).map(right));
+  const over = $('[data-over]'), ground = over && over.offsetParent ? over.getBoundingClientRect().top - top.top + 22 : h - 28, end = Math.max(...words.map(n => n.getBoundingClientRect().bottom)) - top.top;
+  if (wide) { const zoom = Math.min(.82, (ground - 84) / 330, Math.max(.36, (top.width - text) / 470)); Scene.hero(sky, cam, { ground, zoom, fast, focus: Math.min(.8, (text + top.width) / 2 / top.width), haze: [text + 6, text + 120] }); }
+  else Scene.hero(sky, cam, { ground, fast, zoom: Math.max(.24, Math.min(.5, (ground - end - 6) / 300)), clear: [0, 0, top.width, end + 6] });
+}
+function travel(to) {
+  cancelAnimationFrame(flight); const from = cam, dist = Math.abs(to - from); if (!dist || calm.matches) { cam = to; return paint(); }
+  const t0 = performance.now(), T = Math.min(1900, 720 + dist * 300), step = now => { const t = Math.min(1, (now - t0) / T); cam = from + (to - from) * ease(t); if (t < 1) { paint(true); flight = requestAnimationFrame(step); } else { cam = to; paint(); } }; flight = requestAnimationFrame(step);
+}
+
+const MAX_NIGHTS = 30, asked = new URLSearchParams(location.search), hotelId = (asked.get('id') || '').trim();
+const text = v => v == null ? '' : String(v).trim(), list = v => Array.isArray(v) ? v.filter(Boolean) : [], money = (v, d = 2) => '$' + Number(v).toLocaleString('en-CA', { minimumFractionDigits: d, maximumFractionDigits: d }), many = (k, one, more) => k === 1 ? '1 ' + one : k + ' ' + more;
+if (hotelId) { $('meta[name=robots]').content = 'index, follow'; $('link[rel=canonical]').href = 'https://hotbeds.ca/hotel.html?id=' + encodeURIComponent(hotelId); }
+/* ---------- dates: always the guest's own clock ---------- */
+const day = (d, n = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const nights = (a, b) => Math.round((b - a) / 864e5);
+const say = (d, o = { month: 'short', day: 'numeric' }) => d.toLocaleDateString('en-CA', o).replace('.', '');
+const today = () => day(new Date());
+const QUICK = {
+  tonight: () => [today(), day(today(), 1)],
+  weekend: () => { const t = today(), w = t.getDay(), a = w === 6 || w === 0 ? t : day(t, 5 - w); return [a, day(a, w === 6 || w === 0 ? 1 : 2)]; },
+  next: () => { const t = today(), w = t.getDay(), a = day(t, w === 0 ? 5 : 12 - w); return [a, day(a, 2)]; },
+};
+let stay = QUICK.tonight();
+const trip = () => ({ checkin: iso(stay[0]), checkout: iso(stay[1]) });
+function place(box, by) { // beside the field on a computer, a sheet from the bottom on a phone
+  if (innerWidth <= 760) return void (box.style.left = box.style.top = ''); const r = by.getBoundingClientRect(), h = box.offsetHeight, below = innerHeight - r.bottom - 16;
+  box.style.left = Math.max(12, Math.min(r.left - 60, innerWidth - box.offsetWidth - 12)) + 'px'; box.style.top = (below > h ? r.bottom + 12 : Math.max(12, r.top - h - 12)) + 'px';
+}
+
+/* ---------- who is coming: the supplier needs each child's age and the passport country ---------- */
+const party = $('#party'), who = { guests: '2', ages: [], residency: 'CA' }, agesMissing = () => who.ages.some(a => a === '');
+const LANDS = 'AD AE AF AG AI AL AM AO AR AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+const landName = (() => { try { const n = new Intl.DisplayNames(['en-CA'], { type: 'region' }); return c => n.of(c); } catch { return c => c; } })();
+$('#residency').innerHTML = [['CA', landName('CA')], ...LANDS.filter(c => c !== 'CA').map(c => [c, landName(c)]).sort((a, b) => a[1].localeCompare(b[1]))].map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('');
+const partyWords = () => { const n = who.ages.length, a = who.guests === '4' ? '4 or more adults' : who.guests === '1' ? '1 adult' : who.guests + ' adults'; return a + (n ? ', ' + (n === 1 ? '1 child' : n + ' children') : ''); };
+const whoQuery = () => [['guests', who.guests], ['residency', who.residency], ['children', String(who.ages.length)], ...who.ages.filter(a => a !== '').map(a => ['child_age[]', a])];
+const stayQuery = () => [['checkin', iso(stay[0])], ['checkout', iso(stay[1])], ...whoQuery()];
+function drawWho() {
+  const n = who.ages.length, words = partyWords(); $('#who-text').textContent = n ? words : words + (who.guests === '4' ? '' : ', 1 room'); $('#party-text').textContent = words; $('#kids-n').textContent = n; $('#kids-less').disabled = !n; $('#kids-more').disabled = n > 3;
+  $('#who-fields').innerHTML = whoQuery().map(([k, v]) => `<input type="hidden" name="${k}" value="${esc(v)}">`).join('');
+}
+function drawAges() { $('#ages').innerHTML = who.ages.map((a, i) => `<label>Child ${i + 1} age<span class="box"><select data-age="${i}"><option value="">Choose</option>${Array.from({ length: 18 }, (_, y) => `<option value="${y}"${a === String(y) ? ' selected' : ''}>${y ? y + (y === 1 ? ' year' : ' years') : 'Under 1'}</option>`).join('')}</select></span></label>`).join(''); }
+const kids = n => { who.ages = Array.from({ length: n }, (_, i) => who.ages[i] ?? ''); drawAges(); needAges(false); drawWho(); if (party.open) place(party, $('#who')); };
+function needAges(loud) { $('#ages-need').textContent = loud ? 'Add each child’s age, so the price is right.' : ''; $$('[data-age]').forEach(s => { if (loud && !s.value) s.setAttribute('aria-invalid', 'true'); else s.removeAttribute('aria-invalid'); }); }
+function openParty(loud) { party.showModal(); $('#who').setAttribute('aria-expanded', 'true'); place(party, $('#who')); needAges(loud); (loud ? $('[data-age][aria-invalid]') : $('#adults :checked'))?.focus({ preventScroll: true }); }
+$('#who').addEventListener('click', () => openParty(false)); $('#kids-less').addEventListener('click', () => kids(who.ages.length - 1)); $('#kids-more').addEventListener('click', () => kids(who.ages.length + 1));
+$('#adults').addEventListener('change', e => { who.guests = e.target.value; drawWho(); }); $('#residency').addEventListener('change', e => { who.residency = e.target.value; drawWho(); });
+$('#ages').addEventListener('change', e => { who.ages[+e.target.dataset.age] = e.target.value; if (e.target.value) e.target.removeAttribute('aria-invalid'); if (!agesMissing()) $('#ages-need').textContent = ''; drawWho(); });
+let partyWas = ''; party.addEventListener('close', () => { $('#who').setAttribute('aria-expanded', 'false'); const now = JSON.stringify(who); if (now !== partyWas && !agesMissing()) { partyWas = now; links(); } }); partyWas = JSON.stringify(who);
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="results.html"], a[href^="hotel.html"]'); if (a && agesMissing()) { e.preventDefault(); openParty(true); } }, true);
+
+$$('[data-quick]').forEach(b => b.addEventListener('click', () => setStay(...QUICK[b.dataset.quick]())));
+
+function setStay(a, b) {
+  stay = [a, b]; const n = nights(a, b), word = n === 1 ? '1 night' : n + ' nights', same = q => { const [x, y] = QUICK[q](); return +x === +a && +y === +b; };
+  $('#checkin').value = iso(a); $('#checkout').value = iso(b);
+  const now = +a === +today(); $('#when-label').textContent = now ? 'When' : 'When, ' + word;
+  $('#when-text').textContent = now ? 'Tonight, ' + word : `${say(a)} to ${a.getMonth() === b.getMonth() ? b.getDate() : say(b)}`;
+  $$('[data-quick]').forEach(x => x.setAttribute('aria-pressed', same(x.dataset.quick)));
+  links();
+}
+
+/* ---------- calendar ---------- */
+const cal = $('#cal'); let month = null, half = false, long = false;
+function drawCal() {
+  const t = today(), html = [0, 1].map(k => {
+    const m = new Date(month.getFullYear(), month.getMonth() + k, 1), count = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    const cells = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(x => `<span aria-hidden="true">${x}</span>`).join('') + '<span></span>'.repeat(m.getDay());
+    const days = Array.from({ length: count }, (_, i) => { const d = new Date(m.getFullYear(), m.getMonth(), i + 1), a = +d === +stay[0], b = !half && +d === +stay[1], mid = !half && d > stay[0] && d < stay[1];
+      return `<button type="button" data-d="${iso(d)}" class="${a ? 'a' + (half ? '' : ' b2') : ''}${b ? 'b' : ''}${mid ? 'mid' : ''}" ${d < t ? 'disabled' : ''} aria-label="${say(d, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}" aria-pressed="${a || b}" tabindex="-1">${i + 1}</button>`; }).join('');
+    return `<div><h3>${say(m, { month: 'long', year: 'numeric' })}</h3><div class="days">${cells}${days}</div></div>`; }).join('');
+  $('#cal-months').innerHTML = html; $('#cal-prev').disabled = month <= new Date(t.getFullYear(), t.getMonth(), 1);
+  const n = nights(...stay); $('#cal-text').textContent = half ? long ? `Stays are up to ${MAX_NIGHTS} nights, so this starts over from ${say(stay[0])}.` : `From ${say(stay[0])}. Now pick your last day.` : `${say(stay[0])} to ${say(stay[1])}, ${n === 1 ? '1 night' : n + ' nights'}`;
+  const first = $(`[data-d="${iso(stay[0])}"]`, cal) || $('.days button:not(:disabled)', cal); if (first) first.tabIndex = 0;
+}
+$('#when').addEventListener('click', () => {
+  month = new Date(stay[0].getFullYear(), stay[0].getMonth(), 1); half = long = false; drawCal(); cal.showModal(); $('#when').setAttribute('aria-expanded', 'true');
+  place(cal, $('#when'));
+  $('.days [tabindex="0"]', cal)?.focus({ preventScroll: true });
+});
+$('#cal-months').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; long = false; const [y, m, d] = b.dataset.d.split('-').map(Number), pick = new Date(y, m - 1, d);
+  if (!half || pick <= stay[0]) { stay = [pick, day(pick, 1)]; half = true; } else { if (nights(stay[0], pick) > MAX_NIGHTS) { stay = [pick, day(pick, 1)]; long = true; } else { half = false; setStay(stay[0], pick); } } if (half) { setStay(stay[0], stay[1]); half = true; } drawCal(); $(`[data-d="${b.dataset.d}"]`, cal)?.focus(); });
+$('#cal-months').addEventListener('keydown', e => { const go = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], b = e.target.closest('[data-d]'); if (!go || !b) return; e.preventDefault(); const [y, m, d] = b.dataset.d.split('-').map(Number), to = new Date(y, m - 1, d + go); if (to < today()) return; if (!$(`[data-d="${iso(to)}"]`, cal)) { month = new Date(to.getFullYear(), to.getMonth(), 1); drawCal(); } $(`[data-d="${iso(to)}"]`, cal)?.focus(); });
+$('#cal-prev').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); drawCal(); });
+$('#cal-next').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); drawCal(); });
+cal.addEventListener('close', () => $('#when').setAttribute('aria-expanded', 'false'));
+$$('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); }); });
+
+
+/* ---------- the stay the guest came with ---------- */
+{
+  const read = k => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(asked.get(k) || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }, a = read('checkin'), b = read('checkout'); let from = a && a >= today() ? a : today(), to = b && b > from && nights(from, b) <= MAX_NIGHTS ? b : day(from, 1);
+  const adults = asked.get('guests') || asked.get('adults'), land = (asked.get('residency') || '').toUpperCase(), n = Math.max(0, Math.min(4, parseInt(asked.get('children'), 10) || 0)), told = asked.getAll('child_age[]');
+  if (/^[1-4]$/.test(adults || '')) who.guests = adults; if (land === 'CA' || LANDS.includes(land)) who.residency = land; who.ages = Array.from({ length: n }, (_, i) => /^(1[0-7]|\d)$/.test(told[i] || '') ? told[i] : '');
+  $(`#adults [value="${who.guests}"]`).checked = true; $('#residency').value = who.residency; drawAges(); partyWas = JSON.stringify(who); stay = [from, to];
+}
+
+/* ---------- loading: every change of dates or guests asks the server again ---------- */
+let hotel = null, show = 'all', loadedFor = '', run = 0;
+const hotelQuery = () => query([['id', hotelId], ['checkin', iso(stay[0])], ['checkout', iso(stay[1])], ['adults', who.guests], ['children', String(who.ages.length)], ['residency', who.residency], ...who.ages.map(a => ['child_age[]', a])]);
+function links() { drawWho(); $('#back').href = 'results.html?' + query(stayQuery()); if (!half && !agesMissing() && hotelQuery() !== loadedFor) load(); }
+cal.addEventListener('close', () => { half = false; links(); }); party.addEventListener('close', () => { if (!agesMissing()) links(); });
+async function load(keep) {
+  const q = hotelQuery(), mine = ++run; loadedFor = q; if (!keep) $('#notice').textContent = ''; $('#hotel').setAttribute('aria-busy', 'true'); let data = null;
+  if (hotelId) try { const res = await fetch('/api/hotel?' + q); if (res.ok) data = (await res.json())?.data || null; } catch {}
+  if (mine !== run) return; $('#hotel').removeAttribute('aria-busy'); if (!data || !text(data.name)) return out(); hotel = data; draw();
+}
+function out() {
+  hotel = null; $('#trouble').hidden = false; $('#stay').hidden = $('#dock').hidden = true; $('#name').className = ''; $('#name').textContent = hotelId ? 'Hotel unavailable' : 'Pick a hotel first'; $('#stars').innerHTML = $('#facts').innerHTML = $('#address').textContent = ''; document.title = 'Hotel unavailable | HotBeds.ca';
+  $('#trouble h2').textContent = hotelId ? 'Live rates are out of reach' : 'No hotel was chosen'; $('#trouble-text').textContent = hotelId ? 'We could not reach live rates for this hotel. No rooms are shown, because none were confirmed.' : 'Search for a city and open any hotel to see its rooms.'; $('#again').hidden = !hotelId; paint();
+}
+$('#again').addEventListener('click', () => load());
+
+/* ---------- the hotel on screen ---------- */
+const fees = x => { const own = Array.isArray(x.taxes_not_included) ? x.taxes_not_included : hotel.taxes_not_included, all = list(own).map(t => `${text(t.name)} ${money(t.amount)}`); if (hotel.hasEcoFee && Number(hotel.ecoFeePerNight) > 0) all.push(`Eco Fee ${money(hotel.ecoFeePerNight)} a night`); return all.length ? 'Not included: ' + all.join(', ') : text(x.tax_note) || text(hotel.tax_note); };
+const until = s => { const d = new Date(s); return isNaN(d) ? text(s) : d.toLocaleString('en-CA', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).replace(/^(\S+)\. /, '$1 '); };
+function draw() {
+  const h = hotel, first = $('#stay').hidden, name = text(h.name); $('#trouble').hidden = true; $('#stay').hidden = false; document.title = `${name} | HotBeds.ca`; $('meta[name=description]').content = `${name}${text(h.city) ? ', ' + text(h.city) : ''}: rooms, location and live prices in Canadian dollars on Hotbeds.ca.`;
+  $('#name').textContent = name; $('#name').className = name.length > 26 ? 'long' : ''; $('#address').textContent = text(h.address) || text(h.city);
+  const stars = Math.max(0, Math.min(5, Math.round(+h.stars) || 0)); $('#stars').innerHTML = stars ? icon('star').repeat(stars) + `<span class="hide">${many(stars, 'star', 'stars')}</span>` : '';
+  const score = typeof h.score === 'number' ? h.score : null, word = score >= 4.7 ? 'Exceptional' : score >= 4.5 ? 'Excellent' : score >= 4 ? 'Very good' : score >= 3.5 ? 'Good' : '';
+  $('#facts').innerHTML = [score !== null && [score.toFixed(1), word, typeof h.reviews === 'number' ? `${h.reviews.toLocaleString('en-CA')} reviews` : ''].filter(Boolean).join(', '), text(h.badge), text(h.demand)].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('');
+  drawPhotos();
+  $('#about').hidden = !text(h.description); $('#description').textContent = text(h.description);
+  const has = list(h.amenities); $('#amenities').hidden = !has.length; $('#with').innerHTML = has.map(a => `<li>${icon('check')}${esc(text(a.label ?? a.name ?? a))}</li>`).join('');
+  $('#around').textContent = text(h.location_summary); $('#around').hidden = !text(h.location_summary); $('#spots').innerHTML = list(h.landmarks).map(l => `<li>${icon('pin')}<span>${esc(text(l.name ?? l))}</span></li>`).join('');
+  const slug = text(h.citySlug); $('#guide').href = slug ? 'city.html?city=' + encodeURIComponent(slug) : 'cities.html'; $('#guide').textContent = slug ? `${slug.replace(/-/g, ' ')} city guide` : 'City guides';
+  $('#rules').innerHTML = [['Check-in', h.checkin_time], ['Check-out', h.checkout_time], ['Front desk', h.front_desk], ['ID required', h.id_requirement], ['Taxes and fees', fees({}).replace('Not included: ', 'Not included in the rate: ')]].filter(x => text(x[1])).map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(text(v))}</dd></div>`).join('');
+  drawRooms(); const to = CAM[text(h.region)]; first && to !== undefined ? travel(to) : paint();
+}
+function drawPhotos() {
+  const shots = list(hotel.images); $('#photos').hidden = !shots.length; $('#photos').dataset.n = Math.min(5, shots.length); $('#photos').innerHTML = shots.slice(0, 5).map((s, i) => `<button type="button" data-shot="${i}" aria-label="Open photo ${i + 1} of ${shots.length}"><img src="${esc(s)}" alt=""${i ? ' loading="lazy"' : ''}>${i ? '' : `<b>${many(shots.length, 'photo', 'photos')}</b>`}</button>`).join('');
+}
+function drawRooms() {
+  const n = nights(...stay), stayWords = many(n, 'night', 'nights'), all = list(hotel.rooms).filter(r => isFinite(parseFloat(r.price))), low = Math.min(...all.map(r => +r.price)); $('#room-tools').hidden = all.length < 2; $('#dock').hidden = !all.length;
+  $('#price-line').textContent = all.length ? `From ${money(low)} CAD a night for ${stayWords}, before taxes.` : ''; $('#dock-price').textContent = all.length ? money(low, 0) + ' a night' : '';
+  const rooms = all.filter(r => show === 'free' ? r.free_cancellation_before || r.non_refundable === false : show === 'suite' ? r.category === 'suite' || /suite|executive/i.test(text(r.name)) : true), none = (a, b) => `<div class="none"><h3>${a}</h3><p>${b}</p></div>`;
+  $('#rooms').innerHTML = !all.length ? none('No rooms with live rates for these dates', 'Try different dates or fewer guests.') : !rooms.length ? none('No rooms match that', 'Choose “All rooms” to see everything.') : rooms.map(r => {
+    const free = text(r.free_cancellation_before), cancel = free ? 'Free cancellation before ' + until(free) : text(r.cancellation_note) || (r.non_refundable ? 'Non-refundable' : ''), tax = fees(r);
+    return `<article class="option${r.img ? ' has-pic' : ''}">${r.img ? `<img class="pic" src="${esc(r.img)}" alt="" loading="lazy">` : ''}<div><h3>${esc(text(r.name) || 'Room')}</h3><p class="chips">${[text(r.beds), r.sleeps && 'Sleeps ' + r.sleeps, r.sqft && r.sqft + ' sq ft'].filter(Boolean).map(t => `<span>${esc(t)}</span>`).join('')}</p>${cancel ? `<p class="${free ? 'yes' : ''}" style="margin-top:10px">${free ? icon('check') : ''}${esc(cancel)}</p>` : ''}${typeof r.left === 'number' && r.left > 0 ? `<span class="left">${many(r.left, 'room', 'rooms')} left</span>` : ''}</div>
+      <div class="cost"><p class="sum"><b>${money(r.price)}</b> <small>CAD a night</small></p><p class="total">${money(r.price * n)} for ${stayWords}</p>${tax ? `<p class="tax">${esc(tax)}</p>` : ''}${r.book_hash ? `<button type="button" class="btn" data-book="${esc(r.book_hash)}">Reserve</button>` : '<p class="tax" style="margin-top:12px">Not available for these dates</p>'}</div></article>`; }).join('');
+}
+$('#room-tools').addEventListener('click', e => { const b = e.target.closest('[data-show]'); if (!b) return; show = b.dataset.show; $$('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawRooms(); });
+
+/* ---------- reserving: the server holds the rate first. No hold, no checkout ---------- */
+$('#rooms').addEventListener('click', async e => {
+  const b = e.target.closest('[data-book]'); if (!b) return; if (agesMissing()) return openParty(true); b.disabled = true; b.textContent = 'Holding your rate'; let held = null;
+  try { const res = await fetch('/api/prebook', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ book_hash: b.dataset.book }) }); if (res.ok) held = await res.json(); } catch {}
+  b.disabled = false; b.textContent = 'Reserve'; if (held && held.prebook_hash) { location.href = 'checkout.html?' + query([['prebook', held.prebook_hash], ...stayQuery()]); return; }
+  $('#notice').textContent = 'That rate is no longer available. Here are fresh prices.'; $('#notice').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); load(true);
+});
+
+/* ---------- photos and sharing ---------- */
+const gallery = $('#gallery'); let shot = 0; const see = i => { const all = list(hotel.images); shot = (i + all.length) % all.length; $('#shot').src = all[shot]; $('#shot').alt = `${text(hotel.name)}, photo ${shot + 1}`; $('#shot-n').textContent = `${shot + 1} of ${all.length}`; };
+// a photo that will not load is taken away, not shown broken
+addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; if (i.classList.contains('pic')) { i.closest('.option').classList.remove('has-pic'); return i.remove(); } if (i.closest('#photos') && hotel) { const bad = list(hotel.images)[+i.closest('[data-shot]').dataset.shot]; hotel.images = list(hotel.images).filter(x => x !== bad); drawPhotos(); } }, true);
+$('#photos').addEventListener('click', e => { const b = e.target.closest('[data-shot]'); if (b) { see(+b.dataset.shot); gallery.showModal(); } }); $('#shot-back').addEventListener('click', () => see(shot - 1)); $('#shot-next').addEventListener('click', () => see(shot + 1)); gallery.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') see(shot - 1); if (e.key === 'ArrowRight') see(shot + 1); });
+$('#share').addEventListener('click', async () => { const w = $('#share-word'); try { await navigator.clipboard.writeText('https://' + location.host + location.pathname + '?id=' + encodeURIComponent(hotelId)); w.textContent = 'Copied'; } catch { w.textContent = 'Not copied'; } setTimeout(() => { w.textContent = 'Copy link to this hotel'; }, 2000); });
+
+/* ---------- menu, member badge, start ---------- */
+const menu = $('#menu'); $('#menu-open').addEventListener('click', () => { menu.showModal(); Scene.hero($('canvas', menu), Math.round(cam), { ground: 146, zoom: .44 }); }); menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('[data-close], nav a')) menu.close(); });
+if (store.get('hotbeds_club_member') === 'true' || store.get('guild_member_active') === 'true') { const name = store.get('hotbeds_club_name') || store.get('guild_member_name') || 'Member', pts = (store.get('hotbeds_points_balance') || '1,000') + ' pts'; $('#user-avatar-badge').textContent = name.charAt(0).toUpperCase(); $('#signin span').textContent = pts; $('#signin').setAttribute('aria-label', pts + ', my booking and points'); }
+const bar = $('.bar'), solid = () => bar.classList.toggle('solid', scrollY > 20); addEventListener('scroll', solid, { passive: true }); solid(); $('#year').textContent = Math.max(2026, new Date().getFullYear());
+const shore = () => { const c = $('#shore'); Scene.hero(c, 6, { ground: c.clientHeight * .74, zoom: c.clientHeight / 340 }); };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { shore(); o.disconnect(); } }, { rootMargin: '400px' }).observe($('#shore'));
+let wide = innerWidth, wait = 0; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(wait); wait = setTimeout(() => { paint(); shore(); if (typeof resized === 'function') resized(); }, 120); });
+document.fonts?.ready.then(() => { if (!flight) paint(); }); paint();
+
+setStay(...stay); if (agesMissing()) load();
+}
+</script>
+</body>
+</html>

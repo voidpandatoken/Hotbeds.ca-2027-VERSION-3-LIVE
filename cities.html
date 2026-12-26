@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotels in Canada by City: Canadian Cities Hotel Guide | HotBeds.ca</title>
+<meta name="description" content="Browse hotels in Canada by city with our 19-city Canadian hotel guide covering local attractions, monuments, highways, and upfront CAD pricing. Coming spring 2027.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hotbeds.ca">
+<meta property="og:title" content="Hotels in Canada by City: Canadian Cities Hotel Guide | HotBeds.ca">
+<meta property="og:description" content="Browse hotels in Canada by city with our 19-city Canadian hotel guide covering local attractions, monuments, highways, and upfront CAD pricing. Coming spring 2027.">
+<meta property="og:url" content="https://hotbeds.ca/cities.html">
+<meta property="og:image" content="https://hotbeds.ca/logo-transparent-clean.png">
+<meta property="og:locale" content="en_CA">
+<link rel="canonical" href="https://hotbeds.ca/cities.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/logo-transparent-clean.png">
+<meta name="theme-color" content="#0b1230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Montserrat:wght@250..850&display=swap">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+/* ---------- Shared ---------- */
+:root {
+  color-scheme: light;
+  --night: #0b1230; --harbour: #161f50; --night-soft: #b9c2e6; --night-rule: rgba(255,255,255,.14);
+  --red: #c92a37; --red-dark: #a51f2b; --ember: #ff6a5e; --peach: #ffe6c4;
+  --ice: #cdeaff; --ice-mid: #7cc4f5; --ice-ink: #0a3557;
+  --ink: #10163a; --soft: #565d7e; --rule: #dde1ee; --mist: #f3f5fb;
+  --display: Montserrat, "Avenir Next", "Segoe UI", sans-serif;
+  --text: Figtree, "Segoe UI", system-ui, sans-serif;
+  --gutter: max(clamp(20px, 3.4vw, 48px), calc((100vw - 1240px) / 2));
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.5 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h2 { font: 800 clamp(1.9rem, 1.35rem + 2.2vw, 3.05rem)/1.06 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button, select, summary { cursor: pointer; }
+svg { display: block; }
+[hidden] { display: none !important; }
+.icon { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.dark :focus-visible, .dark:focus-visible { outline-color: var(--peach); }
+.search .go:focus-visible, #cal :focus-visible { outline-color: var(--ink); }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { padding-inline: var(--gutter); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s; }
+@media (hover: hover) { .btn:hover { background: var(--red-dark); } }
+.scroller { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+.scroller::-webkit-scrollbar { display: none; }
+.pills { gap: 8px; padding-block: 4px; }
+.pills button { flex: none; min-height: 44px; padding: 0 17px; border-radius: 99px; border: 1px solid var(--rule); background: #fff; font-weight: 600; font-size: 1rem; scroll-snap-align: start; transition: background .2s, color .2s, border-color .2s; }
+.pills button:hover { border-color: var(--ink); }
+.pills button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sample { font-size: .875rem; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.4A7 7 0 0 0 5 9.600C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.700" r="2.500"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-13M3 15h18M21 19v-5a3 3 0 0 0-3-3h-8v4M6.800 11.200a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.500 3.500h3l1.600 4.200-2 1.600a12 12 0 0 0 5.600 5.600l1.600-2 4.200 1.600v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/></symbol>
+  <symbol id="i-desk" viewBox="0 0 24 24"><path d="M4 20V9.500L12 4l8 5.500V20M9.500 20v-6h5v6"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.700 4.500 12 6.800l2.300-2.300M9.700 19.500l2.300-2.300 2.300 2.300M4 11l3.100-.8L6.300 7M20 13l-3.100.8.800 3.200M6.300 17l.8-3.200L4 13M17.700 7l-.8 3.200 3.100.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 3 2.700 5.700 6.300.9-4.600 4.400 1.100 6.200L12 17.200l-5.500 3 1.100-6.200L3 9.600l6.300-.9Z"/></symbol>
+  <symbol id="i-flame" viewBox="676 20 100 106"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M 728.3 23.3 C 727.8 23.5 727.1 23.8 726.6 24 C 721.6 26 713.1 34.3 711 39.2 C 708.6 44.7 708.5 45.6 708.4 52.6 C 708.4 56.5 708.5 58.1 708.7 59.2 C 710.2 68.1 706.7 74.5 700.6 73.8 C 696.3 73.3 694.7 70.5 694.6 63.7 C 694.6 59.1 694.3 58.7 692.3 60.1 C 690.7 61.3 686.4 66.7 685 69.4 C 684.7 70 684.2 70.8 683.9 71.3 C 683.6 71.8 683.1 72.8 682.8 73.5 C 682.5 74.2 682 75.3 681.7 75.9 C 681.4 76.5 680.9 77.9 680.6 79 C 680.3 80.2 679.9 81.5 679.7 81.9 C 679.4 82.8 678.6 86.6 678.4 88.6 C 678.4 89.1 678.2 90.4 678 91.4 C 677.6 93.9 677.5 95.8 677.6 97.3 C 677.7 98 677.9 99.7 678.1 101 C 678.5 104.3 679.1 107.6 679.6 108.7 C 679.8 109.2 680.3 110.2 680.5 111 C 682 115.2 686.3 122.2 687.9 123.1 C 688.7 123.6 689.7 123.3 691.8 121.8 C 694.2 120.2 696.6 118.6 697.4 118.2 C 697.9 118 698.7 117.5 699.2 117.2 C 699.7 116.9 700.6 116.5 701.2 116.2 C 708 113.5 708.7 112.1 706 106.3 C 705.7 105.7 705.2 104.5 704.9 103.6 C 704.6 102.7 704.2 101.6 704 101.3 C 703.8 100.9 703.3 99.8 702.9 98.8 C 702.5 97.8 702 96.5 701.8 96.1 C 700.8 93.6 702.4 93.2 706 95 C 706.7 95.4 707.9 96 708.7 96.3 C 709.4 96.6 710.4 97.1 710.8 97.3 C 711.2 97.6 712 97.9 712.5 98.2 C 713 98.4 713.8 98.8 714.3 99 C 717 100.4 717.9 99.7 719.1 95.5 C 719.4 94.3 719.9 92.8 720.1 92.3 C 720.3 91.7 720.7 90.3 721 89.1 C 721.3 87.9 721.8 86.3 722.1 85.5 C 722.4 84.7 722.9 83 723.2 81.8 C 724.7 76.3 725.9 75.7 727.1 80 C 727.3 80.9 727.7 81.8 727.8 82.2 C 728.1 82.7 728.9 85.4 729.2 86.8 C 729.3 87 729.6 87.7 729.8 88.3 C 730.1 88.9 730.5 90.3 730.7 91.4 C 731 92.5 731.3 93.8 731.5 94.3 C 731.7 94.8 732.1 95.9 732.3 96.8 C 733.1 99.2 733.4 99.7 734.5 99.7 C 735 99.7 739 98 740.3 97.3 C 740.7 97 741.8 96.6 742.6 96.3 C 743.4 95.9 744.6 95.4 745.3 95.1 C 749.2 93.1 750.1 94.5 747.9 99.1 C 747.5 99.9 746.9 101.1 746.6 101.8 C 746.4 102.5 746 103.4 745.8 103.7 C 745.5 104.1 745.1 105.1 744.8 106 C 744.5 106.9 743.9 108.2 743.6 109 C 742.2 112.1 742.6 113.3 745.4 114.5 C 749.8 116.3 753.4 118.2 754.8 119.2 C 755.1 119.5 755.9 120.1 756.6 120.5 C 757.2 120.9 758.4 121.7 759.1 122.2 C 761.6 124 762.2 124.2 763.4 123.3 C 764.3 122.6 766.4 120 766.9 118.9 C 767.2 118.5 767.6 117.7 767.9 117.1 C 768.3 116.6 768.8 115.4 769.2 114.5 C 769.6 113.5 770.1 112.5 770.2 112.2 C 770.4 112 770.8 110.7 771.2 109.4 C 771.6 108.1 772.1 106.7 772.3 106.3 C 773.5 103.6 773.8 89.7 772.7 88.2 C 772.1 87.3 772 87.4 769.2 90.4 C 763.9 96.3 759 92.8 762.1 85.3 C 764 80.8 763.9 69.1 762 64.7 C 761.7 64.1 761.3 62.9 761.1 62.2 C 759.7 57.7 755.5 52.4 751.7 50.1 C 749.8 48.9 749.5 49.3 749.8 52.4 C 750.7 61.5 745.3 65.1 739.4 59.4 C 736.8 57 733.3 52 731.7 48.8 C 729.5 44.1 729 42.9 728.5 39.4 C 727.9 35.1 728.5 30.4 730.4 25.9 C 731.5 23.2 730.7 22.2 728.3 23.3 "/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M18.500 7H20M4 17h1.500M11 17h9"/><circle cx="15.750" cy="7" r="2.500"/><circle cx="8.250" cy="17" r="2.500"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M4.500 15.500 8 19l3.500-3.500M16 19V5M12.500 8.500 16 5l3.500 3.500"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.500 14.500-14C20 14 15 19 8.500 17.500M5 19c1.500-4 4-7 8-9"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M3 10h18M6.500 14.800h4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 5H6.500A2.500 2.500 0 0 0 4 7.500v10A2.500 2.500 0 0 0 6.500 20h10a2.500 2.500 0 0 0 2.500-2.500V14M14 4h6v6M20 4l-9 9"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path d="M11 17.800h2"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3.500 9.500 12 4l8.500 5.500ZM5.500 9.500V17M10 9.500V17M14 9.500V17M18.500 9.500V17M3.500 20h17"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="10.8" r="1.9"/><path d="M5.5 15.5c.6-1.3 1.7-2 3-2s2.4.7 3 2M14.5 10h3.7M14.5 13.5h2.7"/></symbol>
+  <symbol id="i-dine" viewBox="0 0 24 24"><path d="M7 3.5v17M4.5 3.5V8A2.5 2.5 0 0 0 7 10.5 2.5 2.5 0 0 0 9.5 8V3.5M17.3 20.5v-7h-2.6c0-5 1-8.3 2.6-10Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 17v-4.3l2-4.9a2 2 0 0 1 1.9-1.3h8.2A2 2 0 0 1 18 7.8l2 4.9V17ZM4.3 12.5h15.4M6 17v2M18 17v2M7.3 14.8h.01M16.7 14.8h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0ZM3 20.2h18M12 9V6.3M9.8 6.3h4.4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5.500A2.500 2.500 0 0 1 3 14.500v-3A2.500 2.500 0 0 1 5.500 9h13a2.500 2.500 0 0 1 2.500 2.500v3a2.500 2.500 0 0 1-2.500 2.500H17M7 14h10v6H7Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6.500A2.500 2.500 0 0 0 13 4H6.500A2.500 2.500 0 0 0 4 6.500V13a2.500 2.500 0 0 0 2.500 2.500h2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4M12 13v4.500M9.750 15.250h4.500"/></symbol>
+  <symbol id="logo" viewBox="0 0 957 325"><path fill="#e41e25" fill-rule="evenodd" d="M148.8 10.8c-1.4.1-6 .9-7.5 1.2a38 38 0 0 0-7.3 3.1l-1.7 1.1c-.9.5-3.9 2.9-5.4 4.4-2.6 2.3-5.2 6-6.2 8.8l-1 2.2-1.2 3.6-1 3.8a26 26 0 0 0-.1 8.8l.7 2.6a20 20 0 0 0 1.5 4.6l1.1 2.5q.6 1.7 1 2.3l.9 2 1.2 2.5 1.1 2.1a80 80 0 0 0 6.6 11.4 323 323 0 0 0 13.6 18.7c3.4 4.5 4.7 5.6 6 5.2 1.3-.5 7-7.4 11.3-13.9l1.1-1.5 1.4-1.9 1.8-2.6 1.6-2.3a86 86 0 0 0 5.7-9.4c.7-1.3 4.4-8.5 4.8-9.8l.9-1.9 2.1-5.2c2-5.4 2-14.9 0-19.5l-1.1-2.6c-1.1-2.6-3.8-7-5.7-9.3a33 33 0 0 0-20.8-10.5 18 18 0 0 0-5.4-.5m579.5 12.5-1.7.7c-5 2-13.5 10.3-15.6 15.2a25 25 0 0 0-2.6 13.4c0 3.9.1 5.5.3 6.6 1.5 8.9-2 15.3-8.1 14.6-4.3-.5-5.9-3.3-6-10.1 0-4.6-.3-5-2.3-3.6a43 43 0 0 0-7.3 9.3l-1.1 1.9-1.1 2.2-1.1 2.4-1.1 3.1-.9 2.9a50 50 0 0 0-1.7 9.5q-.6 3.7-.4 5.9l.5 3.7a38 38 0 0 0 1.5 7.7q.5 1 .9 2.3a37 37 0 0 0 7.4 12.1c.8.5 1.8.2 3.9-1.3l5.6-3.6 1.8-1 2-1c6.8-2.7 7.5-4.1 4.8-9.9l-1.1-2.7-.9-2.3-1.1-2.5-1.1-2.7q-1.4-3.8 4.2-1.1l2.7 1.3 2.1 1 1.7.9 1.8.8c2.7 1.4 3.6.7 4.8-3.5l1-3.2.9-3.2 1.1-3.6 1.1-3.7q2.2-8.2 3.9-1.8l.7 2.2 1.4 4.6.6 1.5c.3.6.7 2 .9 3.1l.8 2.9.8 2.5c.8 2.4 1.1 2.9 2.2 2.9a38 38 0 0 0 5.8-2.4c.4-.3 1.5-.7 2.3-1l2.7-1.2q5.9-3 2.6 4l-1.3 2.7-.8 1.9q-.5.8-1 2.3l-1.2 3c-1.4 3.1-1 4.3 1.8 5.5a56 56 0 0 1 13.7 7.7c2.5 1.8 3.1 2 4.3 1.1a19 19 0 0 0 4.5-6.2c.4-.5.9-1.7 1.3-2.6l1-2.3c.2-.2.6-1.5 1-2.8l1.1-3.1c1.2-2.7 1.5-16.6.4-18.1-.6-.9-.7-.8-3.5 2.2-5.3 5.9-10.2 2.4-7.1-5.1a38 38 0 0 0-1-23.1 25 25 0 0 0-9.4-12.1c-1.9-1.2-2.2-.8-1.9 2.3.9 9.1-4.5 12.7-10.4 7a45 45 0 0 1-7.7-10.6 27 27 0 0 1-3.2-9.4q-1-6.6 1.9-13.5 1.6-4.1-2.1-2.6m-457.4 3.3q-1 .2-1.5.5l-3.1.9-3.5 1.1-3.2 1-3.2 1-3.4 1.1-3.7 1-3.4 1-3.9 1.2-3 .9-2 .7-3 1-3.4 1.1c-.5.3-1.9.8-3 1.1a42 42 0 0 0-6.1 1.9l-3.3 1-3.1.9-3.8 1.1-3.5 1-3.1 1-2.2.7c-2.5.8-1.9 2.2 2.8 5.6l4 3 4 3.1c5.8 4.3 5.9 4.5 3.7 7.1-7 7.9-12.9 13.7-18.8 18.4l-2.7 2.3-3.2 2.6-4.3 3.4a140 140 0 0 1-18.1 12.2l-5.2 3.3-2 1.2-1.8 1.1c-2 1.2-14.2 7.4-22.3 11.2l-5.7 2.8-2.1 1-2 1-2.3 1.1-2.2 1-2.2 1q-1.5.5-2 .9l-2.5 1-2.7 1.2-1.9.8q-1.2.3-2.5 1l-2.6 1.1-11.3 5.3c-3.5 1.8-7.8 4-16.3 8.7l-3.7 2-3.3 1.9-2.8 1.7c-3.5 2.1-10.4 7-14 9.9l-3 2.3c-3.5 2.6-8.7 7.2-12 10.5a94 94 0 0 0-15.6 20.1l-2.1 3.4-1 1.8-.9 1.7q-.9 1.6-1.3 2.8l-.9 1.9c-.9 1.6-2.7 6.5-3.1 8.3l-.8 2.2c-.4 1.2-1.3 4.4-1.3 5l-.6 2c-.6 1.9-1 3.7-1.3 7.1l-.7 3.7a82 82 0 0 0 .7 26.7 38 38 0 0 0 1.9 10.4c.3 2.1.8 4.1 1.2 5.1l1 3.1c.4 1.3.8 2.7 1.1 3.2l1 2.7 1 2.4 1.1 2.4 1 2.3.8 1.6c2 5.2 5.5 10.2 6.2 9.1.2-.2-.2-8.4-.4-10.6a109 109 0 0 1 .2-19.9c.2-3.9.4-4.8.7-6.2.5-1.7.9-4.5 1.4-7.5.1-1.1.4-2.6.7-3.5l1-4.2a67 67 0 0 0 2.9-9.5l1-2.7 1.3-3 .8-2a40 40 0 0 1 3.2-6.1l1-1.8c.5-1 1.7-2.9 2.5-4l1.3-1.8a73 73 0 0 1 5.1-6.9l2.2-2.7A92 92 0 0 1 65.9 203l3.3-2.8a139 139 0 0 1 19.8-14l1.6-1 4.5-2.4 4.1-2.1 1.4-.8 3-1.6c3.4-1.8 7.5-3.8 8.8-4.3l2.3-1 2.4-1 2.6-1 3.2-1.1 3.2-1.1 3.5-1 3.5-1.1c1.8-.6 2-.7 4.6-1 5.5-.8 12.3-1.3 14.4-1.1 3.7.3 5.3.5 8.3.9l5 .8 2.7.6c.6.3 2.1.7 3.3 1l3.3 1.1 2.6 1q2.4.8 8.3 3.9a57 57 0 0 1 18.2 16.9 40 40 0 0 1 4 7l1 2.1 1.1 2.5 1.1 3.4c.3 1.3.7 2.9 1 3.6.4 1 .6 2.2 1 4.8.6 4.5.8 4.9 2 5.6.8.5.8.5 15.2.6l22.8.1c10.9.1 10.6.3 9.8-5.9l-.3-3.7-.6-3.9-.6-3.3q-.3-3.9-1.4-6.8l-1-3.5-1.1-3.2-1-2.7-.9-2.5-1-2.4-1.1-2.5-1.1-2.3-.8-1.7-.9-1.9a90 90 0 0 0-25.6-30.4l-9.9-6.7c-1.3-.9-3.8-2.1-5.2-2.7-1.1-.4-3.9-1.7-6.9-3.3-4-2.1-3.7-2.6 5-8.6l2.4-1.7 7.5-6.2a105 105 0 0 0 10.3-8.9c4.7-4.5 11.7-11.6 14.7-15 3.7-4 4.1-4.1 7.5-1l2.6 2.3 2.5 2.1c7.7 6.9 8.6 7.3 9.2 3.6l.4-2.4.6-4.1.4-3.4.4-4a129 129 0 0 0 1.9-15.3c.1-2.2.3-3.7.7-5.4s1.1-7 1.3-9.9l.6-4.3c.5-2.1 1.2-7.8 1.4-11.7.2-2.1.3-3.1.7-4.6 1.4-5.3.7-6.7-2.6-6m-122.6 2.3a15.2 15.2 0 0 0-11.6 19.9c1 3.5 4.8 6.9 9.6 8.6.9.4 4.1.5 6.2.3 13.6-1.5 16.9-20.8 4.6-27-3-1.5-6.7-2.2-8.8-1.8M43.2 44.5c-1.4.1-1.8.3-2.1 1s-.4 93.1-.1 109.3c.1 9.1 0 9 5.1 5l3.5-2.6 2.8-2.1 3.1-2.2 2.7-1.9 3-1.9 3.5-2.2 2.9-1.7 2.9-1.8a114 114 0 0 1 11.1-6c7.4-3.7 7.6-3.9 8.2-4.9.4-.9.6-84.7.2-86.3q-.3-1.3-1.9-1.5c-.9-.2-42.9-.4-44.9-.2m47.3 153.7a113 113 0 0 0-31.3 28.4l-1.4 1.9a57 57 0 0 0-7.2 11.6 64 64 0 0 0-3.8 8.2l-.8 2c-.5.9-.8 1.9-1.3 3.8l-.8 2.3q-.8 1.9-1.3 5.3c-.1.9-.4 2.3-.7 2.9-.8 2.4-.8 2.7-.8 25.4 0 24.6-.2 22.6 2 23 1.9.3 44.6-.1 45.3-.4 1.4-.7 1.3.3 1.5-13.6.2-21.4 0-19.6 1.5-20.3.7-.4 118.8-.6 121-.2 2.5.4 2.4-.1 2.4 18.2 0 15.9 0 15.6 1.6 16.1 1.2.4 45.8.3 46.4-.1 1.2-.6 1.2-.6 1.2-8.7.1-15.3 0-71.8-.1-72.1q-.2-.7-1.1-1.2c-.5-.3-7.2-.3-86-.3H91.4l-.6-.5c-.9-.9-1-2-.6-12.3.3-9.5.7-13.3 1.7-15.8q1.8-4.6-1.4-3.6m42.4 1c-13.3.1-14.1.2-18.4 2.5s-8.4 7-9.6 10.9c-1.2 4.1-1.4 4.7-1.4 5.8q0 2 1.3 2.5c.9.5 90.9.5 91.8.1 2.1-1.2.5-8.3-3-13.5q-4.4-6.5-12.9-7.9c-3-.5-22.3-.7-47.8-.4"/><path fill="#fff" fill-rule="evenodd" d="M317.9 92.8c-1 .4-.9-4.3-.9 57.5 0 63-.1 57.4 1.2 57.4h8.4c11.2.1 13.9 0 14.4-.5.3-.4.3-.4.3-19.2 0-24.2.2-27.3 1.3-31 4.5-14.7 25.7-17.7 32.3-4.6 2.2 4.4 2.2 3.9 2.2 31.2.1 23.3.1 23.3.5 23.7s21.5.7 23 .3c.9-.2.9 1.3.9-25.6 0-25.2 0-25.9-.6-30.7a31 31 0 0 0-13.5-22.8c-11.8-7.8-32.7-6.9-43.2 2-3 2.6-2.7 4.5-2.8-17.8 0-20.1 0-19.4-.9-19.8-.4-.2-22.2-.2-22.6-.1m273 0c-4.4.1-4.4.1-4.8.5-.4.7-.5 113.4 0 113.9s1 .6 7.3.5c7.9-.1 7 .7 7-6.1 0-7-.1-6.8 3.2-3.6 9.5 9.6 23.2 13 38.5 9.5 25-5.9 37.1-34.5 25.5-60.8-10.1-23.1-45-29.7-63.3-12-3.3 3.1-3 4.6-3-15 0-21.8-.1-25.9-.6-26.5-.4-.5-1.3-.6-9.8-.4m261.5 0-5 .2c-.6.5-.6.6-.6 21.9 0 24.8.3 22.7-2.6 19.9-19.1-18.4-53.7-11.2-64.3 13.5a46 46 0 0 0 4.2 44.2c14.6 19.3 45.1 22.2 60.5 5.8 2.7-2.9 2.6-3 2.7 3.6.1 5.1.1 5.1.5 5.4.6.5 13.3.5 13.9.1.4-.4.5-113 .1-113.9q-.3-.8-2.9-.8zm-328.8 11.8c-1.2.2-1.2-.1-1.3 10.5-.1 10.2-.1 10.2-.8 10.5l-5.5.1c-6.9.1-6.2-1.1-6.1 10 0 10.3-.9 9 6.2 9.1s6.1-3 6.2 19.9c.2 21 .1 20.4 1.2 24.5 4 15 18.5 22.2 38.1 18.9q12.5-2 10.9-6.6l-2.1-5.8c-3.5-10-3.3-9.8-6.1-8.5-7.6 3.7-14.8 1.7-17-4.7-.8-2.3-1-36.7-.2-37.3.4-.4.8-.4 10.3-.4 11 0 10.4.1 10.7-1 .2-.9 0-16.9-.2-17.3-.4-.6-.8-.7-10.4-.7s-10.2 0-10.5-.7c-.2-.2-.2-3-.3-9.5 0-10.1 0-10.1-.6-10.6-.3-.3-20.5-.7-22.5-.4m-67.2 18.7a43 43 0 0 0-40.8 33.8 42 42 0 0 0 35.9 51.2c30.3 4.5 53.9-13.7 53.9-41.6 0-24.6-16.6-41.7-42-43.4zm263.8 1.5a41.7 41.7 0 0 0-36.6 51.8c5.4 23.3 25.8 35.3 53.6 31.4 7.4-1 16.4-5.5 21.4-10.4 2.2-2.2 2.2-2.3-1.3-6-5.7-6.1-5.3-5.8-6.8-4.5l-2 1.6c-13.2 10.9-34.8 9.2-45-3.5-3.1-3.8-6-10.5-5.4-12.6.2-.8-1.1-.8 33.7-.8 32.7 0 32.7 0 33.2-.4.6-.7.7-1.6.6-5.9-.7-25.9-19.8-43-45.4-40.7m189.3 0-2.5.2c-18.9 1.8-30.5 14.3-27.3 29.5 2.3 10.7 10 15.4 31.2 18.8 11.2 1.8 14.9 2.9 17.7 5.3a8.6 8.6 0 0 1-.7 13.6c-9.3 6.2-28.6 4.7-41.6-3.3-4-2.5-3.2-3-7.1 4.5-2.9 5.6-2.9 5.4.3 7.3 20.6 12.4 53.6 10.3 63.7-4.1 5.9-8.3 4.7-21.7-2.4-27.4-5.8-4.6-12.3-6.6-29.5-9.3-9.9-1.5-14.7-4.1-16.1-8.7-4.2-13.4 22.1-18.7 40.6-8.1 1.9 1.1 2 1 4-2.8l2.6-4.8c1.8-3.3 1.8-3.2-1.9-5.1-4.8-2.6-9.3-4-16.3-5.1-2.7-.5-12-.8-14.7-.5m-188 12.6q-13.9 1.7-20.6 13.5c-2 3.4-3.4 8.7-2.6 9.6.6.6 51 .7 52 .1.5-.4.5-1.3-.1-3.8a26 26 0 0 0-28.7-19.4m-94.7.4c-32.3 2.9-34.8 51.8-2.9 57.5 18.7 3.3 34.1-11.3 32.6-30.9-1.2-16.8-13.8-28.1-29.7-26.6m188.4.2c-17 2.3-27 18.8-22.5 36.9 7.1 28.5 47.6 27.6 53.6-1.3 4.2-20.7-11.1-38.3-31.1-35.6m-358.5 5.6c-24.8 4.1-22.6 43.8 2.5 45.2 13.9.8 23.8-11.7 21.5-27a21 21 0 0 0-24-18.2"/><path fill="#c9cede" fill-rule="evenodd" d="M386 231.5c-27.8 2.4-44.2 26.8-36.4 54 5.9 20.3 29.1 32.7 51.3 27.4q13.4-3.3 20.6-13c3-4 3.1-3.8-3.8-7.9l-3.3-1.9c-1.6-1-2-.9-3.8 1.6-9.3 12.4-30.3 12.4-41.1.1a32 32 0 0 1-6.7-24.5c4.5-22.9 31-31.3 47.1-14.9 3.4 3.5 2.3 3.7 10.6-1.8 3.7-2.5 3.7-2.5 1.9-5-7.4-10-21.4-15.4-36.4-14.1m79.8 0c-9.8.4-20 3.6-27.5 8.7-2.8 1.9-2.8 1.8.1 6.6l2.2 3.7c1.1 2.1 1.8 2.3 3.9.9l3-1.8a38 38 0 0 1 25.6-5.2q16.1 2.6 16.2 19.5c0 2.3 1.2 2.1-12.1 2.1-19.9 0-24.6.6-31.9 4.4-11.8 6.1-15.3 19.9-8.2 31.9 8 13.7 38 15.8 50.2 3.6 2.9-2.9 2.9-2.9 2.9 1.8 0 3.9.1 4.5.8 4.9.9.5 12.4.3 12.9-.2.7-.5.7-50.3.1-55q-3.9-27.2-38.2-25.9m-3.2 45.3c-18.3 1.6-19.3 23.3-1.2 25.3 13.9 1.6 25.3-4.2 27.7-14.2.4-1.7.3-10.2-.1-10.8-.3-.3-22.8-.6-26.4-.3m-138.4 16c-10.1 2.7-10.2 17.9-.1 20.5 7.3 1.9 13.6-2.9 13.6-10.3 0-7-6.6-12-13.5-10.2"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="5.500" y="3.500" width="13" height="13.500" rx="3"/><path d="M5.500 10.500h13M9 13.800h.010M15 13.800h.010M8.500 17 6 20.500M15.500 17l2.500 3.500"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.200 13.800 3.500 12l1.300-1.600 6.400.300L15.500 6c1.200-1.300 3-2 4-1.500.500 1-.200 2.800-1.500 4l-4.700 4.300.300 6.400L12 20.500Z"/></symbol>
+  <symbol id="i-event" viewBox="0 0 24 24"><path d="M4 20V8.500L11 5v15M11 10h9v10M3 20h18M7.500 10v.010M7.500 13.500v.010M7.500 17v.010M14.500 13.500h2M14.500 16.800h2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M4 5.500A1.500 1.500 0 0 1 5.500 4H12l8 8-7.500 8L4 12ZM8.300 8.300h.010"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2ZM9 8.500h6M9 12.500h6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9.500 7 7 7-7"/></symbol>
+</svg>
+
+<a class="skip" href="#guides">Skip to the city guides</a>
+
+<!-- ============================== Top bar and menu: the same as the homepage ============================== -->
+<style>
+.skip { position: fixed; z-index: 90; inset: 10px auto auto 10px; padding: 12px 18px; border-radius: 12px; background: #fff; font-weight: 700; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.bar { position: fixed; z-index: 60; inset: 0 0 auto; display: flex; align-items: center; gap: 6px; height: 64px; padding: 0 max(12px, var(--gutter) - 8px) 0 var(--gutter); padding-top: env(safe-area-inset-top); box-sizing: content-box; color: #fff; transition: background .25s; }
+.bar.solid { background: var(--night); box-shadow: 0 1px 0 var(--night-rule); }
+.logo { flex: none; border-radius: 6px; margin-right: auto; }
+.logo svg { height: 40px; width: auto; }
+.bar a:not(.logo), .bar button { display: flex; align-items: center; min-height: 44px; padding: 0 9px; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; background: none; border: 0; white-space: nowrap; }
+.bar a:not(.logo):hover, .bar button:hover { background: rgba(255,255,255,.12); }
+.bar a.wide:not(.logo), .bar .pick.wide { display: none; }
+.pick { position: relative; display: flex; align-items: center; }
+.pick select { appearance: none; field-sizing: content; min-height: 44px; padding: 0 30px 0 12px; border: 0; border-radius: 10px; background: transparent; color: #fff; font-weight: 600; }
+.pick select:hover { background: rgba(255,255,255,.12); }
+.pick select option { color: var(--ink); background: #fff; }
+.pick .icon { position: absolute; right: 10px; width: 14px; pointer-events: none; transform: rotate(90deg); }
+.member { gap: 8px; }
+.member i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--peach); color: var(--ink); font-style: normal; font-weight: 800; }
+#menu { width: 100%; max-width: 440px; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--night); color: #fff; overflow: hidden auto; }
+#menu::backdrop { background: rgba(5,8,26,.6); }
+#menu[open] { animation: menu .32s cubic-bezier(.2,.8,.2,1); }
+@keyframes menu { from { transform: translateX(40px); opacity: 0; } }
+#menu .in { position: relative; display: flex; flex-direction: column; min-height: 100%; padding: 10px 20px calc(190px + env(safe-area-inset-bottom)); }
+#menu .top { display: flex; justify-content: space-between; align-items: center; min-height: 48px; }
+#menu .top button { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; border: 0; background: none; border-radius: 12px; }
+#menu li a { display: flex; align-items: center; min-height: 60px; font: 700 1.75rem/1 var(--display); letter-spacing: -.035em; text-decoration: none; }
+#menu li + li { border-top: 1px solid var(--night-rule); }
+#menu nav { margin-block: 14px 22px; }
+#menu .set { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#menu .set label { display: block; font-size: .9375rem; color: var(--night-soft); margin-bottom: 5px; }
+#menu .set .pick { width: 100%; } #menu .set .pick select { width: 100%; background: var(--harbour); }
+#menu canvas { position: absolute; inset: auto 0 0; width: 100%; height: 170px; z-index: -1; }
+@media (min-width: 1000px) {
+  .bar { height: 76px; gap: 4px; }
+  .logo { margin-right: 26px; } .logo svg { height: 46px; }
+  .bar a.wide:not(.logo), .bar .pick.wide { display: flex; } .bar .narrow { display: none !important; }
+  .bar .push { margin-left: auto; }
+}
+</style>
+<style>.member i:empty { display: none; }</style>
+<header class="bar dark">
+  <a class="logo" href="index.html"><svg role="img" aria-label="Hotbeds.ca" viewBox="0 0 957 325"><use href="#logo"/></svg></a>
+  <a class="wide" href="index.html#cities">Cities</a>
+  <a class="wide" href="index.html#deal">Deals</a>
+  <a class="wide" href="club.html">Club</a>
+  <a href="index.html#help">Help</a>
+  <span class="pick wide push"><label class="hide" for="region">Province</label><select id="region" class="region"></select><svg class="icon"><use href="#i-right"/></svg></span>
+  <a class="member" id="signin" href="manage-booking.html"><i id="user-avatar-badge"></i><span>Sign in</span></a>
+  <button class="narrow" type="button" id="menu-open" aria-haspopup="dialog" aria-label="Menu"><svg class="icon" style="width:26px;height:26px"><use href="#i-menu"/></svg></button>
+</header>
+
+<dialog id="menu" class="dark" aria-label="Menu">
+  <div class="in">
+    <div class="top"><span class="logo"><svg role="img" aria-label="Hotbeds.ca" viewBox="0 0 957 325"><use href="#logo"/></svg></span><button type="button" data-close aria-label="Close the menu"><svg class="icon" style="width:28px;height:28px"><use href="#i-close"/></svg></button></div>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="index.html#cities">Cities</a></li>
+        <li><a href="index.html#deal">Deals</a></li>
+        <li><a href="club.html">Club</a></li>
+        <li><a href="index.html#help">Help</a></li>
+        <li><a href="manage-booking.html">Sign in</a></li>
+      </ul>
+    </nav>
+    <div class="set" style="grid-template-columns:1fr">
+      <div><label for="region-m">Province</label><span class="pick"><select id="region-m" class="region"></select><svg class="icon"><use href="#i-right"/></svg></span></div>
+    </div>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</dialog>
+
+<main>
+<style>
+.hero { position: relative; background: var(--night); color: #fff; isolation: isolate; }
+.hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+h1 { font: 300 clamp(2.05rem, 9.2vw, 4rem)/1.02 var(--display); letter-spacing: -.055em; } h1 b { display: block; font-weight: 800; }
+.pitch p { margin-top: 12px; color: #e3e8fb; max-width: 36em; }
+.f { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 60px; padding: 8px 14px; border: 0; border-radius: 15px; background: var(--mist); text-align: left; transition: background .2s, box-shadow .2s; }
+.f:hover { background: #e9edf8; }
+.f:focus-within, .f[aria-expanded=true] { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.f label, .f > span { font-size: .875rem; line-height: 1.25; color: var(--soft); }
+.f input, .f select, .f b { width: 100%; padding: 0; border: 0; background: none; font-weight: 650; font-size: 1.0625rem; line-height: 1.35; outline: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.f input::placeholder { color: #6b7293; font-weight: 500; opacity: 1; }
+.f input, .f select { position: absolute; inset: 0; height: 100%; padding: 22px 14px 4.5px; border-radius: inherit; } .f select { appearance: none; } .f label { position: relative; z-index: 1; margin-bottom: 23px; pointer-events: none; }
+.f:has(select)::after { content: ""; position: absolute; right: 14px; bottom: 19px; width: 8px; height: 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.f:has(select) select { padding-right: 30px; }
+@media (max-width: 639px) { .when, .who { padding-inline: 13px 8px; } .f:has(select)::after { display: none; } .f:has(select) select { padding-inline: 13px 4px; } }
+
+.stage { padding-block: calc(82px + env(safe-area-inset-top)) 34px; }
+.sift { display: grid; gap: 8px; margin-top: 118px; padding: 12px; border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px -18px rgba(3,6,24,.75); } .sift .f input { padding-right: 52px; } .sift button { z-index: 2; position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none; color: var(--soft); }
+/* ---------- the guides ---------- */
+.work { padding-block: 20px clamp(56px, 7vw, 104px); scroll-margin-top: 76px; } .count { margin-top: 14px; color: var(--soft); }
+.chart { position: relative; margin-top: 14px; border-radius: 28px; background: linear-gradient(180deg, #1a2459, #0f173f 70%); color: #fff; overflow: hidden; } .map { height: 230px; } .map svg { width: 100%; height: 100%; }
+.map path { fill: none; stroke: #6478d0; stroke-linecap: round; transition: stroke .6s; } .map path.on { stroke: #ffc9a0; } .map path.far { stroke: #34428a; }
+.map .lamp { cursor: pointer; } .map .lamp circle { fill: var(--peach); transition: opacity .3s; } .map .lamp .halo { fill: url(#halo); } .map .lamp .hit { fill: transparent; }
+.map .lamp.empty .halo { opacity: 0; } .map .lamp.empty .core { fill: #8a9be6; }
+.map text { fill: #fff; font: 650 1px var(--text); paint-order: stroke; stroke: #17204f; stroke-linejoin: round; } .map .lamp.empty text { fill: #a9b6f0; font-weight: 550; } .map .lamp:not(.named) text { opacity: 0; }
+
+.map .lamp.lit circle:not(.halo):not(.hit) { fill: #fff; } .map .lamp.lit text { opacity: 1; }
+.towns-list { display: grid; margin-top: 8px; } .town { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 16px; align-content: start; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.town .pic { grid-row: 1 / 4; position: relative; display: block; height: 112px; border-radius: 20px; overflow: hidden; background: var(--night); } .town canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2,.8,.2,1); } .town:hover canvas { transform: scale(1.035); }
+.town h2 { font: 700 1.3125rem/1.22 var(--display); letter-spacing: -.028em; } .town h2 a { display: inline-block; padding-block: 5px; margin-block: -5px; text-decoration: none; } .town h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.town p { line-height: 1.4; } .town .roads { color: var(--soft); font-size: .9688rem; } .town .do { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } @media (max-width: 999px) { .town .btn { flex: 1; } } .town .btn { min-height: 44px; padding: 0 16px; font-size: 1rem; } .calm { background: var(--mist); color: var(--ink); } .calm:hover { background: #e4e8f5; }
+.none { display: grid; justify-items: start; gap: 6px; margin-top: 18px; padding: 30px 26px; border-radius: 28px; background: var(--mist); } .none h2 { font-size: 1.5rem; } .none .btn { margin-top: 8px; }
+/* ---------- the United States list ---------- */
+.south { padding-block: clamp(56px, 7vw, 96px); background: var(--night); color: #fff; scroll-margin-top: 64px; } .south h2 + p { margin-top: 12px; color: var(--night-soft); font-size: 1.125rem; max-width: 34em; }
+#waitlist { display: grid; gap: 8px; max-width: 560px; margin-top: 22px; } #waitlist .f { color: var(--ink); } #waitlist .btn { min-height: 60px; } #waitlist .btn[disabled] { cursor: default; } #waitlist .btn.done { background: #e2f3ff; color: #0f4c75; } #waitlist p { font-weight: 600; color: var(--peach); } #waitlist p:empty { display: none; }
+.soon li { display: grid; gap: 1px; padding: 14px 0; border-top: 1px solid var(--night-rule); } .soon li:last-child { border-bottom: 1px solid var(--night-rule); } .soon b { font: 700 1.1875rem/1.3 var(--display); letter-spacing: -.025em; } .soon span { color: var(--night-soft); }
+.plain { display: grid; gap: 34px; padding-block: clamp(48px, 6vw, 84px); } .plain h2 { font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem); letter-spacing: -.035em; } .plain p { margin-top: 9px; color: var(--soft); max-width: 36em; } .plain .btn { margin-top: 16px; }
+@media (min-width: 640px) { #waitlist { grid-template-columns: 1fr auto; } #waitlist p { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .south { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; } .plain { grid-template-columns: 1fr 1fr; gap: 64px; } }
+@media (min-width: 1000px) {
+  .stage { padding-block: 112px 40px; } .pitch { max-width: 58%; } .sift { margin-top: 34px; padding: 10px; border-radius: 24px; } .sift .f { min-height: 66px; padding-inline: 20px; } .sift .f input { padding: 26px 52px 8.5px 20px; }
+  .work { padding-top: 28px; } .atlas { display: grid; grid-template-columns: minmax(300px, .72fr) 1.28fr; gap: clamp(28px, 3.4vw, 48px); align-items: start; margin-top: 14px; } .chart { position: sticky; top: 96px; margin: 0; } .map { height: min(560px, calc(100vh - 130px)); }
+  .towns-list { grid-template-columns: 1fr 1fr; gap: 34px 26px; margin: 0; } .town { display: flex; flex-direction: column; gap: 0; padding: 0; border: 0; } .town .pic { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 22px; } .town h2 { margin-top: 14px; } .town p { margin-top: 5px; } .town .do { margin-top: auto; padding-top: 14px; }
+}
+</style>
+<!-- ============================== Headline, filter ============================== -->
+<section class="hero dark" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap stage"><div class="pitch">
+    <h1>Canadian cities <b>hotel guide</b></h1>
+    <p>Highways, transit, landmarks and hotels in every major Canadian province.</p>
+  </div>
+  <form class="sift" id="sift" role="search" data-over><div class="f"><label for="filter">Find a city, highway or landmark</label><input id="filter" type="text" placeholder="Hamilton, QEW, Banff" autocomplete="off" enterkeyhint="search" spellcheck="false"><button type="button" id="filter-clear" aria-label="Clear" hidden><svg class="icon"><use href="#i-close"/></svg></button></div></form></div>
+</section>
+
+<!-- ============================== The guides ============================== -->
+<section class="wrap work" id="guides" aria-label="City guides">
+  <div class="scroller pills" id="provinces" role="group" aria-label="Province"></div>
+  <p class="count" id="count" role="status"></p>
+  <div class="atlas"><div class="chart dark"><div class="map" aria-hidden="true"><svg id="map" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="halo"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".85"/><stop offset=".3" stop-color="#ffb57d" stop-opacity=".32"/><stop offset="1" stop-color="#ffb57d" stop-opacity="0"/></radialGradient></defs></svg></div></div>
+    <div><ul class="towns-list" id="list"></ul><div class="none" id="none" hidden><h2 id="none-text"></h2><p>Try a nearby city, or a highway number.</p><button type="button" class="btn" id="none-clear">Show every guide</button></div></div></div>
+</section>
+
+<!-- ============================== The United States ============================== -->
+<section class="wrap south dark" id="us" aria-labelledby="t-us">
+  <div><h2 id="t-us">The United States is coming soon</h2><p>U.S. bookings are not open yet. Leave your email and we will tell you when they are.</p>
+    <form id="waitlist" novalidate><div class="f"><label for="us-email">Email address</label><input id="us-email" type="email" autocomplete="email" required></div><button type="submit" class="btn">Tell me first</button><p id="us-word" role="status"></p></form></div>
+  <ul class="soon"><li><b>New York City, NY</b><span>Midtown, SoHo and the Financial District</span></li><li><b>Miami, FL</b><span>South Beach, Brickell and the cruise port</span></li><li><b>Las Vegas, NV</b><span>The Strip and the convention corridor</span></li><li><b>Chicago, IL</b><span>The Loop, River North and O’Hare</span></li></ul>
+</section>
+
+<!-- ============================== Pricing, groups ============================== -->
+<div class="wrap plain">
+  <section><h2>Taxes and fees, before you pay</h2><p>Every stay shows an itemized breakdown of taxes and any property fees at checkout, before you pay.</p></section>
+  <section><h2>Need 5 or more rooms?</h2><p>One master invoice and group rates for crews, teams and tournaments, in all of our Canadian cities.</p><a class="btn" href="corporate.html">Ask about a group block</a></section>
+</div>
+</main>
+<style>
+footer { background: var(--night); color: var(--night-soft); }
+footer > canvas { display: block; width: 100%; height: clamp(230px, 30vw, 380px); }
+footer .in { display: grid; gap: 34px; padding-block: 34px 36px; }
+footer h3 { font: 700 1.0625rem/1.3 var(--display); color: #fff; letter-spacing: -.015em; margin-bottom: 6px; }
+footer li a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; } footer li a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+footer .logo svg { height: 56px; } footer .say { margin-top: 12px; font: 700 1.25rem/1.2 var(--display); color: #fff; letter-spacing: -.03em; } footer .say span { font-weight: 300; }
+footer .law { grid-column: 1 / -1; padding-top: 22px; border-top: 1px solid var(--night-rule); font-size: .9375rem; display: grid; gap: 6px; }
+@media (min-width: 640px) { footer .in { grid-template-columns: 1fr 1fr; } } @media (min-width: 1000px) { footer .in { grid-template-columns: 1.5fr 1fr 1.1fr 1.2fr; gap: 48px; } }
+</style>
+<footer class="dark">
+  <h2 class="hide">More from Hotbeds</h2>
+  <canvas id="shore" aria-hidden="true"></canvas>
+  <div class="wrap in">
+    <div><a class="logo" href="index.html"><svg role="img" aria-label="Hotbeds.ca" viewBox="0 0 957 325"><use href="#logo"/></svg></a><p class="say"><span>Search less.</span> Save more.</p></div>
+    <div><h3>Hotbeds</h3><ul><li><a href="cities.html">City Guides</a></li><li><a href="club.html">Hot Beds Club</a></li><li><a href="manage-booking.html">Manage a Booking</a></li><li><a href="index.html#help">Help and Contact</a></li></ul></div>
+    <div><h3>For Businesses</h3><ul><li><a href="corporate.html">Corporate</a></li><li><a href="corporate.html">Group Booking</a></li><li><a href="partners.html">Partner with Us</a></li></ul></div>
+    <div><h3>Policies</h3><ul><li><a href="legal.html">Legal</a></li><li><a href="legal.html#privacy">Privacy Policy</a></li></ul></div>
+    <div class="law"><p>© <span id="year">2026</span> Hotbeds Inc. All rights reserved. Registered in Alberta, Canada.</p><p>Compliant with the Alberta Consumer Protection Act (Internet Sales Contract Regulation).</p></div>
+  </div>
+</footer>
+
+<script>
+/* ---------------------------------------------------------------------------
+   Artwork, shared with the homepage. Canada at dusk, drawn in code: no photos to load.
+   Scene.hero(canvas, cam)      cam 0..6 = BC, Alberta, Prairies, home, Ontario, Quebec, Atlantic
+   Scene.portrait(canvas, art)  a stand-in picture for a hotel until its real photo arrives
+--------------------------------------------------------------------------- */
+const Scene = (() => {
+  const SEG = 1500;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  const rgba = (h, a) => `rgba(${hex(h).join(',')},${a})`;
+  const random = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // Dusk in the west, full night in the east.
+  const SKY = [
+    ['#101b4b', '#2f2f78', '#8a3f82', '#ec6a78', '#ffc39b'],
+    ['#0f1945', '#2b2c70', '#733b7c', '#d95770', '#ffae88'],
+    ['#0e173f', '#282a66', '#653876', '#c84d67', '#f99a76'],
+    ['#0c1438', '#21265e', '#523270', '#b64262', '#f4806a'],
+    ['#0b1233', '#1d2257', '#462d68', '#9c3a5c', '#e56962'],
+    ['#0a102d', '#191f4f', '#3a2a62', '#7f355b', '#cb5a62'],
+    ['#080d26', '#141b48', '#262a5e', '#46366a', '#7d4a70'],
+  ];
+  const sky = cam => { const i = clamp(Math.floor(cam), 0, 5), t = clamp(cam - i, 0, 1); return SKY[i].map((c, j) => mix(c, SKY[i + 1][j], t)); };
+
+  const NEAR = s => ({ face: '#161f50', shade: '#0e1539', edge: rgba(s[4], .7), top: '#1e2a66', lit: '#ffe6c4', lit2: '#ffc58c', dim: 'rgba(150,170,240,.17)' });
+  const MID = s => { const f = mix(s[3], '#1a2156', .62); return { face: f, shade: mix(f, '#0e1539', .34), edge: rgba(s[4], .45), top: f, lit: 'rgba(255,226,190,.82)', lit2: 'rgba(255,196,140,.7)', dim: 'rgba(255,255,255,.05)' }; };
+
+  /* ---- pieces ---- */
+  function windows(c, k, x, top, w, h, cols, rows, o = {}) {
+    const r = random(o.seed || 7), ww = o.ww || 3.6, wh = o.wh || 5.4, lit = o.lit ?? .4, gx = w / cols, gy = h / rows, a = new Path2D(), b = new Path2D(), d = new Path2D();
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const v = r(); (v < lit * .72 ? a : v < lit ? b : d).rect(x + gx * (i + .5) - ww / 2, top + gy * (j + .5) - wh / 2, ww, wh);
+    }
+    c.fillStyle = k.dim; c.fill(d); c.fillStyle = k.lit2; c.fill(b); c.fillStyle = k.lit; c.fill(a);
+  }
+  function block(c, k, x, w, h, o = {}) {
+    const y = o.y || 0;
+    c.fillStyle = k.face; c.fillRect(x, y - h, w, h + 1);
+    c.fillStyle = k.shade; c.fillRect(x + w * .68, y - h, w * .32, h + 1);
+    c.fillStyle = k.edge; c.fillRect(x, y - h, 1.5, h);
+    const roof = o.roof;
+    if (roof === 'box') { c.fillStyle = k.shade; c.fillRect(x + w * .24, y - h - 7, w * .42, 7.5); }
+    if (roof === 'slant') { c.fillStyle = k.face; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w, y - h - w * .42); c.lineTo(x + w, y - h + 1); c.lineTo(x, y - h + 1); c.fill(); c.fillStyle = k.shade; c.beginPath(); c.moveTo(x + w * .68, y - h - w * .285); c.lineTo(x + w, y - h - w * .42); c.lineTo(x + w, y - h + 1); c.lineTo(x + w * .68, y - h + 1); c.fill(); }
+    if (roof === 'step') { block(c, k, x + w * .18, w * .64, 12, { y: y - h }); block(c, k, x + w * .34, w * .32, 9, { y: y - h - 12 }); }
+    if (roof === 'mast') { c.fillStyle = k.shade; c.fillRect(x + w * .3, y - h - 6, w * .4, 6.5); c.fillRect(x + w * .5 - .7, y - h - 34, 1.4, 30); }
+    if (roof === 'dome') { c.fillStyle = k.face; c.beginPath(); c.ellipse(x + w / 2, y - h, w * .34, w * .4, 0, Math.PI, 0); c.fill(); c.fillRect(x + w / 2 - .8, y - h - w * .4 - 14, 1.6, 15); }
+    if (o.cols) windows(c, k, x + 3, y - h + 5, w - 6, h - (o.foot ?? 8) - 5, o.cols, o.rows, o);
+  }
+  function gable(c, k, x, w, h, rise, roofColour, o = {}) {
+    block(c, k, x, w, h, o); const y = (o.y || 0) - h;
+    c.fillStyle = roofColour; c.beginPath(); c.moveTo(x - 3, y); c.lineTo(x + w / 2, y - rise); c.lineTo(x + w + 3, y); c.fill();
+    c.fillStyle = 'rgba(6,10,34,.34)'; c.beginPath(); c.moveTo(x + w / 2, y - rise); c.lineTo(x + w + 3, y); c.lineTo(x + w * .56, y); c.fill();
+  }
+  function hip(c, x, w, y, rise, inset, colour) { // steep hipped roof
+    c.fillStyle = colour; c.beginPath(); c.moveTo(x - 2, y); c.lineTo(x + inset, y - rise); c.lineTo(x + w - inset, y - rise); c.lineTo(x + w + 2, y); c.fill();
+    c.fillStyle = 'rgba(6,10,34,.32)'; c.beginPath(); c.moveTo(x + w * .66, y); c.lineTo(x + w * .66, y - rise); c.lineTo(x + w - inset, y - rise); c.lineTo(x + w + 2, y); c.fill();
+  }
+  function turret(c, k, x, w, h, rise, roof) {
+    block(c, k, x, w, h, { cols: 1, rows: Math.max(2, Math.round(h / 16)), seed: x + 91, lit: .7, foot: 4 });
+    c.fillStyle = roof; c.beginPath(); c.moveTo(x - 3, -h); c.lineTo(x + w / 2, -h - rise); c.lineTo(x + w + 3, -h); c.fill();
+    c.fillStyle = 'rgba(6,10,34,.34)'; c.beginPath(); c.moveTo(x + w / 2, -h - rise); c.lineTo(x + w + 3, -h); c.lineTo(x + w * .55, -h); c.fill();
+  }
+  function fir(c, x, h, colour, y = 0) {
+    c.fillStyle = colour; c.beginPath(); c.moveTo(x, y - h);
+    const n = 4, w = h * .23;
+    for (let i = 1; i <= n; i++) { const yy = y - h + h * .92 * i / n, ww = w * i / n + 1; c.quadraticCurveTo(x + ww * .3, yy - h * .07, x + ww, yy); if (i < n) c.lineTo(x + ww * .42, yy - h * .015); }
+    c.lineTo(x + 1.6, y - h * .08); c.lineTo(x + 1.6, y + 1); c.lineTo(x - 1.6, y + 1); c.lineTo(x - 1.6, y - h * .08);
+    for (let i = n; i >= 1; i--) { const yy = y - h + h * .92 * i / n, ww = w * i / n + 1; c.lineTo(x - ww, yy); c.quadraticCurveTo(x - ww * .3, yy - h * .07, x - (w * (i - 1) / n + 1) * .42, y - h + h * .92 * (i - 1) / n - (i > 1 ? h * .015 : 0)); }
+    c.fill();
+  }
+  function forest(c, x0, x1, h, colour, seed, y = 0) { const r = random(seed); for (let x = x0; x < x1; x += 6 + r() * 11) fir(c, x, h * (.55 + r() * .6), colour, y); }
+  function peak(c, s, x, w, h, o = {}) {
+    const base = o.base || mix(s[2], s[1], .35), light = mix(base, s[4], o.warm ?? .3), y = o.y || 0, r = random(Math.round(x * 13 + w * 7 + 5e4)), L = x - w * (.52 + r() * .08), R = x + w * (.5 + r() * .08);
+    c.fillStyle = base; c.beginPath(); c.moveTo(L, y); c.lineTo(x - w * .2, y - h * .58); c.lineTo(x - w * .12, y - h * .62); c.lineTo(x, y - h); c.lineTo(x + w * .13, y - h * .7); c.lineTo(x + w * .2, y - h * .64); c.lineTo(R, y); c.fill();
+    c.fillStyle = light; c.beginPath(); c.moveTo(L, y); c.lineTo(x - w * .2, y - h * .58); c.lineTo(x - w * .12, y - h * .62); c.lineTo(x, y - h); c.lineTo(x + w * .025, y - h * .8); c.lineTo(x - w * .035, y - h * .62); c.lineTo(x + w * .05, y - h * .4); c.lineTo(x - w * .05, y - h * .2); c.lineTo(x + w * .02, y); c.fill();
+    if (o.snow === 0) return;
+    const f = o.snow || .4, a = mix('#fff4ee', s[4], .25), b = mix('#aab4ea', s[2], .28);
+    c.fillStyle = b; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w * .13 * f / .3 * .82, y - h * (1 - f * .82)); c.lineTo(x + w * .085, y - h * (1 - f * .66)); c.lineTo(x + w * .07, y - h * (1 - f)); c.lineTo(x + w * .03, y - h * (1 - f * .74)); c.lineTo(x, y - h * (1 - f * .95)); c.fill();
+    c.fillStyle = a; c.beginPath(); c.moveTo(x, y - h); c.lineTo(x + w * .022, y - h * (1 - f * .5)); c.lineTo(x - w * .012, y - h * (1 - f * .92)); c.lineTo(x - w * .05, y - h * (1 - f * .7)); c.lineTo(x - w * .1, y - h * (1 - f * 1.02)); c.lineTo(x - w * .12, y - h * .62 - h * (.38 - f) * .4); c.fill();
+  }
+  function hills(c, x0, x1, h, colour, seed, y = 0, step = 150) {
+    const r = random(seed); c.fillStyle = colour; c.beginPath(); c.moveTo(x0 - 110, y); let x = x0, py = y - h * .3; c.quadraticCurveTo(x0 - 30, y - h * .06, x, py);
+    while (x < x1) { const nx = x + step * (.7 + r() * .7), ny = y - h * (.35 + r() * .65); c.bezierCurveTo(x + (nx - x) * .4, py, nx - (nx - x) * .4, ny, nx, ny); x = nx; py = ny; }
+    c.quadraticCurveTo(x + 60, py + (y - py) * .7, x + 170, y); c.fill();
+  }
+  function glints(c, x0, x1, y0, y1, colour, n, seed, spread = 1) {
+    const r = random(seed); c.fillStyle = colour;
+    for (let i = 0; i < n; i++) { const t = r(), y = y0 + (y1 - y0) * t * t, m = (x0 + x1) / 2, half = (x1 - x0) / 2 * (1 - (1 - spread) * t), w = (4 + r() * 20) * (1 - t * .4); c.globalAlpha = (1 - t) * .8; c.fillRect(m + (r() * 2 - 1) * half - w / 2, y, w, 1.3); }
+    c.globalAlpha = 1;
+  }
+  function bridge(c, k, x0, x1, towers, h, deck, lights) {
+    const alpha = c.globalAlpha;
+    c.strokeStyle = k.shade; c.fillStyle = k.shade; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, -deck); c.quadraticCurveTo((x0 + x1) / 2, -deck - 9, x1, -deck); c.stroke();
+    const xs = [x0, ...towers, x1], hs = [deck, ...towers.map(() => h), deck];
+    c.lineWidth = 1.5; c.strokeStyle = k.face; const dots = [];
+    for (let i = 0; i < xs.length - 1; i++) {
+      const a = xs[i], b = xs[i + 1], ya = -hs[i], yb = -hs[i + 1], end = i === 0 || i === xs.length - 2, sag = end ? 0 : h - deck - 12;
+      c.beginPath(); for (let t = 0; t <= 1.001; t += .04) { const x = a + (b - a) * t, y = ya + (yb - ya) * (end ? (i === 0 ? t * t : 1 - (1 - t) * (1 - t)) : t) + sag * 4 * t * (1 - t); t ? c.lineTo(x, y) : c.moveTo(x, y); if (Math.round(t * 25) % 2 === 0) dots.push([x, y]); } c.stroke();
+      c.lineWidth = .7; c.globalAlpha = alpha * .6; for (let t = .08; t < 1; t += .08) { const x = a + (b - a) * t, y = ya + (yb - ya) * (end ? (i === 0 ? t * t : 1 - (1 - t) * (1 - t)) : t) + sag * 4 * t * (1 - t); c.beginPath(); c.moveTo(x, y); c.lineTo(x, -deck - 3); c.stroke(); } c.globalAlpha = alpha; c.lineWidth = 1.5;
+    }
+    towers.forEach(x => { c.fillStyle = k.face; c.fillRect(x - 5, -h - 4, 3.4, h + 6); c.fillRect(x + 1.6, -h - 4, 3.4, h + 6); [.18, .46, .74].forEach(t => c.fillRect(x - 5, -h + (h - deck) * t, 10, 3)); c.fillRect(x - 6, -h - 5, 12, 3); });
+    c.fillStyle = lights; dots.forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 1.15, 0, 7); c.fill(); });
+  }
+  function chateau(c, k, x, u, roof) { // a grand railway hotel
+    const w = u * 1.0;
+    [[-1.5, .62, .6], [.88, .62, .6]].forEach(([a, b, d], i) => { block(c, k, x + a * w, b * w, d * w, { cols: 7, rows: 5, seed: 31 + i, lit: .55, ww: u * .035, wh: u * .055, foot: u * .06 }); hip(c, x + a * w, b * w, -d * w, u * .26, u * .09, roof); [.22, .5, .78].forEach(t => dormer(c, k, x + a * w + b * w * t, -d * w - u * .05, u * .07, roof)); });
+    block(c, k, x - .9 * w, 1.8 * w, .74 * w, { cols: 15, rows: 6, seed: 47, lit: .55, ww: u * .035, wh: u * .055, foot: u * .09 }); hip(c, x - .9 * w, 1.8 * w, -.74 * w, u * .3, u * .16, roof);
+    [-.7, -.5, .5, .7].forEach(t => dormer(c, k, x + t * w, -.74 * w - u * .06, u * .08, roof));
+    block(c, k, x - .32 * w, .64 * w, 1.2 * w, { cols: 5, rows: 10, seed: 63, lit: .6, ww: u * .036, wh: u * .06, foot: u * .1 }); hip(c, x - .36 * w, .72 * w, -1.2 * w, u * .46, u * .2, roof);
+    [-.18, 0, .18].forEach(t => dormer(c, k, x + t * w, -1.2 * w - u * .08, u * .09, roof));
+    turret(c, k, x - .96 * w, .17 * w, .86 * w, u * .34, roof); turret(c, k, x + .79 * w, .17 * w, .86 * w, u * .34, roof);
+    c.fillStyle = k.lit; c.beginPath(); c.arc(x, -u * .035, u * .05, Math.PI, 0); c.fill(); c.fillRect(x - u * .05, -u * .036, u * .1, u * .036);
+  }
+  function dormer(c, k, x, y, s, roof) { c.fillStyle = k.face; c.fillRect(x - s / 2, y - s * .75, s, s * .85); c.fillStyle = roof; c.beginPath(); c.moveTo(x - s * .68, y - s * .72); c.lineTo(x, y - s * 1.5); c.lineTo(x + s * .68, y - s * .72); c.fill(); c.fillStyle = k.lit; c.fillRect(x - s * .2, y - s * .55, s * .4, s * .5); }
+  function glow(c, x, y, r, colour, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); [[0, 1], [.12, .62], [.28, .32], [.5, .12], [.75, .03], [1, 0]].forEach(([t, q]) => g.addColorStop(t, rgba(colour, a * q))); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+
+  /* ---- the far line of the land, region by region ---- */
+  const FAR = [
+    (c, s) => { peak(c, s, -520, 520, 250); peak(c, s, 380, 620, 300, { snow: .44 }); peak(c, s, -90, 560, 214); peak(c, s, 640, 420, 190); peak(c, s, 130, 330, 150, { snow: .3 }); },
+    (c, s) => { peak(c, s, -430, 420, 300, { snow: .5 }); peak(c, s, 430, 470, 330, { snow: .5 }); peak(c, s, -30, 560, 390, { snow: .52 }); peak(c, s, -250, 360, 230); peak(c, s, 230, 360, 246); },
+    (c, s) => { hills(c, -900, 900, 20, mix(s[2], s[1], .3), 5, 0, 260); },
+    (c, s) => { peak(c, s, -560, 520, 190, { snow: .3 }); hills(c, -800, 800, 112, mix(s[2], s[1], .3), 21, 0, 220); },
+    (c, s) => { hills(c, -900, 900, 54, mix(s[2], s[1], .35), 17, 0, 260); },
+    (c, s) => { hills(c, -900, 900, 128, mix(s[2], s[1], .35), 23, 0, 240); },
+    (c, s) => { hills(c, -900, -160, 46, mix(s[2], s[1], .4), 41, 0, 190); hills(c, 330, 900, 34, mix(s[2], s[1], .4), 43, 0, 200); },
+  ];
+  /* ---- the city behind ---- */
+  const run = (c, k, list) => list.forEach(([x, w, h, roof, cols, rows], i) => block(c, k, x, w, h, { roof, cols, rows, seed: 11 + i * 17 + Math.abs(x), lit: .34, ww: 2.7, wh: 4 }));
+  const BACK = [
+    (c, s, k) => run(c, k, [[-250, 34, 92, 'box', 4, 9], [-206, 30, 128, 'slant', 3, 12], [-168, 36, 108, '', 4, 10], [-120, 28, 150, 'box', 3, 14], [-80, 36, 118, 'slant', 4, 11], [-34, 30, 164, 'mast', 3, 15], [6, 38, 126, 'box', 4, 12], [54, 30, 98, '', 3, 9], [94, 36, 74, 'box', 4, 7]]),
+    (c, s, k) => { hills(c, -540, 540, 78, mix(k.face, '#151c4c', .3), 9, 0, 190); run(c, k, [[-430, 34, 96, 'box', 4, 9], [-388, 30, 132, 'slant', 3, 12], [-350, 40, 112, '', 4, 10], [-300, 28, 82, 'box', 3, 7]]); },
+    (c, s, k) => run(c, k, [[-470, 36, 58, 'box', 4, 5], [-426, 32, 92, 'box', 3, 8], [-388, 40, 70, '', 4, 6], [-340, 34, 110, 'mast', 3, 10], [-298, 60, 48, 'dome', 6, 3], [-228, 36, 64, 'box', 4, 5]]),
+    (c, s, k) => run(c, k, [[-460, 38, 60, 'box', 4, 5], [-414, 34, 92, 'step', 3, 8], [-372, 42, 74, '', 4, 6], [-322, 32, 108, 'box', 3, 10], [250, 36, 104, 'slant', 4, 9], [294, 32, 82, 'box', 3, 7], [334, 42, 64, '', 5, 5], [384, 34, 92, 'step', 3, 8]]),
+    (c, s, k) => run(c, k, [[-440, 38, 96, 'box', 4, 9], [-394, 34, 146, 'box', 3, 14], [-352, 42, 122, 'step', 4, 11], [-302, 34, 184, 'mast', 3, 17], [-260, 40, 150, '', 4, 14], [-150, 36, 168, 'slant', 4, 15], [60, 40, 176, 'box', 4, 16], [108, 34, 214, 'mast', 3, 20], [150, 42, 152, 'step', 4, 14], [200, 36, 122, '', 4, 11], [246, 40, 92, 'box', 4, 8]]),
+    (c, s, k) => run(c, k, [[-470, 38, 70, 'box', 4, 6], [-424, 34, 104, 'step', 3, 9], [-382, 40, 82, 'dome', 4, 7], [250, 36, 88, 'box', 4, 8], [294, 34, 118, 'mast', 3, 11], [336, 42, 76, '', 4, 7]]),
+    (c, s, k) => bridge(c, { face: k.face, shade: k.shade }, 90, 560, [210, 430], 96, 34, 'rgba(255,226,190,.8)'),
+  ];
+  /* ---- the front ---- */
+  const FRONT = [
+    (c, s, k) => { bridge(c, k, -700, -140, [-560, -290], 150, 44, k.lit); forest(c, -760, -640, 74, '#0d1438', 71); hills(c, 170, 760, 40, '#0f1740', 8, 0, 130); forest(c, 210, 740, 92, '#0b1132', 77, -12); boat(c, k, 40, .9); block(c, k, 128, 64, 34, { cols: 7, rows: 2, seed: 5, lit: .8 }); },
+    (c, s, k) => { hills(c, -760, 760, 26, '#101844', 12, 0, 170); forest(c, -740, -190, 86, '#0c1336', 55, -6); lodge(c, k, 40, 1); forest(c, 250, 740, 98, '#0b1132', 57, -4); fir(c, -150, 118, '#0a0f2d'); fir(c, -122, 88, '#0a0f2d'); fir(c, 232, 126, '#0a0f2d'); },
+    (c, s, k) => { hills(c, -760, 760, 14, '#141b49', 14, 0, 260); elevator(c, k, -60, 1.12, '#8f2f45'); elevator(c, k, 74, .92, '#b0405a'); elevator(c, k, 188, .78, '#7b2c48'); train(c, k, 330, -8); poles(c, -740, 740); },
+    (c, s, k) => { block(c, k, -262, 62, 78, { cols: 6, rows: 5, seed: 3, lit: .5, roof: 'box' }); block(c, k, 190, 74, 92, { cols: 7, rows: 6, seed: 4, lit: .5, roof: 'step' }); block(c, k, -356, 82, 56, { cols: 8, rows: 3, seed: 6, lit: .5 }); block(c, k, 274, 92, 62, { cols: 9, rows: 4, seed: 9, lit: .45 }); home(c, k); forest(c, -760, -366, 74, '#0c1336', 61); forest(c, 372, 760, 80, '#0c1336', 63); fir(c, -196, 54, '#0a0f2d'); fir(c, 186, 58, '#0a0f2d'); },
+    (c, s, k) => { c.save(); c.scale(1, .92); needle(c, k, -34); c.restore(); block(c, k, -214, 74, 128, { cols: 7, rows: 9, seed: 13, lit: .5, roof: 'box' }); block(c, k, -128, 60, 92, { cols: 6, rows: 6, seed: 14, lit: .5 }); stadium(c, k, 74); block(c, k, 180, 66, 146, { cols: 6, rows: 11, seed: 15, lit: .48, roof: 'slant' }); block(c, k, 256, 84, 96, { cols: 8, rows: 7, seed: 16, lit: .46, roof: 'step' }); block(c, k, -330, 104, 74, { cols: 10, rows: 5, seed: 18, lit: .44, roof: 'box' }); block(c, k, 352, 96, 60, { cols: 9, rows: 4, seed: 19, lit: .44 }); boat(c, k, -420, 1.05); },
+    (c, s, k) => { c.fillStyle = '#111945'; c.beginPath(); c.moveTo(-430, 0); c.bezierCurveTo(-330, -6, -250, -58, -170, -62); c.lineTo(190, -62); c.bezierCurveTo(260, -58, 330, -10, 420, 0); c.fill(); c.save(); c.translate(0, -60); chateau(c, k, 8, 112, '#2f6f78'); c.restore(); forest(c, -178, 196, 40, '#0b1132', 65, -4); town(c, k, -420, 11); town(c, k, -168, 15); town(c, k, 40, 16); town(c, k, 250, 12); steeple(c, k, -196, 1); steeple(c, k, 468, .84); },
+    (c, s, k) => { rowhouses(c, k, -560, 11); c.fillStyle = '#0b1132'; c.beginPath(); c.moveTo(60, 2); c.bezierCurveTo(96, -20, 120, -50, 158, -54); c.bezierCurveTo(214, -58, 246, -36, 300, -30); c.bezierCurveTo(356, -24, 392, -8, 420, 2); c.fill(); c.fillStyle = '#141c4c'; c.beginPath(); c.moveTo(60, 2); c.bezierCurveTo(96, -20, 120, -50, 158, -54); c.lineTo(168, -30); c.lineTo(140, 2); c.fill(); lighthouse(c, k, 184, -52); boat(c, k, -60, 1.1); },
+  ];
+  function boat(c, k, x, u) { c.save(); c.translate(x, 6); c.scale(u, u); c.fillStyle = '#0a0f2d'; c.beginPath(); c.moveTo(-34, -7); c.lineTo(36, -7); c.lineTo(28, 4); c.lineTo(-27, 4); c.fill(); c.fillStyle = k.face; c.fillRect(-16, -17, 32, 10.5); c.fillRect(-8, -24, 14, 7.5); c.fillStyle = k.lit; for (let i = 0; i < 6; i++) c.fillRect(-13.5 + i * 5, -14, 2.8, 3.6); c.fillRect(-5, -21.5, 8, 2.8); c.fillStyle = k.shade; c.fillRect(1, -36, 1.2, 13); c.restore(); }
+  function lodge(c, k, x, u) { c.save(); c.translate(x, 0); c.scale(u, u); const roof = '#3a2f63'; block(c, k, -92, 208, 46, { cols: 17, rows: 3, seed: 21, lit: .7, foot: 6, ww: 4, wh: 6 }); hip(c, -92, 208, -46, 34, 26, roof); gable(c, k, -58, 48, 60, 46, roof, { cols: 3, rows: 3, seed: 22, lit: .9, foot: 6, ww: 5, wh: 8 }); gable(c, k, 30, 48, 60, 46, roof, { cols: 3, rows: 3, seed: 23, lit: .9, foot: 6, ww: 5, wh: 8 }); [-20, 14, 92].forEach(a => dormer(c, k, a, -52, 12, roof)); c.fillStyle = k.shade; c.fillRect(-78, -96, 8, 26); c.fillRect(96, -92, 8, 24); c.restore(); }
+  function elevator(c, k, x, u, colour) { c.save(); c.translate(x, 0); c.scale(u, u); const dark = mix(colour, '#0b1132', .42), light = mix(colour, '#ffb48c', .24); c.fillStyle = colour; c.beginPath(); c.moveTo(-34, 1); c.lineTo(-34, -118); c.lineTo(-20, -142); c.lineTo(-20, -168); c.lineTo(-13, -180); c.lineTo(13, -180); c.lineTo(20, -168); c.lineTo(20, -142); c.lineTo(34, -118); c.lineTo(34, 1); c.fill(); c.fillStyle = dark; c.beginPath(); c.moveTo(8, 1); c.lineTo(8, -180); c.lineTo(13, -180); c.lineTo(20, -168); c.lineTo(20, -142); c.lineTo(34, -118); c.lineTo(34, 1); c.fill(); c.fillStyle = light; c.fillRect(-34, -118, 2, 118); c.fillRect(-20, -168, 2, 26); c.fillStyle = dark; c.fillRect(34, -48, 40, 49); c.beginPath(); c.moveTo(32, -48); c.lineTo(54, -62); c.lineTo(76, -48); c.fill(); c.fillStyle = k.lit; c.fillRect(-7, -160, 7, 9); c.fillRect(-22, -36, 8, 10); c.fillRect(48, -34, 9, 11); c.restore(); }
+  function train(c, k, x, y) { c.save(); c.translate(x, y); for (let i = 0; i < 5; i++) { const a = -i * 118; c.fillStyle = i ? k.face : mix(k.face, '#c92a37', .72); c.beginPath(); c.roundRect ? c.roundRect(a - 112, -23, 112, 19, i ? 3 : [3, 13, 4, 3]) : c.rect(a - 112, -23, 112, 19); c.fill(); c.fillStyle = k.edge; c.fillRect(a - 110, -23, 104, 1.2); c.fillStyle = k.lit; for (let j = 0; j < (i ? 9 : 5); j++) c.fillRect(a - 105 + j * 11.4, -18.5, 7.6, 5.6); c.fillStyle = '#090e2a'; c.fillRect(a - 104, -4, 22, 4); c.fillRect(a - 30, -4, 22, 4); } glow(c, 6, -13, 46, '#ffe6c4', .5); c.restore(); }
+  function poles(c, x0, x1) { c.strokeStyle = 'rgba(9,14,42,.85)'; c.fillStyle = 'rgba(9,14,42,.9)'; c.lineWidth = .8; for (let x = x0; x < x1; x += 150) { c.fillRect(x, -62, 2, 62); c.fillRect(x - 9, -58, 20, 1.6); c.beginPath(); c.moveTo(x - 8, -58); c.quadraticCurveTo(x + 75, -48, x + 142, -58); c.moveTo(x + 10, -58); c.quadraticCurveTo(x + 85, -47, x + 160, -58); c.stroke(); } }
+  function needle(c, k, x) { c.fillStyle = k.face; c.beginPath(); c.moveTo(x - 8, 1); c.quadraticCurveTo(x - 3.4, -120, x - 3, -252); c.lineTo(x + 3, -252); c.quadraticCurveTo(x + 3.4, -120, x + 8, 1); c.fill(); c.fillStyle = k.shade; c.beginPath(); c.moveTo(x + 1.4, 1); c.lineTo(x + 1, -252); c.lineTo(x + 3, -252); c.quadraticCurveTo(x + 3.4, -120, x + 8, 1); c.fill(); c.fillStyle = k.face; c.beginPath(); c.moveTo(x - 6, -222); c.lineTo(x - 15, -234); c.lineTo(x - 13, -243); c.lineTo(x + 13, -243); c.lineTo(x + 15, -234); c.lineTo(x + 6, -222); c.fill(); c.fillStyle = k.lit; c.fillRect(x - 13.5, -236.6, 27, 2.6); c.fillStyle = k.face; c.fillRect(x - 1, -304, 2, 54); c.fillRect(x - 4, -262, 8, 9); glow(c, x, -304, 18, '#ff4757', .85); c.fillStyle = '#ff8a90'; c.beginPath(); c.arc(x, -304, 1.9, 0, 7); c.fill(); }
+  function stadium(c, k, x) { c.fillStyle = k.top; c.beginPath(); c.ellipse(x, -24, 66, 37, 0, Math.PI, 0); c.fill(); c.fillStyle = k.shade; c.beginPath(); c.moveTo(x + 14, -24); c.quadraticCurveTo(x + 26, -52, x + 8, -60.5); c.bezierCurveTo(x + 44, -58, x + 64, -42, x + 66, -24); c.fill(); c.fillStyle = k.face; c.fillRect(x - 70, -25, 140, 26); c.fillStyle = k.lit2; for (let i = 0; i < 17; i++) c.fillRect(x - 65 + i * 7.9, -18, 4.6, 5); }
+  function town(c, k, x, seed) { const r = random(seed), roofs = ['#8f3047', '#5b2f63', '#2f6f78', '#7a3552']; for (let i = 0; i < 6; i++) { const w = 28 + r() * 14, h = 26 + r() * 20; gable(c, k, x, w, h, 13 + r() * 9, roofs[i % 4], { cols: 3, rows: 2, seed: seed * 9 + i, lit: .72, foot: 5, ww: 4, wh: 6 }); x += w + 1; } }
+  function steeple(c, k, x, u) { c.save(); c.translate(x, 0); c.scale(u, u); block(c, k, -12, 24, 78, { cols: 1, rows: 3, seed: 8, lit: 1, ww: 6, wh: 11, foot: 20 }); c.fillStyle = '#c3cbe8'; c.beginPath(); c.moveTo(-14, -78); c.lineTo(0, -146); c.lineTo(14, -78); c.fill(); c.fillStyle = '#7f89b8'; c.beginPath(); c.moveTo(0, -146); c.lineTo(14, -78); c.lineTo(3, -78); c.fill(); c.fillStyle = '#c3cbe8'; c.fillRect(-.7, -158, 1.4, 13); c.fillRect(-3.4, -154, 6.8, 1.4); c.restore(); }
+  function rowhouses(c, k, x, n) { const cols = ['#b23a52', '#2f7f86', '#d98a54', '#4a5bb0', '#c9566b', '#3c8a72', '#8a4a86', '#dba45c', '#3b6fae', '#a83a48', '#5a7f9e'], r = random(77); for (let i = 0; i < n; i++) { const w = 38, h = 52 + r() * 16, face = mix(cols[i], '#141c4c', .4), kk = { ...k, face, shade: mix(face, '#0b1132', .42) }; block(c, kk, x, w, h, { seed: i + 3 }); c.fillStyle = '#0d1438'; c.fillRect(x - 1, -h - 3, w + 2, 4); c.fillStyle = k.lit; [[8, 14], [24, 14], [8, 33], [24, 33]].forEach(([a, b], j) => { c.fillStyle = r() < .72 ? k.lit : 'rgba(12,18,52,.65)'; c.fillRect(x + a - 1, -h + b - 6, 7.6, 10.5); }); c.fillStyle = 'rgba(12,18,52,.7)'; c.fillRect(x + 15, -11, 8, 12); x += w; } }
+  function lighthouse(c, k, x, y) { c.save(); c.translate(x, y); const g = c.createLinearGradient(0, 0, -560, -46); g.addColorStop(0, 'rgba(255,236,206,.5)'); g.addColorStop(.35, 'rgba(255,236,206,.2)'); g.addColorStop(1, 'rgba(255,236,206,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(0, -103); c.lineTo(-600, -178); c.lineTo(-600, -76); c.fill(); c.fillStyle = '#eef0fa'; c.beginPath(); c.moveTo(-14, 4); c.lineTo(-8.6, -92); c.lineTo(8.6, -92); c.lineTo(14, 4); c.fill(); c.save(); c.clip(); c.fillStyle = '#c92a37'; c.fillRect(-20, -78, 40, 17); c.fillRect(-20, -42, 40, 19); c.fillStyle = 'rgba(24,30,84,.42)'; c.beginPath(); c.moveTo(3, 4); c.lineTo(1.8, -92); c.lineTo(20, -92); c.lineTo(20, 4); c.fill(); c.restore(); c.fillStyle = '#0b1132'; c.fillRect(-12, -95, 24, 4); c.fillStyle = k.lit; c.fillRect(-6.4, -109, 12.8, 14); c.fillStyle = '#c92a37'; c.beginPath(); c.moveTo(-9, -109); c.quadraticCurveTo(0, -122, 9, -109); c.fill(); c.fillRect(-.8, -124, 1.6, 8); glow(c, 0, -102, 44, '#ffe6c4', .75); c.restore(); gable(c, k, x + 30, 40, 22, 15, '#8f3047', { y: y + 10, cols: 3, rows: 1, lit: 1, ww: 5, wh: 7, foot: 5 }); }
+
+  // The Hotbeds sign, lit once and reused.
+  let sign = null;
+  function makeSign() {
+    const d = Scene.signPaths; if (!d) return null;
+    const a = document.createElement('canvas'), z = 1.5; a.width = 760 * z; a.height = 300 * z; const c = a.getContext('2d'); c.scale(z, z); c.translate(-260, 40);
+    const word = new Path2D(d.word), flame = new Path2D(d.flame);
+    c.save(); c.shadowColor = '#ff4d5a'; c.shadowBlur = 46 * z; c.fillStyle = '#ff5964'; c.fill(word, 'evenodd'); c.fill(flame, 'evenodd'); c.restore();
+    c.fillStyle = '#fff1e6'; c.fill(word, 'evenodd'); c.fillStyle = '#ff4552'; c.fill(flame, 'evenodd'); return a;
+  }
+  function home(c, k) {
+    const tier = (x, w, y, h, cols, rows, seed, lit) => { block(c, k, x, w, h, { y, cols, rows, seed, lit, foot: 5, ww: 4.4, wh: 6.6 }); c.fillStyle = k.edge; c.fillRect(x - 3, y - h - 1.5, w + 6, 2.2); };
+    tier(-82, 164, -146, 64, 12, 4, 83, .62); tier(-124, 248, -90, 58, 19, 4, 82, .5); tier(-168, 336, -30, 62, 26, 4, 81, .5);
+    c.fillStyle = k.shade; c.fillRect(-172, -31, 344, 32); for (let i = 0; i < 16; i++) { if (i > 5 && i < 10) continue; c.fillStyle = i % 5 === 3 ? k.lit2 : k.lit; c.beginPath(); c.arc(-157 + i * 21, -17, 6, Math.PI, 0); c.rect(-163 + i * 21, -17, 12, 18); c.fill(); }
+    c.fillStyle = k.shade; [-66, -22, 22, 66].forEach(x => c.fillRect(x - 1.1, -230, 2.2, 22)); c.fillRect(-78, -221, 156, 1.7); c.fillRect(-78, -229, 156, 1.7);
+    c.fillStyle = '#c92a37'; c.beginPath(); c.moveTo(-34, -31); c.lineTo(34, -31); c.lineTo(42, -20); c.lineTo(-42, -20); c.fill(); c.fillStyle = '#fff2df'; c.fillRect(-26, -19, 52, 20); c.fillStyle = 'rgba(20,28,76,.5)'; [-9, 8].forEach(x => c.fillRect(x, -19, 1.6, 20)); glow(c, 0, -10, 74, '#ffd9a8', .6);
+    if (!sign) sign = makeSign(); if (sign) c.drawImage(sign, -108, -294, 216, 85);
+  }
+
+  function stars(c, w, h, cam, no) { const r = random(99), n = Math.round(w / 8), a = clamp(.25 + cam * .13, .25, 1); c.fillStyle = '#fff'; for (let i = 0; i < n; i++) { const x = r() * w, y = r() * r() * h * .72; if (no && x > no[0] && x < no[2] && y > 58 && y < no[3]) { r(); r(); continue; } c.globalAlpha = a * (.25 + r() * .75); const s = r() < .12 ? 1.7 : 1; c.fillRect(x, y, s, s); } c.globalAlpha = 1; }
+  function moon(c, x, y, r, a, high = 1) { const tone = mix('#ffc9a0', '#f6f3ff', high); c.globalAlpha = a; glow(c, x, y, r * 9, mix('#ffb58c', '#dfe6ff', high), .42); c.fillStyle = tone; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = 'rgba(150,160,215,.28)'; [[-.3, -.2, .24], [.28, .18, .3], [-.12, .42, .16]].forEach(([dx, dy, q]) => { c.beginPath(); c.arc(x + dx * r, y + dy * r, q * r, 0, 7); c.fill(); }); c.globalAlpha = 1; }
+
+  function fit(canvas, max = 2.5) {
+    const d = Math.min(devicePixelRatio || 1, max), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
+    const c = canvas.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return [c, w, h, d];
+  }
+
+  let veil = null; const SKYSTOPS = (ground, zoom) => [0, clamp(1 - 330 * zoom / ground, .2, .62), clamp(1 - 190 * zoom / ground, .4, .8), clamp(1 - 74 * zoom / ground, .6, .92), 1];
+  /* ground = px from the top to the waterline; zoom = size of one drawing unit */
+  function hero(canvas, cam, { ground, zoom = 1, focus = .5, fast = false, clear = null, haze = null }) {
+    const [c, w, h] = fit(canvas, fast ? 1.5 : 2.5); if (!w) return;
+    const s = sky(cam), g = c.createLinearGradient(0, 0, 0, ground);
+    SKYSTOPS(ground, zoom).forEach((t, i) => g.addColorStop(t, s[i]));
+    c.fillStyle = g; c.fillRect(0, 0, w, ground + 1);
+    stars(c, w, ground, cam, clear); const mid = w * focus;
+    if (cam > 2.3) moon(c, mid + Math.min(w * .36, 330 * zoom), Math.max(clear ? clear[3] + 24 : -99, ground - (cam - 2.3) * 84 * zoom - 4), 17 * Math.max(zoom, .75), 1, clamp((cam - 2.6) / 2.6, 0, 1));
+    const sun = clamp(1 - cam / 3.2, 0, 1); if (sun) { c.globalAlpha = sun; glow(c, mid - 120 * zoom, ground - 14, 520 * zoom, '#ffdcb8', .85); c.globalAlpha = 1; }
+    const TALL = [.9, .69, 1, 1, 1, 1, 1]; // keeps every peak below the words
+    const layer = (list, speed, kit) => { for (let i = 0; i < 7; i++) { const x = mid + (i - cam) * SEG * speed * zoom; if (x < -900 * zoom || x > w + 900 * zoom) continue; c.save(); c.translate(x, ground); const q = zoom * (list === FAR ? TALL[i] : 1); c.scale(q, q); list[i](c, s, kit); c.restore(); } };
+    layer(FAR, .5); layer(BACK, .72, MID(s));
+    // water
+    const q = c.createLinearGradient(0, ground, 0, ground + Math.min(h - ground, 300 * zoom)); q.addColorStop(0, mix(s[3], '#141b49', .5)); q.addColorStop(.28, mix(s[2], '#0d1438', .6)); q.addColorStop(1, '#0b1230');
+    c.fillStyle = q; c.fillRect(0, ground, w, h - ground);
+    if (h > ground + 4) { const n = Math.round(w / 9); glints(c, 0, w, ground + 3, h, rgba(s[4], .75), n, 5); glints(c, mid - 260 * zoom, mid + 260 * zoom, ground + 3, h, '#ffe6c4', Math.round(n * .6), 9, .4); }
+    if (h > ground + 24 && !fast) { c.save(); c.beginPath(); c.rect(haze ? haze[1] : 0, ground, w, h - ground); c.clip(); c.globalAlpha = .2; for (let i = 0; i < 7; i++) { const x = mid + (i - cam) * SEG * zoom; if (x < -900 * zoom || x > w + 900 * zoom) continue; c.save(); c.translate(x, ground); c.scale(zoom, -zoom * .55); FRONT[i](c, s, NEAR(s)); c.restore(); } c.restore(); const f = c.createLinearGradient(0, ground, 0, h); f.addColorStop(.3, 'rgba(11,18,48,0)'); f.addColorStop(.96, '#0b1230'); c.fillStyle = f; c.fillRect(0, ground, w, h - ground); }
+    layer(FRONT, 1, NEAR(s));
+    if (haze) { // the land dissolves into open sky behind the words: haze = [clear up to, faded in by] in px
+      const o = veil || (veil = document.createElement('canvas')), d = c.getTransform().a, H = Math.ceil(ground); o.width = Math.ceil(haze[1] * d); o.height = Math.ceil(H * d);
+      const q = o.getContext('2d'); q.scale(d, d); const v = q.createLinearGradient(0, 0, 0, ground); SKYSTOPS(ground, zoom).forEach((t, i) => v.addColorStop(t, s[i])); q.fillStyle = v; q.fillRect(0, 0, haze[1], H);
+      q.globalCompositeOperation = 'destination-in'; const m = q.createLinearGradient(haze[0], 0, haze[1], 0); m.addColorStop(0, '#000'); m.addColorStop(.5, 'rgba(0,0,0,.86)'); m.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = m; q.fillRect(0, 0, haze[1], H);
+      c.drawImage(o, 0, 0, haze[1], H); c.save(); c.beginPath(); c.rect(0, 0, haze[0], ground); c.clip(); stars(c, w, ground, cam, clear); c.restore();
+    }
+  }
+
+  /* ---- hotel pictures ---- */
+  const BUILD = {
+    slab: (c, k) => { block(c, k, -118, 236, 176, { cols: 15, rows: 9, seed: 5, lit: .5, ww: 7, wh: 10, foot: 28, roof: 'box' }); c.fillStyle = k.shade; c.fillRect(-150, -28, 300, 29); c.fillStyle = k.lit; for (let i = 0; i < 13; i++) c.fillRect(-142 + i * 22.4, -21, 15, 17); porch(c, k, 0); },
+    tower: (c, k) => { block(c, k, -66, 132, 232, { cols: 9, rows: 14, seed: 6, lit: .5, ww: 7, wh: 9, foot: 34, roof: 'box' }); block(c, k, 66, 74, 118, { cols: 5, rows: 6, seed: 7, lit: .5, ww: 7, wh: 9, foot: 34 }); c.fillStyle = k.shade; c.fillRect(-150, -32, 300, 33); c.fillStyle = k.lit; for (let i = 0; i < 13; i++) c.fillRect(-142 + i * 22.4, -24, 15, 19); porch(c, k, -10); },
+    terrace: (c, k) => {
+      const f = [[-146, 296], [-146, 284], [-146, 254], [-146, 212], [-146, 160], [-128, 96]];
+      f.forEach(([x, w], i) => {
+        const y = -i * 26; c.fillStyle = k.face; c.fillRect(x, y - 26, w, 26.5); c.fillStyle = k.shade; c.fillRect(x + w - 44, y - 26, 44, 26.5);
+        const r = random(40 + i); for (let j = 0; j * 21 < w - 16; j++) { c.fillStyle = r() < .62 ? k.lit : r() < .5 ? k.lit2 : k.dim; c.fillRect(x + 8 + j * 21, y - 20, 15, 16); }
+        c.fillStyle = '#2a3678'; c.fillRect(x - 4, y - 28, w + 10, 3); c.fillStyle = k.edge; c.fillRect(x - 4, y - 28, w + 10, 1);
+        if (i && i < 5) { fir(c, x + w + 12, 12, '#0b1132', y); fir(c, x + w + 20, 9, '#0b1132', y); }
+      });
+      c.fillStyle = k.shade; c.fillRect(-112, -170, 54, 13); porch(c, k, -86);
+    },
+    chateau: (c, k) => chateau(c, k, 0, 128, '#33757c'),
+    grand: (c, k) => chateau(c, k, 0, 136, '#2c6a62'),
+    lodge: (c, k) => { c.save(); c.translate(-16, 0); c.scale(1.26, 1.26); lodge(c, k, 0, 1); c.restore(); },
+    mansion: (c, k) => { block(c, k, 34, 92, 214, { cols: 7, rows: 13, seed: 8, lit: .5, ww: 6.5, wh: 9, foot: 30, roof: 'box' }); const m = { ...k, face: '#39407c', shade: '#252b5e' }; block(c, m, -128, 176, 116, { seed: 9 }); c.fillStyle = '#4a3b74'; c.beginPath(); c.moveTo(-132, -116); c.lineTo(-118, -148); c.lineTo(38, -148); c.lineTo(52, -116); c.fill(); [-96, -40, 16].forEach(x => dormer(c, m, x, -120, 20, '#5a4887')); c.fillStyle = m.edge; c.fillRect(-132, -118, 184, 2.4); for (let j = 0; j < 2; j++) for (let i = 0; i < 6; i++) { const x = -114 + i * 27.5, y = -88 + j * 46; c.fillStyle = (i + j) % 4 === 3 ? k.lit2 : k.lit; c.beginPath(); c.arc(x + 6.5, y, 6.5, Math.PI, 0); c.rect(x, y, 13, 18); c.fill(); } porch(c, k, -40); },
+  };
+  Object.assign(BUILD, {
+    // two wings around a taller centre
+    wings: (c, k) => { block(c, k, -158, 104, 92, { cols: 7, rows: 5, seed: 12, lit: .56, ww: 7, wh: 9, foot: 6 }); block(c, k, 56, 104, 92, { cols: 7, rows: 5, seed: 17, lit: .5, ww: 7, wh: 9, foot: 6 }); block(c, k, -60, 122, 152, { cols: 8, rows: 8, seed: 15, lit: .54, ww: 7, wh: 9, foot: 30 }); [[-162, 110, -92], [54, 110, -92], [-64, 130, -152]].forEach(([x, w, y]) => { c.fillStyle = '#2a3678'; c.fillRect(x, y - 4, w, 4.5); c.fillStyle = k.edge; c.fillRect(x, y - 4, w, 1); }); c.fillStyle = k.lit; [-54, -43, 36, 47].forEach(x => c.fillRect(x, -23, 7.5, 18)); porch(c, k, 0); },
+    // a tall tower with a lit crown and a lower hall
+    crown: (c, k) => { block(c, k, -150, 92, 74, { cols: 6, rows: 4, seed: 22, lit: .55, ww: 7, wh: 9, foot: 8 }); block(c, k, -58, 118, 214, { cols: 8, rows: 13, seed: 23, lit: .52, ww: 7, wh: 9, foot: 34 }); c.fillStyle = k.lit2; c.fillRect(-58, -218, 118, 4); c.fillStyle = k.shade; c.fillRect(-42, -230, 86, 12); block(c, k, 60, 74, 142, { cols: 5, rows: 8, seed: 24, lit: .5, ww: 7, wh: 9, foot: 34 }); c.fillStyle = k.shade; c.fillRect(-58, -32, 192, 33); c.fillStyle = k.lit; for (let i = 0; i < 8; i++) c.fillRect(-50 + i * 23, -24, 15, 19); porch(c, k, 0); },
+    // a stone corner building with a cornice and arched ground floor
+    corner: (c, k) => { const m = { ...k, face: '#2c3370', shade: '#1b2154' }; block(c, m, -112, 200, 168, { cols: 10, rows: 7, seed: 33, lit: .58, ww: 8, wh: 12, foot: 40 }); c.fillStyle = '#4a4f92'; c.fillRect(-120, -176, 216, 8); c.fillStyle = m.edge; c.fillRect(-120, -176, 216, 1.4); c.fillStyle = '#4a4f92'; c.fillRect(-114, -46, 204, 4); for (let i = 0; i < 8; i++) { if (i === 3 || i === 4) continue; c.fillStyle = i % 3 === 1 ? k.lit2 : k.lit; c.beginPath(); c.arc(-94 + i * 23.5, -25, 7.5, Math.PI, 0); c.rect(-101.5 + i * 23.5, -25, 15, 21); c.fill(); } porch(c, k, -12); },
+    // steep gables, balconies, log fires
+    alpine: (c, k) => { const roof = '#43376c', g = (x, w, h, r, o) => gable(c, k, x, w, h, r, roof, { lit: .84, foot: 5, ww: 8, wh: 10, ...o }); g(-150, 92, 82, 48, { cols: 5, rows: 4, seed: 41 }); g(56, 100, 90, 52, { cols: 6, rows: 4, seed: 42 }); g(-66, 134, 124, 74, { cols: 8, rows: 6, seed: 43 }); c.fillStyle = k.edge; [-28, -48, -68, -88, -108].forEach(y => c.fillRect(-64, y - 1, 130, 1)); c.fillStyle = k.lit; c.beginPath(); c.moveTo(-15, -132); c.lineTo(1, -164); c.lineTo(17, -132); c.fill(); c.fillStyle = k.face; c.fillRect(0, -164, 2, 33); c.fillStyle = k.shade; c.fillRect(-128, -132, 9, 24); c.fillRect(126, -142, 9, 26); porch(c, k, 1); },
+    // a bright grid, like its name
+    grid: (c, k) => { const r = random(77); block(c, k, -92, 184, 196, { seed: 5 }); for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const v = r(); c.fillStyle = v < .4 ? k.lit : v < .62 ? k.lit2 : k.dim; c.fillRect(-84 + i * 19, -188 + j * 17, 14, 12); } c.fillStyle = k.shade; c.fillRect(-120, -32, 240, 33); c.fillStyle = k.lit; for (let i = 0; i < 11; i++) c.fillRect(-113 + i * 21, -24, 15, 19); c.fillStyle = k.edge; c.fillRect(-92, -197.5, 184, 2); porch(c, k, 0); },
+  });
+  // What stands behind a hotel when the skyline alone would not say where it is.
+  const PLACE = {
+    airport: (c, s, k) => { c.fillStyle = k.face; c.beginPath(); c.moveTo(116, 1); c.lineTo(120, -116); c.lineTo(136, -116); c.lineTo(140, 1); c.fill(); c.beginPath(); c.moveTo(106, -116); c.lineTo(100, -136); c.lineTo(156, -136); c.lineTo(150, -116); c.fill(); c.fillStyle = k.lit; c.fillRect(103, -132, 50, 8); c.fillStyle = k.face; c.fillRect(110, -143, 36, 7); c.fillRect(127, -166, 1.6, 24); glow(c, 128, -166, 15, '#ff4757', .8); },
+    plane: c => { c.save(); c.translate(-122, -124); c.rotate(-.2); c.scale(.86, .86); const g = c.createLinearGradient(-90, 0, -24, 0); g.addColorStop(0, 'rgba(255,230,205,0)'); g.addColorStop(1, 'rgba(255,230,205,.6)'); c.fillStyle = g; c.beginPath(); c.moveTo(-90, 1.5); c.lineTo(-20, -1); c.lineTo(-20, 2.5); c.fill(); c.fillStyle = '#f2ecff'; c.beginPath(); c.moveTo(-26, -1); c.lineTo(-33, -12); c.lineTo(-27, -12); c.lineTo(-15, -3); c.lineTo(20, -3); c.quadraticCurveTo(29, -1, 30, 1); c.quadraticCurveTo(26, 4, 18, 4); c.lineTo(-20, 4); c.fill(); c.fillStyle = '#b9bfe4'; c.beginPath(); c.moveTo(4, 2); c.lineTo(-13, 17); c.lineTo(-7, 17); c.lineTo(15, 3); c.fill(); c.restore(); },
+    parliament: (c, s, k) => { const roof = mix('#2f7a80', s[3], .34); c.save(); c.translate(40, 0); c.scale(.8, .8); c.fillStyle = mix(k.face, '#151c4c', .35); c.beginPath(); c.moveTo(-200, 1); c.bezierCurveTo(-120, -4, -80, -30, -20, -32); c.lineTo(170, -32); c.bezierCurveTo(210, -30, 230, -10, 260, 1); c.fill(); c.translate(0, -31); block(c, k, -6, 176, 46, { cols: 15, rows: 3, seed: 3, lit: .66, foot: 4 }); hip(c, -6, 176, -46, 28, 14, roof); [22, 54, 122, 150].forEach(x => dormer(c, k, x, -50, 9, roof)); [-12, 156].forEach(x => { block(c, k, x, 20, 62, { cols: 1, rows: 3, seed: 8, lit: .7, foot: 4 }); c.fillStyle = roof; c.beginPath(); c.moveTo(x - 2, -62); c.lineTo(x + 10, -98); c.lineTo(x + 22, -62); c.fill(); }); block(c, k, 70, 26, 142, { cols: 2, rows: 8, seed: 9, lit: .4, foot: 10 }); c.fillStyle = k.face; c.fillRect(67, -146, 32, 5); c.fillStyle = k.lit; c.beginPath(); c.arc(83, -127, 8, 0, 7); c.fill(); c.strokeStyle = k.shade; c.lineWidth = 1.3; c.beginPath(); c.moveTo(83, -132); c.lineTo(83, -127); c.lineTo(87, -125); c.stroke(); c.fillStyle = roof; c.beginPath(); c.moveTo(68, -146); c.lineTo(83, -200); c.lineTo(98, -146); c.fill(); c.fillStyle = 'rgba(6,10,34,.26)'; c.beginPath(); c.moveTo(83, -200); c.lineTo(98, -146); c.lineTo(86, -146); c.fill(); c.fillStyle = k.face; c.fillRect(82.4, -222, 1.3, 24); c.fillStyle = '#e4606a'; c.fillRect(84, -221, 14, 8); c.restore(); },
+    gondola: (c, s, k) => { c.strokeStyle = 'rgba(235,225,255,.5)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(-230, -96); c.quadraticCurveTo(0, -150, 236, -250); c.stroke(); [[-91, -132.5], [86, -190.5]].forEach(([x, y]) => { c.fillStyle = 'rgba(235,225,255,.7)'; c.fillRect(x - .6, y, 1.2, 9); c.fillStyle = '#c92a37'; c.beginPath(); c.roundRect ? c.roundRect(x - 10, y + 8, 20, 16, 4) : c.rect(x - 10, y + 8, 20, 16); c.fill(); c.fillStyle = k.lit; c.fillRect(x - 7, y + 11, 14, 6); }); },
+    falls: (c, s, k) => { // the Horseshoe: near at the sides, far in the middle, mist where it lands
+      const r = random(19), u = x => (x - 88) / 122, top = x => -122 + 30 * (1 - u(x) ** 2), foot = x => 6 - 8 * (1 - u(x) ** 2);
+      c.fillStyle = '#141b48'; c.beginPath(); c.moveTo(-260, 40); c.lineTo(-260, -82); c.lineTo(-70, -88); c.lineTo(-44, -128); c.lineTo(-30, -124); c.lineTo(-30, 40); c.fill(); c.beginPath(); c.moveTo(206, 40); c.lineTo(206, -124); c.lineTo(224, -134); c.lineTo(300, -130); c.lineTo(300, 40); c.fill(); forest(c, 208, 300, 30, '#0b1132', 14, -128);
+      c.fillStyle = mix(s[3], '#4a58ac', .62); c.fillRect(-30, -97, 236, 60);
+      const g = c.createLinearGradient(0, -124, 0, 12); g.addColorStop(0, '#ffe9de'); g.addColorStop(.14, '#d6daf8'); g.addColorStop(.5, '#8f9ce2'); g.addColorStop(1, '#6b7bd0'); c.fillStyle = g; c.beginPath(); c.moveTo(-34, foot(-34)); for (let x = -34; x <= 210; x += 4) c.lineTo(x, top(x)); for (let x = 210; x >= -34; x -= 4) c.lineTo(x, foot(x)); c.fill();
+      for (let i = 0; i < 110; i++) { const x = -32 + r() * 240, y = top(x) + 3 + r() * 30, h = (foot(x) - y) * (.4 + r() * .6); c.fillStyle = r() < .6 ? 'rgba(255,255,255,.34)' : 'rgba(46,60,150,.34)'; c.fillRect(x, y, .8 + r() * 2.2, h); }
+      c.strokeStyle = '#fff1e6'; c.lineWidth = 1.8; c.beginPath(); for (let x = -34; x <= 210; x += 4) x === -34 ? c.moveTo(x, top(x)) : c.lineTo(x, top(x)); c.stroke();
+      [[88, 0, 84, .95], [24, 2, 62, .75], [152, 2, 66, .75], [88, 4, 130, .5]].forEach(([x, y, q, a]) => glow(c, x, y, q, '#eef1ff', a)); },
+  };
+  function porch(c, k, x) { c.fillStyle = '#c92a37'; c.beginPath(); c.moveTo(x - 30, -33); c.lineTo(x + 30, -33); c.lineTo(x + 37, -22); c.lineTo(x - 37, -22); c.fill(); c.fillStyle = '#fff2df'; c.fillRect(x - 21, -21, 42, 22); c.fillStyle = 'rgba(20,28,76,.55)'; c.fillRect(x - 1, -21, 2, 22); glow(c, x, -8, 78, '#ffd9a8', .55); }
+  function lamp(c, x) { c.fillStyle = '#0a0f2d'; c.fillRect(x - 1, -46, 2, 47); c.fillRect(x - 1, -46, 11, 1.8); glow(c, x + 9, -43, 34, '#ffe6c4', .8); c.fillStyle = '#fff2df'; c.fillRect(x + 5.5, -45, 7, 3); }
+  function portrait(canvas, stay) {
+    const [c, w, h] = fit(canvas); if (!w) return; const cam = stay.cam, s = sky(cam), z = Math.min(w / 356, h / 246), ground = h - Math.max(26, h * .13), k = NEAR(s);
+    const g = c.createLinearGradient(0, 0, 0, ground); [0, .3, .56, .82, 1].forEach((t, i) => g.addColorStop(t, s[i])); c.fillStyle = g; c.fillRect(0, 0, w, h); stars(c, w, ground, cam);
+    if (cam > 3 && stay.moon !== 0) moon(c, w * (stay.moon || .82), h * .2, 11 * z, 1);
+    const at = (x, q, f) => { c.save(); c.translate(x, ground); c.scale(q, q); f(); c.restore(); };
+    at(w / 2 + (stay.far || 0) * z, z * .82, () => FAR[Math.round(cam)](c, s)); if (stay.back !== 0) at(w / 2 + (stay.back || 0) * z, z * .92, () => BACK[Math.round(cam)](c, s, MID(s)));
+    (stay.place || []).forEach(n => at(w / 2 + (stay.off || 0) * z, z, () => PLACE[n](c, s, MID(s))));
+    const water = stay.water, q = c.createLinearGradient(0, ground, 0, h); if (water) { q.addColorStop(0, mix(s[3], '#141b49', .5)); q.addColorStop(1, '#0d1438'); } else { q.addColorStop(0, '#1a2353'); q.addColorStop(1, '#0c1233'); }
+    c.fillStyle = q; c.fillRect(0, ground, w, h - ground + 1); if (water) { glints(c, 0, w, ground + 2, h, rgba(s[4], .8), 46, 7); glints(c, w * .24, w * .76, ground + 2, h, '#ffe6c4', 38, 3, .7); }
+    if (stay.trees) at(w / 2, z, () => { forest(c, -250, -118, 96, '#0f1741', 31 + stay.cam * 5); forest(c, 126, 250, 104, '#0f1741', 37 + stay.cam * 5); });
+    at(w / 2 + (stay.x || 0) * z, z * (stay.size || 1), () => BUILD[stay.build](c, k));
+    at(w / 2, z, () => { if (stay.trees) { fir(c, -166, 74, '#0a0f2d', 6); fir(c, 172, 88, '#0a0f2d', 6); } if (!water) { lamp(c, -140); lamp(c, 128); } if (water) boat(c, k, 128, .62); });
+  }
+  return { hero, portrait, signPaths: null, reset: () => { sign = null; } };
+})();
+Scene.signPaths = {"word":"M317.9 92.8c-1 .4-.9-4.3-.9 57.5 0 63-.1 57.4 1.2 57.4h8.4c11.2.1 13.9 0 14.4-.5.3-.4.3-.4.3-19.2 0-24.2.2-27.3 1.3-31 4.5-14.7 25.7-17.7 32.3-4.6 2.2 4.4 2.2 3.9 2.2 31.2.1 23.3.1 23.3.5 23.7s21.5.7 23 .3c.9-.2.9 1.3.9-25.6 0-25.2 0-25.9-.6-30.7a31 31 0 0 0-13.5-22.8c-11.8-7.8-32.7-6.9-43.2 2-3 2.6-2.7 4.5-2.8-17.8 0-20.1 0-19.4-.9-19.8-.4-.2-22.2-.2-22.6-.1m273 0c-4.4.1-4.4.1-4.8.5-.4.7-.5 113.4 0 113.9s1 .6 7.3.5c7.9-.1 7 .7 7-6.1 0-7-.1-6.8 3.2-3.6 9.5 9.6 23.2 13 38.5 9.5 25-5.9 37.1-34.5 25.5-60.8-10.1-23.1-45-29.7-63.3-12-3.3 3.1-3 4.6-3-15 0-21.8-.1-25.9-.6-26.5-.4-.5-1.3-.6-9.8-.4m261.5 0-5 .2c-.6.5-.6.6-.6 21.9 0 24.8.3 22.7-2.6 19.9-19.1-18.4-53.7-11.2-64.3 13.5a46 46 0 0 0 4.2 44.2c14.6 19.3 45.1 22.2 60.5 5.8 2.7-2.9 2.6-3 2.7 3.6.1 5.1.1 5.1.5 5.4.6.5 13.3.5 13.9.1.4-.4.5-113 .1-113.9q-.3-.8-2.9-.8zm-328.8 11.8c-1.2.2-1.2-.1-1.3 10.5-.1 10.2-.1 10.2-.8 10.5l-5.5.1c-6.9.1-6.2-1.1-6.1 10 0 10.3-.9 9 6.2 9.1s6.1-3 6.2 19.9c.2 21 .1 20.4 1.2 24.5 4 15 18.5 22.2 38.1 18.9q12.5-2 10.9-6.6l-2.1-5.8c-3.5-10-3.3-9.8-6.1-8.5-7.6 3.7-14.8 1.7-17-4.7-.8-2.3-1-36.7-.2-37.3.4-.4.8-.4 10.3-.4 11 0 10.4.1 10.7-1 .2-.9 0-16.9-.2-17.3-.4-.6-.8-.7-10.4-.7s-10.2 0-10.5-.7c-.2-.2-.2-3-.3-9.5 0-10.1 0-10.1-.6-10.6-.3-.3-20.5-.7-22.5-.4m-67.2 18.7a43 43 0 0 0-40.8 33.8 42 42 0 0 0 35.9 51.2c30.3 4.5 53.9-13.7 53.9-41.6 0-24.6-16.6-41.7-42-43.4zm263.8 1.5a41.7 41.7 0 0 0-36.6 51.8c5.4 23.3 25.8 35.3 53.6 31.4 7.4-1 16.4-5.5 21.4-10.4 2.2-2.2 2.2-2.3-1.3-6-5.7-6.1-5.3-5.8-6.8-4.5l-2 1.6c-13.2 10.9-34.8 9.2-45-3.5-3.1-3.8-6-10.5-5.4-12.6.2-.8-1.1-.8 33.7-.8 32.7 0 32.7 0 33.2-.4.6-.7.7-1.6.6-5.9-.7-25.9-19.8-43-45.4-40.7m189.3 0-2.5.2c-18.9 1.8-30.5 14.3-27.3 29.5 2.3 10.7 10 15.4 31.2 18.8 11.2 1.8 14.9 2.9 17.7 5.3a8.6 8.6 0 0 1-.7 13.6c-9.3 6.2-28.6 4.7-41.6-3.3-4-2.5-3.2-3-7.1 4.5-2.9 5.6-2.9 5.4.3 7.3 20.6 12.4 53.6 10.3 63.7-4.1 5.9-8.3 4.7-21.7-2.4-27.4-5.8-4.6-12.3-6.6-29.5-9.3-9.9-1.5-14.7-4.1-16.1-8.7-4.2-13.4 22.1-18.7 40.6-8.1 1.9 1.1 2 1 4-2.8l2.6-4.8c1.8-3.3 1.8-3.2-1.9-5.1-4.8-2.6-9.3-4-16.3-5.1-2.7-.5-12-.8-14.7-.5m-188 12.6q-13.9 1.7-20.6 13.5c-2 3.4-3.4 8.7-2.6 9.6.6.6 51 .7 52 .1.5-.4.5-1.3-.1-3.8a26 26 0 0 0-28.7-19.4m-94.7.4c-32.3 2.9-34.8 51.8-2.9 57.5 18.7 3.3 34.1-11.3 32.6-30.9-1.2-16.8-13.8-28.1-29.7-26.6m188.4.2c-17 2.3-27 18.8-22.5 36.9 7.1 28.5 47.6 27.6 53.6-1.3 4.2-20.7-11.1-38.3-31.1-35.6m-358.5 5.6c-24.8 4.1-22.6 43.8 2.5 45.2 13.9.8 23.8-11.7 21.5-27a21 21 0 0 0-24-18.2","flame":"M 728.3 23.3 C 727.8 23.5 727.1 23.8 726.6 24 C 721.6 26 713.1 34.3 711 39.2 C 708.6 44.7 708.5 45.6 708.4 52.6 C 708.4 56.5 708.5 58.1 708.7 59.2 C 710.2 68.1 706.7 74.5 700.6 73.8 C 696.3 73.3 694.7 70.5 694.6 63.7 C 694.6 59.1 694.3 58.7 692.3 60.1 C 690.7 61.3 686.4 66.7 685 69.4 C 684.7 70 684.2 70.8 683.9 71.3 C 683.6 71.8 683.1 72.8 682.8 73.5 C 682.5 74.2 682 75.3 681.7 75.9 C 681.4 76.5 680.9 77.9 680.6 79 C 680.3 80.2 679.9 81.5 679.7 81.9 C 679.4 82.8 678.6 86.6 678.4 88.6 C 678.4 89.1 678.2 90.4 678 91.4 C 677.6 93.9 677.5 95.8 677.6 97.3 C 677.7 98 677.9 99.7 678.1 101 C 678.5 104.3 679.1 107.6 679.6 108.7 C 679.8 109.2 680.3 110.2 680.5 111 C 682 115.2 686.3 122.2 687.9 123.1 C 688.7 123.6 689.7 123.3 691.8 121.8 C 694.2 120.2 696.6 118.6 697.4 118.2 C 697.9 118 698.7 117.5 699.2 117.2 C 699.7 116.9 700.6 116.5 701.2 116.2 C 708 113.5 708.7 112.1 706 106.3 C 705.7 105.7 705.2 104.5 704.9 103.6 C 704.6 102.7 704.2 101.6 704 101.3 C 703.8 100.9 703.3 99.8 702.9 98.8 C 702.5 97.8 702 96.5 701.8 96.1 C 700.8 93.6 702.4 93.2 706 95 C 706.7 95.4 707.9 96 708.7 96.3 C 709.4 96.6 710.4 97.1 710.8 97.3 C 711.2 97.6 712 97.9 712.5 98.2 C 713 98.4 713.8 98.8 714.3 99 C 717 100.4 717.9 99.7 719.1 95.5 C 719.4 94.3 719.9 92.8 720.1 92.3 C 720.3 91.7 720.7 90.3 721 89.1 C 721.3 87.9 721.8 86.3 722.1 85.5 C 722.4 84.7 722.9 83 723.2 81.8 C 724.7 76.3 725.9 75.7 727.1 80 C 727.3 80.9 727.7 81.8 727.8 82.2 C 728.1 82.7 728.9 85.4 729.2 86.8 C 729.3 87 729.6 87.7 729.8 88.3 C 730.1 88.9 730.5 90.3 730.7 91.4 C 731 92.5 731.3 93.8 731.5 94.3 C 731.7 94.8 732.1 95.9 732.3 96.8 C 733.1 99.2 733.4 99.7 734.5 99.7 C 735 99.7 739 98 740.3 97.3 C 740.7 97 741.8 96.6 742.6 96.3 C 743.4 95.9 744.6 95.4 745.3 95.1 C 749.2 93.1 750.1 94.5 747.9 99.1 C 747.5 99.9 746.9 101.1 746.6 101.8 C 746.4 102.5 746 103.4 745.8 103.7 C 745.5 104.1 745.1 105.1 744.8 106 C 744.5 106.9 743.9 108.2 743.6 109 C 742.2 112.1 742.6 113.3 745.4 114.5 C 749.8 116.3 753.4 118.2 754.8 119.2 C 755.1 119.5 755.9 120.1 756.6 120.5 C 757.2 120.9 758.4 121.7 759.1 122.2 C 761.6 124 762.2 124.2 763.4 123.3 C 764.3 122.6 766.4 120 766.9 118.9 C 767.2 118.5 767.6 117.7 767.9 117.1 C 768.3 116.6 768.8 115.4 769.2 114.5 C 769.6 113.5 770.1 112.5 770.2 112.2 C 770.4 112 770.8 110.7 771.2 109.4 C 771.6 108.1 772.1 106.7 772.3 106.3 C 773.5 103.6 773.8 89.7 772.7 88.2 C 772.1 87.3 772 87.4 769.2 90.4 C 763.9 96.3 759 92.8 762.1 85.3 C 764 80.8 763.9 69.1 762 64.7 C 761.7 64.1 761.3 62.9 761.1 62.2 C 759.7 57.7 755.5 52.4 751.7 50.1 C 749.8 48.9 749.5 49.3 749.8 52.4 C 750.7 61.5 745.3 65.1 739.4 59.4 C 736.8 57 733.3 52 731.7 48.8 C 729.5 44.1 729 42.9 728.5 39.4 C 727.9 35.1 728.5 30.4 730.4 25.9 C 731.5 23.2 730.7 22.2 728.3 23.3 "};
+</script>
+<script>
+{
+/* ===========================================================================
+   LIVE PAGE. This is an editorial directory: city names, highways and landmarks are guide content. It shows no prices, no room counts
+   and no named hotels. Those come only from search (results.html).
+
+   Supabase, table waitlist: one new row for each U.S. sign-up { email, list: 'cities-us', created_at }
+=========================================================================== */
+/* ---------- small helpers, as on the homepage ---------- */
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const query = list => list.map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v)).join('&');
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+const REGIONS = { ALL: 'All Canada', ON: 'Ontario', BC: 'British Columbia', AB: 'Alberta', QC: 'Quebec', PR: 'Prairies', AT: 'Atlantic' };
+
+/* ---------- the skyline, as on the booking page ---------- */
+const CAM = { BC: 0, AB: 1, PR: 2, ALL: 3, ON: 4, QC: 5, AT: 6 }; let cam = CAM.ALL, flight = 0;
+function paint(fast) {
+  const sky = $('#sky'), h = sky.clientHeight, top = sky.getBoundingClientRect(), range = document.createRange(), wide = innerWidth >= 1000, words = $$('.pitch > *').filter(n => n.offsetParent);
+  const right = n => { range.selectNodeContents(n); return Math.max(0, ...[...range.getClientRects()].filter(r => r.width).map(r => r.right)); }, text = Math.max(...words.flatMap(n => [...n.childNodes]).map(right));
+  const over = $('[data-over]'), ground = over && over.offsetParent ? over.getBoundingClientRect().top - top.top + 22 : h - 28, end = Math.max(...words.map(n => n.getBoundingClientRect().bottom)) - top.top;
+  if (wide) { const zoom = Math.min(.82, (ground - 84) / 330, Math.max(.36, (top.width - text) / 470)); Scene.hero(sky, cam, { ground, zoom, fast, focus: Math.min(.8, (text + top.width) / 2 / top.width), haze: [text + 6, text + 120] }); }
+  else Scene.hero(sky, cam, { ground, fast, zoom: Math.max(.24, Math.min(.5, (ground - end - 6) / 300)), clear: [0, 0, top.width, end + 6] });
+}
+function travel(to) {
+  cancelAnimationFrame(flight); const from = cam, dist = Math.abs(to - from); if (!dist || calm.matches) { cam = to; return paint(); }
+  const t0 = performance.now(), T = Math.min(1900, 720 + dist * 300), step = now => { const t = Math.min(1, (now - t0) / T); cam = from + (to - from) * ease(t); if (t < 1) { paint(true); flight = requestAnimationFrame(step); } else { cam = to; paint(); } }; flight = requestAnimationFrame(step);
+}
+
+// The guides, in the order they are shown. city.html holds the full text for each one, under the same slug.
+const GUIDES = [
+  { slug: 'Hamilton', label: 'Hamilton, ON', prov: 'ON', roads: 'QEW, Hwy 403, Confederation & West Harbour GO', sights: 'Hamilton Stadium, Downtown Convention Centre & QEW Transit Hub' },
+  { slug: 'Burlington', label: 'Burlington, ON', prov: 'ON', roads: 'QEW, Hwy 403, Hwy 407 ETR, Burlington GO', sights: 'Spencer Smith Waterfront Pier, Luxury Spa & Lakeshore Dining' },
+  { slug: 'Oakville', label: 'Oakville, ON', prov: 'ON', roads: 'QEW, South Service Corporate Corridor, Oakville GO', sights: 'Oakville Harbourfront, Bronte Creek & Corporate Business Parks' },
+  { slug: 'Mississauga', label: 'Mississauga, ON', prov: 'ON', roads: 'Hwy 401, Hwy 403, Hwy 427, UP Express to YYZ', sights: 'Toronto Pearson Airport (YYZ) Hub, Square One & Corporate Centre' },
+  { slug: 'Toronto', label: 'Toronto, ON', prov: 'ON', roads: 'Gardiner Expy, DVP, Union Station Rail & Subway Hub', sights: 'Financial District, MTCC Convention Centre, Arenas & Harbourfront' },
+  { slug: 'Niagara-Falls', label: 'Niagara Falls, ON', prov: 'ON', roads: 'QEW, Hwy 420, Rainbow Bridge U.S. Border Crossing', sights: 'Fallsview Boulevard, Casino Resort, Clifton Hill & Wine Route' },
+  { slug: 'Ottawa', label: 'Ottawa, ON', prov: 'ON', roads: 'Hwy 417 (The Queensway), O-Train LRT, YOW Airport', sights: 'Parliament Hill, Shaw Convention Centre, Rideau Canal & ByWard Market' },
+  { slug: 'Vancouver', label: 'Vancouver, BC', prov: 'BC', roads: 'Trans-Canada Hwy 1, Hwy 99, Canada Line SkyTrain to YVR', sights: 'Coal Harbour, Canada Place Cruise Terminal, Yaletown & Stanley Park' },
+  { slug: 'Victoria', label: 'Victoria, BC', prov: 'BC', roads: 'Hwy 17 (Swartz Bay Ferry & YYJ), Trans-Canada Hwy 1', sights: 'Inner Harbour Causeway, BC Parliament Precinct & Coastal Dining' },
+  { slug: 'Whistler', label: 'Whistler, BC', prov: 'BC', roads: 'Sea-to-Sky Highway 99, Whistler & Blackcomb Gondola Base', sights: 'Ski-In/Ski-Out Alpine Suites, Heated Mountain Pools & Nordic Spas' },
+  { slug: 'Kelowna', label: 'Kelowna, BC', prov: 'BC', roads: 'Hwy 97 Okanagan Corridor, Hwy 97C Connector, YLW Airport', sights: 'Okanagan Lake Marina, Estate Wineries & Championship Golf' },
+  { slug: 'Calgary', label: 'Calgary, AB', prov: 'AB', roads: 'Trans-Canada Hwy 1, QEII Hwy 2 (Deerfoot Trail), CTrain LRT', sights: 'Downtown Beltline, BMO Convention Centre & Stampede Park' },
+  { slug: 'Banff', label: 'Banff & Canmore, AB', prov: 'AB', roads: 'Trans-Canada Hwy 1, Icefields Parkway (Hwy 93), Roam Transit', sights: 'Banff National Park, Sulphur Mountain Hot Springs & Lake Louise' },
+  { slug: 'Edmonton', label: 'Edmonton, AB', prov: 'AB', roads: 'QEII Hwy 2, Yellowhead Hwy 16, Anthony Henday Ring Road', sights: 'Rogers Place & ICE District, Jasper Ave Core & Legislature Grounds' },
+  { slug: 'Montreal', label: 'Montreal, QC', prov: 'QC', roads: 'Autoroutes 15, 20 & 40, STM Metro & REM, YUL Airport', sights: 'Golden Square Mile, Old Montreal, Bell Centre & Palais des congrès' },
+  { slug: 'Quebec-City', label: 'Quebec City, QC', prov: 'QC', roads: 'Autoroutes 20, 40 & 73, Gare du Palais Rail, YQB Airport', sights: 'Old Quebec UNESCO Ramparts, Petit-Champlain & Convention Centre' },
+  { slug: 'Winnipeg', label: 'Winnipeg, MB', prov: 'PR', roads: 'Trans-Canada Hwy 1, Perimeter Hwy 100, Union Station Rail', sights: 'The Forks Riverwalk, Ten Spa Hammam, RBC Convention & Exchange District' },
+  { slug: 'Saskatoon', label: 'Saskatoon, SK', prov: 'PR', roads: 'Yellowhead Hwy 16, Hwy 11 Corridor, Circle Drive, YXE Airport', sights: 'Meewasin Riverfront Trails, Remai Modern, TCU Place & Innovation Hub' },
+  { slug: 'Halifax', label: 'Halifax, NS', prov: 'AT', roads: 'Hwy 102 & Hwy 103, Harbour Bridges & Ferries, YHZ Airport', sights: 'Queen’s Marque Waterfront, 4km Harbourwalk, Citadel & Convention Hub' },
+];
+let prov = REGIONS[store.get('hotbeds_region_choice')] ? store.get('hotbeds_region_choice') : 'ALL'; cam = CAM[prov];
+/* ---------- city pictures: drawn like the rest of the site, so there are no photos to load or license ---------- */
+const ART = {
+  Hamilton: { cam: 4, build: 'slab', water: 1, size: .84 }, Burlington: { cam: 4, build: 'terrace', water: 1, back: 0, size: .86 }, Oakville: { cam: 4, build: 'mansion', trees: 1, back: 0, size: .82 }, Mississauga: { cam: 4, build: 'tower', place: ['airport', 'plane'], x: -30, size: .86, back: 0 }, Toronto: { sky: 4 }, 'Niagara-Falls': { cam: 4, build: 'tower', place: ['falls'], x: -112, size: .62, back: 0, water: 1 }, Ottawa: { cam: 4, build: 'corner', place: ['parliament'], x: -84, size: .6, back: 0 },
+  Vancouver: { sky: 0 }, Victoria: { cam: 0, build: 'grand', water: 1, size: .7 }, Whistler: { cam: 0, build: 'alpine', place: ['gondola'], trees: 1, back: 0, size: .8 }, Kelowna: { cam: 0, build: 'wings', water: 1, back: 0, size: .84 }, Calgary: { cam: 1, build: 'crown', size: .78 }, Banff: { sky: 1 }, Edmonton: { cam: 2, build: 'grid', size: .84 },
+  Montreal: { cam: 5, build: 'corner', back: 0, size: .88 }, 'Quebec-City': { sky: 5 }, Winnipeg: { cam: 2, build: 'chateau', water: 1, size: .74 }, Saskatoon: { sky: 2 }, Halifax: { sky: 6 },
+};
+const picture = (canvas, slug, prov) => { const a = ART[slug]; if (!canvas.clientWidth) return; a && a.build ? Scene.portrait(canvas, a) : Scene.hero(canvas, a ? a.sky : CAM[prov], { ground: canvas.clientHeight * .82, zoom: canvas.clientHeight / 330 }); };
+
+/* ---------- the map, as on the homepage ---------- */
+const MAP = {"w":1000,"h":620,"dots":{"N":"M58 6h0M71 6h0M84 6h0M98 6h0M111 6h0M125 6h0M51 18h0M64 18h0M78 18h0M91 18h0M105 18h0M118 18h0M131 18h0M145 18h0M44 29h0M58 29h0M71 29h0M84 29h0M98 29h0M111 29h0M125 29h0M138 29h0M151 29h0M165 29h0M674 29h0M24 41h0M38 41h0M51 41h0M64 41h0M78 41h0M91 41h0M105 41h0M118 41h0M131 41h0M145 41h0M158 41h0M172 41h0M185 41h0M667 41h0M17 52h0M31 52h0M44 52h0M58 52h0M71 52h0M84 52h0M98 52h0M111 52h0M125 52h0M138 52h0M151 52h0M165 52h0M178 52h0M192 52h0M205 52h0M218 52h0M634 52h0M38 64h0M51 64h0M64 64h0M78 64h0M91 64h0M105 64h0M118 64h0M131 64h0M145 64h0M158 64h0M172 64h0M185 64h0M198 64h0M212 64h0M225 64h0M239 64h0M600 64h0M614 64h0M627 64h0M640 64h0M654 64h0M667 64h0M31 76h0M44 76h0M58 76h0M71 76h0M84 76h0M98 76h0M111 76h0M125 76h0M138 76h0M151 76h0M165 76h0M178 76h0M192 76h0M205 76h0M218 76h0M232 76h0M245 76h0M259 76h0M272 76h0M285 76h0M594 76h0M607 76h0M620 76h0M634 76h0M647 76h0M661 76h0M674 76h0M51 87h0M64 87h0M78 87h0M91 87h0M105 87h0M118 87h0M131 87h0M145 87h0M158 87h0M172 87h0M185 87h0M198 87h0M212 87h0M225 87h0M239 87h0M252 87h0M265 87h0M279 87h0M292 87h0M306 87h0M319 87h0M332 87h0M573 87h0M587 87h0M600 87h0M614 87h0M627 87h0M640 87h0M654 87h0M667 87h0M681 87h0M71 99h0M84 99h0M98 99h0M111 99h0M125 99h0M138 99h0M151 99h0M165 99h0M178 99h0M192 99h0M205 99h0M218 99h0M232 99h0M245 99h0M259 99h0M272 99h0M285 99h0M299 99h0M312 99h0M326 99h0M339 99h0M352 99h0M366 99h0M379 99h0M393 99h0M406 99h0M419 99h0M433 99h0M446 99h0M460 99h0M486 99h0M500 99h0M513 99h0M567 99h0M580 99h0M620 99h0M634 99h0M647 99h0M661 99h0M91 110h0M105 110h0M118 110h0M131 110h0M145 110h0M158 110h0M172 110h0M185 110h0M198 110h0M212 110h0M225 110h0M239 110h0M252 110h0M265 110h0M279 110h0M292 110h0M306 110h0M319 110h0M332 110h0M346 110h0M359 110h0M372 110h0M386 110h0M399 110h0M413 110h0M426 110h0M439 110h0M453 110h0M466 110h0M480 110h0M506 110h0M520 110h0M533 110h0M640 110h0M654 110h0M667 110h0M681 110h0M98 122h0M111 122h0M125 122h0M138 122h0M151 122h0M165 122h0M178 122h0M192 122h0M205 122h0M218 122h0M232 122h0M245 122h0M259 122h0M272 122h0M285 122h0M299 122h0M312 122h0M326 122h0M339 122h0M352 122h0M366 122h0M379 122h0M393 122h0M406 122h0M419 122h0M433 122h0M446 122h0M460 122h0M473 122h0M500 122h0M513 122h0M540 122h0M118 134h0M131 134h0M145 134h0M158 134h0M172 134h0M185 134h0M198 134h0M212 134h0M225 134h0M239 134h0M252 134h0M265 134h0M279 134h0M292 134h0M306 134h0M319 134h0M332 134h0M346 134h0M359 134h0M372 134h0M386 134h0M399 134h0M413 134h0M426 134h0M453 134h0M466 134h0M506 134h0M614 134h0M627 134h0M151 145h0M165 145h0M178 145h0M192 145h0M205 145h0M218 145h0M232 145h0M245 145h0M259 145h0M272 145h0M285 145h0M299 145h0M312 145h0M326 145h0M339 145h0M352 145h0M366 145h0M379 145h0M393 145h0M406 145h0M419 145h0M433 145h0M446 145h0M460 145h0M540 145h0M580 145h0M594 145h0M607 145h0M620 145h0M634 145h0M172 157h0M185 157h0M198 157h0M212 157h0M225 157h0M239 157h0M252 157h0M265 157h0M279 157h0M292 157h0M306 157h0M319 157h0M332 157h0M346 157h0M359 157h0M372 157h0M386 157h0M399 157h0M413 157h0M426 157h0M439 157h0M533 157h0M587 157h0M600 157h0M614 157h0M627 157h0M640 157h0M654 157h0M667 157h0M205 168h0M218 168h0M232 168h0M245 168h0M259 168h0M272 168h0M285 168h0M299 168h0M312 168h0M326 168h0M339 168h0M352 168h0M366 168h0M379 168h0M393 168h0M406 168h0M419 168h0M433 168h0M594 168h0M607 168h0M620 168h0M634 168h0M647 168h0M225 180h0M239 180h0M252 180h0M265 180h0M279 180h0M292 180h0M306 180h0M319 180h0M332 180h0M346 180h0M359 180h0M372 180h0M386 180h0M399 180h0M413 180h0M426 180h0M600 180h0M614 180h0M272 192h0M285 192h0M299 192h0M312 192h0M326 192h0M339 192h0M352 192h0M366 192h0M379 192h0M393 192h0M406 192h0M419 192h0M433 192h0M319 203h0M332 203h0M346 203h0M359 203h0M372 203h0M386 203h0M399 203h0M413 203h0M426 203h0","BC":"M38 87h0M58 99h0M51 110h0M64 110h0M78 110h0M58 122h0M71 122h0M84 122h0M51 134h0M64 134h0M78 134h0M91 134h0M105 134h0M58 145h0M71 145h0M84 145h0M98 145h0M111 145h0M125 145h0M138 145h0M51 157h0M64 157h0M78 157h0M91 157h0M105 157h0M118 157h0M131 157h0M145 157h0M158 157h0M58 168h0M71 168h0M84 168h0M98 168h0M111 168h0M125 168h0M138 168h0M151 168h0M165 168h0M178 168h0M64 180h0M78 180h0M91 180h0M105 180h0M118 180h0M131 180h0M145 180h0M158 180h0M172 180h0M58 192h0M71 192h0M84 192h0M98 192h0M111 192h0M125 192h0M138 192h0M151 192h0M165 192h0M51 203h0M64 203h0M78 203h0M91 203h0M105 203h0M118 203h0M131 203h0M145 203h0M158 203h0M4 215h0M44 215h0M58 215h0M71 215h0M84 215h0M98 215h0M111 215h0M125 215h0M138 215h0M151 215h0M165 215h0M38 226h0M51 226h0M64 226h0M78 226h0M91 226h0M105 226h0M118 226h0M131 226h0M145 226h0M158 226h0M58 238h0M71 238h0M84 238h0M98 238h0M111 238h0M125 238h0M138 238h0M151 238h0M38 250h0M51 250h0M64 250h0M78 250h0M91 250h0M105 250h0M118 250h0M131 250h0M145 250h0M44 261h0M58 261h0M71 261h0M84 261h0M98 261h0M111 261h0M125 261h0M138 261h0M51 273h0M64 273h0M78 273h0M91 273h0M105 273h0M118 273h0M131 273h0M44 285h0M58 285h0M71 285h0M84 285h0M98 285h0M111 285h0M125 285h0M138 285h0M24 296h0M38 296h0M51 296h0M64 296h0M78 296h0M91 296h0M105 296h0M118 296h0M131 296h0M31 308h0M44 308h0M58 308h0M71 308h0M84 308h0M98 308h0M111 308h0M125 308h0M138 308h0M38 319h0M51 319h0M64 319h0M78 319h0M91 319h0M105 319h0M118 319h0M131 319h0M145 319h0M44 331h0M58 331h0M71 331h0M84 331h0M98 331h0M111 331h0M125 331h0M138 331h0M151 331h0M51 343h0M64 343h0M78 343h0M91 343h0M105 343h0M118 343h0M131 343h0M145 343h0M58 354h0M71 354h0M84 354h0M98 354h0M111 354h0M125 354h0M138 354h0M151 354h0M105 366h0M118 366h0M131 366h0M145 366h0M158 366h0M125 377h0M138 377h0M151 377h0M165 377h0M158 389h0M172 389h0","QC":"M714 145h0M721 157h0M661 168h0M714 168h0M728 168h0M627 180h0M640 180h0M654 180h0M667 180h0M707 180h0M721 180h0M734 180h0M607 192h0M620 192h0M634 192h0M647 192h0M661 192h0M674 192h0M687 192h0M701 192h0M714 192h0M728 192h0M741 192h0M600 203h0M614 203h0M627 203h0M640 203h0M654 203h0M667 203h0M681 203h0M694 203h0M707 203h0M721 203h0M734 203h0M748 203h0M607 215h0M620 215h0M634 215h0M647 215h0M661 215h0M674 215h0M687 215h0M701 215h0M714 215h0M728 215h0M741 215h0M627 226h0M640 226h0M654 226h0M667 226h0M681 226h0M694 226h0M707 226h0M721 226h0M734 226h0M748 226h0M634 238h0M647 238h0M661 238h0M674 238h0M687 238h0M701 238h0M714 238h0M728 238h0M741 238h0M754 238h0M627 250h0M640 250h0M654 250h0M667 250h0M681 250h0M694 250h0M707 250h0M721 250h0M734 250h0M748 250h0M761 250h0M634 261h0M647 261h0M661 261h0M674 261h0M687 261h0M701 261h0M714 261h0M728 261h0M741 261h0M754 261h0M768 261h0M835 261h0M848 261h0M627 273h0M640 273h0M654 273h0M667 273h0M681 273h0M694 273h0M707 273h0M721 273h0M734 273h0M748 273h0M761 273h0M774 273h0M815 273h0M828 273h0M841 273h0M855 273h0M620 285h0M634 285h0M647 285h0M661 285h0M674 285h0M687 285h0M701 285h0M714 285h0M728 285h0M741 285h0M754 285h0M768 285h0M781 285h0M795 285h0M808 285h0M821 285h0M835 285h0M848 285h0M614 296h0M627 296h0M640 296h0M654 296h0M667 296h0M681 296h0M694 296h0M707 296h0M721 296h0M734 296h0M748 296h0M761 296h0M774 296h0M788 296h0M801 296h0M815 296h0M828 296h0M620 308h0M634 308h0M647 308h0M661 308h0M674 308h0M687 308h0M701 308h0M714 308h0M728 308h0M741 308h0M754 308h0M768 308h0M781 308h0M795 308h0M808 308h0M627 319h0M640 319h0M654 319h0M667 319h0M681 319h0M694 319h0M707 319h0M721 319h0M734 319h0M748 319h0M761 319h0M774 319h0M788 319h0M828 319h0M634 331h0M647 331h0M661 331h0M674 331h0M687 331h0M701 331h0M714 331h0M728 331h0M741 331h0M754 331h0M768 331h0M627 343h0M640 343h0M654 343h0M667 343h0M681 343h0M694 343h0M707 343h0M721 343h0M734 343h0M748 343h0M761 343h0M774 343h0M801 343h0M815 343h0M620 354h0M634 354h0M647 354h0M661 354h0M674 354h0M687 354h0M701 354h0M714 354h0M728 354h0M741 354h0M754 354h0M768 354h0M795 354h0M808 354h0M627 366h0M640 366h0M654 366h0M667 366h0M681 366h0M694 366h0M707 366h0M721 366h0M734 366h0M748 366h0M761 366h0M774 366h0M788 366h0M801 366h0M634 377h0M647 377h0M661 377h0M674 377h0M687 377h0M701 377h0M714 377h0M728 377h0M741 377h0M754 377h0M781 377h0M640 389h0M654 389h0M667 389h0M681 389h0M694 389h0M707 389h0M721 389h0M734 389h0M748 389h0M761 389h0M774 389h0M634 401h0M647 401h0M661 401h0M674 401h0M687 401h0M701 401h0M714 401h0M728 401h0M741 401h0M754 401h0M768 401h0M640 412h0M654 412h0M667 412h0M681 412h0M694 412h0M707 412h0M721 412h0M734 412h0M748 412h0M761 412h0M647 424h0M661 424h0M674 424h0M687 424h0M701 424h0M714 424h0M728 424h0M741 424h0M754 424h0M768 424h0M640 435h0M654 435h0M667 435h0M681 435h0M694 435h0M707 435h0M721 435h0M748 435h0M761 435h0M647 447h0M661 447h0M674 447h0M687 447h0M701 447h0M714 447h0M728 447h0M741 447h0M754 447h0M681 459h0M694 459h0M734 459h0","AT":"M734 157h0M741 168h0M754 168h0M748 180h0M761 180h0M774 180h0M754 192h0M768 192h0M781 192h0M795 192h0M835 192h0M761 203h0M774 203h0M788 203h0M801 203h0M815 203h0M828 203h0M841 203h0M855 203h0M754 215h0M768 215h0M781 215h0M795 215h0M808 215h0M821 215h0M835 215h0M848 215h0M862 215h0M875 215h0M761 226h0M774 226h0M788 226h0M801 226h0M815 226h0M828 226h0M841 226h0M855 226h0M868 226h0M768 238h0M781 238h0M795 238h0M808 238h0M821 238h0M835 238h0M848 238h0M862 238h0M875 238h0M888 238h0M774 250h0M788 250h0M801 250h0M815 250h0M828 250h0M841 250h0M855 250h0M882 250h0M935 250h0M781 261h0M795 261h0M808 261h0M821 261h0M888 261h0M902 261h0M915 261h0M929 261h0M942 261h0M788 273h0M801 273h0M895 273h0M908 273h0M922 273h0M935 273h0M949 273h0M888 285h0M902 285h0M915 285h0M929 285h0M942 285h0M969 285h0M895 296h0M908 296h0M922 296h0M935 296h0M902 308h0M895 319h0M888 354h0M902 354h0M815 366h0M828 366h0M868 366h0M795 377h0M808 377h0M821 377h0M835 377h0M888 377h0M801 389h0M815 389h0M828 389h0M841 389h0M855 389h0M868 389h0M882 389h0M808 401h0M821 401h0M835 401h0M848 401h0M862 401h0M875 401h0M815 412h0M828 412h0M855 412h0M848 424h0M862 424h0M855 435h0","AB":"M192 168h0M185 180h0M198 180h0M212 180h0M178 192h0M192 192h0M205 192h0M218 192h0M232 192h0M245 192h0M259 192h0M172 203h0M185 203h0M198 203h0M212 203h0M225 203h0M239 203h0M252 203h0M265 203h0M178 215h0M192 215h0M205 215h0M218 215h0M232 215h0M245 215h0M259 215h0M272 215h0M172 226h0M185 226h0M198 226h0M212 226h0M225 226h0M239 226h0M252 226h0M265 226h0M165 238h0M178 238h0M192 238h0M205 238h0M218 238h0M232 238h0M245 238h0M259 238h0M158 250h0M172 250h0M185 250h0M198 250h0M212 250h0M225 250h0M239 250h0M252 250h0M265 250h0M151 261h0M165 261h0M178 261h0M192 261h0M205 261h0M218 261h0M232 261h0M245 261h0M259 261h0M145 273h0M158 273h0M172 273h0M185 273h0M198 273h0M212 273h0M225 273h0M239 273h0M252 273h0M151 285h0M165 285h0M178 285h0M192 285h0M205 285h0M218 285h0M232 285h0M245 285h0M145 296h0M158 296h0M172 296h0M185 296h0M198 296h0M212 296h0M225 296h0M239 296h0M252 296h0M151 308h0M165 308h0M178 308h0M192 308h0M205 308h0M218 308h0M232 308h0M245 308h0M158 319h0M172 319h0M185 319h0M198 319h0M212 319h0M225 319h0M239 319h0M165 331h0M178 331h0M192 331h0M205 331h0M218 331h0M232 331h0M245 331h0M158 343h0M172 343h0M185 343h0M198 343h0M212 343h0M225 343h0M239 343h0M165 354h0M178 354h0M192 354h0M205 354h0M218 354h0M232 354h0M172 366h0M185 366h0M198 366h0M212 366h0M225 366h0M239 366h0M178 377h0M192 377h0M205 377h0M218 377h0M232 377h0M185 389h0M198 389h0M212 389h0M225 389h0M205 401h0M218 401h0","PR":"M279 203h0M292 203h0M306 203h0M285 215h0M299 215h0M312 215h0M326 215h0M339 215h0M352 215h0M366 215h0M379 215h0M393 215h0M406 215h0M419 215h0M279 226h0M292 226h0M306 226h0M319 226h0M332 226h0M346 226h0M359 226h0M372 226h0M386 226h0M399 226h0M413 226h0M426 226h0M272 238h0M285 238h0M299 238h0M312 238h0M326 238h0M339 238h0M352 238h0M366 238h0M379 238h0M393 238h0M406 238h0M419 238h0M433 238h0M279 250h0M292 250h0M306 250h0M319 250h0M332 250h0M346 250h0M359 250h0M372 250h0M386 250h0M399 250h0M413 250h0M426 250h0M439 250h0M272 261h0M285 261h0M299 261h0M312 261h0M326 261h0M339 261h0M352 261h0M366 261h0M379 261h0M393 261h0M406 261h0M419 261h0M433 261h0M446 261h0M265 273h0M279 273h0M292 273h0M306 273h0M319 273h0M332 273h0M346 273h0M359 273h0M372 273h0M386 273h0M399 273h0M413 273h0M426 273h0M439 273h0M453 273h0M466 273h0M480 273h0M259 285h0M272 285h0M285 285h0M299 285h0M312 285h0M326 285h0M339 285h0M352 285h0M366 285h0M379 285h0M393 285h0M406 285h0M419 285h0M433 285h0M446 285h0M460 285h0M473 285h0M265 296h0M279 296h0M292 296h0M306 296h0M319 296h0M332 296h0M346 296h0M359 296h0M372 296h0M386 296h0M399 296h0M413 296h0M426 296h0M439 296h0M453 296h0M466 296h0M259 308h0M272 308h0M285 308h0M299 308h0M312 308h0M326 308h0M339 308h0M352 308h0M366 308h0M379 308h0M393 308h0M406 308h0M419 308h0M433 308h0M446 308h0M460 308h0M252 319h0M265 319h0M279 319h0M292 319h0M306 319h0M319 319h0M332 319h0M346 319h0M359 319h0M372 319h0M386 319h0M399 319h0M413 319h0M426 319h0M439 319h0M453 319h0M259 331h0M272 331h0M285 331h0M299 331h0M312 331h0M326 331h0M339 331h0M352 331h0M366 331h0M379 331h0M393 331h0M406 331h0M419 331h0M433 331h0M252 343h0M265 343h0M279 343h0M292 343h0M306 343h0M319 343h0M332 343h0M346 343h0M359 343h0M372 343h0M386 343h0M399 343h0M413 343h0M426 343h0M245 354h0M259 354h0M272 354h0M285 354h0M299 354h0M312 354h0M326 354h0M339 354h0M352 354h0M366 354h0M379 354h0M393 354h0M406 354h0M419 354h0M252 366h0M265 366h0M279 366h0M292 366h0M306 366h0M319 366h0M332 366h0M346 366h0M359 366h0M372 366h0M386 366h0M399 366h0M413 366h0M245 377h0M259 377h0M272 377h0M285 377h0M299 377h0M312 377h0M326 377h0M339 377h0M352 377h0M366 377h0M379 377h0M393 377h0M406 377h0M419 377h0M239 389h0M252 389h0M265 389h0M279 389h0M292 389h0M306 389h0M319 389h0M332 389h0M346 389h0M359 389h0M372 389h0M386 389h0M399 389h0M413 389h0M232 401h0M245 401h0M259 401h0M272 401h0M285 401h0M299 401h0M312 401h0M326 401h0M339 401h0M352 401h0M366 401h0M379 401h0M393 401h0M406 401h0M419 401h0M252 412h0M265 412h0M279 412h0M292 412h0M306 412h0M319 412h0M332 412h0M346 412h0M359 412h0M372 412h0M386 412h0M399 412h0M413 412h0M312 424h0M326 424h0M339 424h0M352 424h0M366 424h0M379 424h0M393 424h0M406 424h0M419 424h0","ON":"M594 261h0M493 273h0M486 285h0M500 285h0M480 296h0M493 296h0M506 296h0M520 296h0M533 296h0M547 296h0M560 296h0M473 308h0M486 308h0M500 308h0M513 308h0M527 308h0M540 308h0M553 308h0M567 308h0M466 319h0M480 319h0M493 319h0M506 319h0M520 319h0M533 319h0M547 319h0M560 319h0M573 319h0M446 331h0M460 331h0M473 331h0M486 331h0M500 331h0M513 331h0M527 331h0M540 331h0M553 331h0M567 331h0M594 331h0M439 343h0M453 343h0M466 343h0M480 343h0M493 343h0M506 343h0M520 343h0M533 343h0M547 343h0M560 343h0M573 343h0M587 343h0M433 354h0M446 354h0M460 354h0M473 354h0M486 354h0M500 354h0M513 354h0M527 354h0M540 354h0M553 354h0M567 354h0M580 354h0M594 354h0M426 366h0M439 366h0M453 366h0M466 366h0M480 366h0M493 366h0M506 366h0M520 366h0M533 366h0M547 366h0M560 366h0M573 366h0M587 366h0M600 366h0M614 366h0M433 377h0M446 377h0M460 377h0M473 377h0M486 377h0M500 377h0M513 377h0M527 377h0M540 377h0M553 377h0M567 377h0M580 377h0M594 377h0M607 377h0M620 377h0M426 389h0M439 389h0M453 389h0M466 389h0M480 389h0M493 389h0M506 389h0M520 389h0M533 389h0M547 389h0M560 389h0M573 389h0M587 389h0M600 389h0M614 389h0M627 389h0M433 401h0M446 401h0M460 401h0M473 401h0M486 401h0M500 401h0M513 401h0M527 401h0M540 401h0M553 401h0M567 401h0M580 401h0M594 401h0M607 401h0M620 401h0M426 412h0M439 412h0M453 412h0M466 412h0M480 412h0M493 412h0M506 412h0M520 412h0M533 412h0M547 412h0M560 412h0M573 412h0M587 412h0M600 412h0M614 412h0M627 412h0M433 424h0M446 424h0M460 424h0M473 424h0M486 424h0M500 424h0M513 424h0M527 424h0M540 424h0M553 424h0M567 424h0M580 424h0M594 424h0M607 424h0M620 424h0M634 424h0M439 435h0M453 435h0M466 435h0M480 435h0M493 435h0M506 435h0M520 435h0M533 435h0M547 435h0M560 435h0M573 435h0M587 435h0M600 435h0M614 435h0M627 435h0M473 447h0M486 447h0M500 447h0M540 447h0M553 447h0M567 447h0M580 447h0M594 447h0M607 447h0M620 447h0M634 447h0M573 459h0M587 459h0M600 459h0M614 459h0M627 459h0M640 459h0M654 459h0M667 459h0M707 459h0M721 459h0M594 470h0M607 470h0M620 470h0M634 470h0M647 470h0M661 470h0M674 470h0M687 470h0M701 470h0M600 482h0M614 482h0M627 482h0M640 482h0M654 482h0M667 482h0M681 482h0M694 482h0M620 493h0M634 493h0M647 493h0M661 493h0M674 493h0M687 493h0M627 505h0M640 505h0M654 505h0M667 505h0M681 505h0M620 517h0M634 517h0M647 517h0M661 517h0M627 528h0M640 528h0M654 528h0M667 528h0M620 540h0M634 540h0M647 540h0M614 551h0M627 551h0"},"cities":{"Toronto":[661.1,511],"Hamilton":[656,520.7],"Burlington":[657.3,517.8],"Niagara-Falls":[668.5,521.2],"Ottawa":[703.1,460.7],"Mississauga":[657.6,513.2],"Vancouver":[66.5,347.8],"Victoria":[56.2,362],"Whistler":[75.7,333.3],"Kelowna":[115.1,355.2],"Calgary":[188.8,356],"Banff":[171.4,347.8],"Edmonton":[209.8,309.9],"Montreal":[731.8,449.2],"Quebec-City":[753.6,412.1],"Winnipeg":[399.5,413.1],"Saskatoon":[283.8,356.3],"Halifax":[871.9,405.2]}};
+MAP.cities.Oakville = [657.4, 515.5];
+const map = $('#map');
+const VIEW = { ALL: [492, 322, 984, 500], BC: [98, 338, 190, 130], AB: [196, 330, 190, 130], PR: [338, 372, 240, 150], ON: [685, 490, 138, 100], QC: [742, 432, 120, 90], AT: [872, 400, 190, 130] };
+const NAMED = { ALL: ['Vancouver', 'Calgary', 'Winnipeg', 'Toronto', 'Montreal', 'Halifax'], ON: ['Toronto', 'Niagara-Falls', 'Ottawa', 'Hamilton'] };
+// where each label sits next to its light: x, y in screen px, and which way it reads
+const SPOT = { ALL: { Vancouver: [-8, 26, 'start'], Calgary: [13, -10, 'start'], Winnipeg: [0, 25, 'middle'], Toronto: [13, 14, 'start'], Montreal: [12, 9, 'start'], Halifax: [6, -14, 'middle'] }, X: { Hamilton: [-11, 12, 'end'], Banff: [-11, 5, 'end'], Toronto: [11, -3, 'start'], Victoria: [11, 12, 'start'] } };
+const spot = slug => (prov === 'ALL' && SPOT.ALL[slug]) || (prov !== 'ALL' && SPOT.X[slug]) || [11, 5, 'start'];
+map.insertAdjacentHTML('beforeend', Object.entries(MAP.dots).map(([k, d]) => `<path data-r="${k}" d="${d}"/>`).join('') + GUIDES.map(c => { const [x, y] = MAP.cities[c.slug]; return `<g class="lamp" data-c="${c.slug}" transform="translate(${x} ${y})"><circle class="halo"/><circle class="core"/><circle class="hit"/><text>${esc(c.label.split(',')[0])}</text></g>`; }).join(''));
+let view = null, zoomer = 0;
+function aim(v) { // v = centre x, centre y, width, height, fitted to the box
+  view = v; const b = map.parentNode, ratio = b.clientWidth / b.clientHeight || 1.4; let [x, y, w, h] = v; if (w / h < ratio) w = h * ratio; else h = w / ratio; map.setAttribute('viewBox', `${x - w / 2} ${y - h / 2} ${w} ${h}`);
+  const u = w / b.clientWidth, dot = Math.max(1.7, Math.min(3.6, 5 / u * .66)); $$('path', map).forEach(p => p.setAttribute('stroke-width', dot * u));
+  $$('.lamp', map).forEach(g => { const big = g.classList.contains('named') || prov !== 'ALL', [dx, dy, a] = spot(g.dataset.c); $('.halo', g).setAttribute('r', (big ? 25 : 13) * u); $('.core', g).setAttribute('r', (big ? 4.6 : 2.4) * u); $('.hit', g).setAttribute('r', 20 * u); const t = $('text', g); t.style.fontSize = 15 * u + 'px'; t.style.strokeWidth = 4.5 * u; t.setAttribute('x', dx * u); t.setAttribute('y', dy * u); t.setAttribute('text-anchor', a); });
+}
+function flyTo(v) { cancelAnimationFrame(zoomer); if (!view || calm.matches) return aim(v); const a = view, t0 = performance.now(); const step = n => { const t = Math.min(1, (n - t0) / 900), k = ease(t); aim(a.map((q, i) => i > 1 ? q * (v[i] / q) ** k : q + (v[i] - q) * ((1 - (v[2] / a[2]) ** k) / (1 - v[2] / a[2]) || k))); if (t < 1) zoomer = requestAnimationFrame(step); }; zoomer = requestAnimationFrame(step); }
+function drawMap(fly) {
+  const show = GUIDES.filter(g => prov === 'ALL' || g.prov === prov), names = NAMED[prov] || show.map(g => g.slug);
+  $$('path', map).forEach(p => { p.classList.toggle('on', p.dataset.r === prov); p.classList.toggle('far', p.dataset.r === 'N' || (prov !== 'ALL' && p.dataset.r !== prov)); });
+  $$('.lamp', map).forEach(g => { g.style.display = show.some(x => x.slug === g.dataset.c) ? '' : 'none'; g.classList.toggle('named', names.includes(g.dataset.c)); });
+  const v = VIEW[prov] || VIEW.ALL; fly ? flyTo(v) : aim(v);
+}
+const light = slug => $$('.lamp', map).forEach(g => g.classList.toggle('lit', g.dataset.c === slug));
+
+/* ---------- the list ---------- */
+const list = $('#list'), filter = $('#filter'), rows = {};
+list.innerHTML = GUIDES.map(g => { const at = 'city.html?city=' + encodeURIComponent(g.slug), name = g.label.replace(/, [A-Z]{2}$/, ''); return `<li class="town" data-c="${g.slug}"><a class="pic" href="${at}" tabindex="-1" aria-hidden="true"><canvas></canvas></a><h2><a href="${at}">${esc(name)}</a></h2><p>${esc(g.sights)}</p><p class="roads">${esc(g.roads)}</p><div class="do"><a class="btn calm" href="${at}">City guide<b class="hide">, ${esc(name)}</b></a><a class="btn" href="${esc('results.html?' + query([['destination', g.label], ['prov', g.prov]]))}">See rooms<b class="hide"> in ${esc(name)}</b></a></div></li>`; }).join('');
+$$('.town', list).forEach(li => { rows[li.dataset.c] = li; });
+const paintRow = li => { const g = GUIDES.find(x => x.slug === li.dataset.c); picture($('canvas', li), g.slug, g.prov); };
+const look = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { look.unobserve(e.target); paintRow(e.target); } }), { rootMargin: '400px' }); Object.values(rows).forEach(li => look.observe(li));
+function draw(fly) {
+  const words = plain(filter.value).split(/\s+/).filter(Boolean); let n = 0;
+  GUIDES.forEach(g => { const all = plain([g.label, g.roads, g.sights, REGIONS[g.prov]].join(' ')), on = (prov === 'ALL' || g.prov === prov) && words.every(w => all.includes(w)); rows[g.slug].hidden = !on; if (on) n++; });
+  $('#provinces').innerHTML = Object.entries(REGIONS).map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${k === prov}">${t}</button>`).join('') + '<button type="button" data-us>U.S. soon</button>';
+  $('#count').textContent = `${n} city ${n === 1 ? 'guide' : 'guides'}${prov === 'ALL' ? ' across Canada' : ' in ' + ({ PR: 'the Prairies', AT: 'Atlantic Canada' }[prov] || REGIONS[prov])}`; $('#none').hidden = n > 0; $('#none-text').textContent = `No guide matches “${filter.value.trim()}”${prov === 'ALL' ? '' : ' in ' + REGIONS[prov]}`; $('#filter-clear').hidden = !filter.value; $$('select.region').forEach(s => { s.value = prov; }); drawMap(fly);
+}
+function setProvince(p) { prov = p; store.set('hotbeds_region_choice', p); store.set('hotbeds_region', p); travel(CAM[p]); draw(true); }
+$$('select.region').forEach(s => { s.innerHTML = Object.entries(REGIONS).map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); s.addEventListener('change', () => setProvince(s.value)); });
+$('#provinces').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('us' in b.dataset) { $('#us').scrollIntoView(); return $('#us-email').focus({ preventScroll: true }); } setProvince(b.dataset.p); const n = $(`[data-p="${prov}"]`); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+filter.addEventListener('input', () => draw()); $('#sift').addEventListener('submit', e => { e.preventDefault(); $('#guides').scrollIntoView(); }); $('#filter-clear').addEventListener('click', () => { filter.value = ''; draw(); filter.focus(); });
+$('#none-clear').addEventListener('click', () => { filter.value = ''; prov === 'ALL' ? draw() : setProvince('ALL'); $('h2 a', list).focus({ preventScroll: true }); });
+['pointerover', 'focusin'].forEach(t => list.addEventListener(t, e => { const li = e.target.closest('.town'); if (li) light(li.dataset.c); })); list.addEventListener('pointerleave', () => light(''));
+map.addEventListener('click', e => { const g = e.target.closest('.lamp'); if (g) location.href = 'city.html?city=' + encodeURIComponent(g.dataset.c); });
+
+/* ---------- the United States list ---------- */
+$('#waitlist').addEventListener('submit', async e => {
+  e.preventDefault(); const box = $('#us-email'), email = box.value.trim(), go = $('#waitlist .btn'), word = $('#us-word'); word.textContent = !email ? 'Add your email address first.' : box.checkValidity() ? '' : 'That email address does not look right. Please check it.'; if (word.textContent) return box.focus();
+  go.disabled = true; let ok = false; try {
+// Supabase (Hotbeds project). This is the publishable key, safe in a page: the database only lets it add a row.
+const db = window.supabase ? window.supabase.createClient('https://bickbvwnkuvmnqgopfve.supabase.co', 'sb_publishable_QVEXdZjEih8_39RGK7jVSw_jlhLWQOT') : null;
+    if (db) { const { error } = await db.from('waitlist').insert([{ email, list: 'cities-us', created_at: new Date().toISOString() }]); ok = !error; } } catch {}
+  if (ok) { go.textContent = 'You are on the list'; go.classList.add('done'); word.textContent = 'We will email you when U.S. bookings open.'; } else { go.disabled = false; word.textContent = 'We could not add your email right now. Please try again.'; }
+});
+draw(); const resized = () => { aim(view); Object.values(rows).forEach(li => look.observe(li)); };
+
+/* ---------- menu, member badge, start ---------- */
+const menu = $('#menu'); $('#menu-open').addEventListener('click', () => { menu.showModal(); Scene.hero($('canvas', menu), Math.round(cam), { ground: 146, zoom: .44 }); }); menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('[data-close], nav a')) menu.close(); });
+if (store.get('hotbeds_club_member') === 'true' || store.get('guild_member_active') === 'true') { const name = store.get('hotbeds_club_name') || store.get('guild_member_name') || 'Member', pts = (store.get('hotbeds_points_balance') || '1,000') + ' pts'; $('#user-avatar-badge').textContent = name.charAt(0).toUpperCase(); $('#signin span').textContent = pts; $('#signin').setAttribute('aria-label', pts + ', my booking and points'); }
+const bar = $('.bar'), solid = () => bar.classList.toggle('solid', scrollY > 20); addEventListener('scroll', solid, { passive: true }); solid(); $('#year').textContent = Math.max(2026, new Date().getFullYear());
+const shore = () => { const c = $('#shore'); Scene.hero(c, 6, { ground: c.clientHeight * .74, zoom: c.clientHeight / 340 }); };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { shore(); o.disconnect(); } }, { rootMargin: '400px' }).observe($('#shore'));
+let wide = innerWidth, wait = 0; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(wait); wait = setTimeout(() => { paint(); shore(); if (typeof resized === 'function') resized(); }, 120); });
+document.fonts?.ready.then(() => { if (!flight) paint(); }); paint();
+
+if (location.hash === '#us') $('#us').scrollIntoView();
+}
+</script>
+</body>
+</html>

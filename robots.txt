@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /manage-booking.html
+
+Sitemap: https://hotbeds.ca/sitemap.xml

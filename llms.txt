@@ -1,0 +1,31 @@
+# HotBeds.ca
+
+> HotBeds.ca is a Canadian public-market online travel agency (OTA) focused on transparent Canadian hotel deals and upfront all-in CAD pricing. HotBeds.ca - Coming spring 2027.
+
+## Core Pages
+- [Home](https://hotbeds.ca/): Canadian hotel deals and pre-launch access.
+- [Canadian Cities Hotel Guide](https://hotbeds.ca/cities.html): Directory of 19 Canadian city hotel guides.
+- [Hotel Rewards Points Canada](https://hotbeds.ca/club.html): Public-market Canadian hotel rewards points overview.
+- [Hotel Partner Program Canada](https://hotbeds.ca/partners.html): Public-market hotel partner program for Canadian properties.
+- [Legal, Terms & Privacy](https://hotbeds.ca/legal.html): Terms of service, privacy policy, and legal notices.
+
+## Canadian City Hotel Guides
+- [Banff Hotel Deals](https://hotbeds.ca/city.html?city=Banff)
+- [Burlington Hotel Deals](https://hotbeds.ca/city.html?city=Burlington)
+- [Calgary Hotel Deals](https://hotbeds.ca/city.html?city=Calgary)
+- [Edmonton Hotel Deals](https://hotbeds.ca/city.html?city=Edmonton)
+- [Halifax Hotel Deals](https://hotbeds.ca/city.html?city=Halifax)
+- [Hamilton Hotel Deals](https://hotbeds.ca/city.html?city=Hamilton)
+- [Kelowna Hotel Deals](https://hotbeds.ca/city.html?city=Kelowna)
+- [Mississauga Hotel Deals](https://hotbeds.ca/city.html?city=Mississauga)
+- [Montreal Hotel Deals](https://hotbeds.ca/city.html?city=Montreal)
+- [Niagara Falls Hotel Deals](https://hotbeds.ca/city.html?city=Niagara-Falls)
+- [Oakville Hotel Deals](https://hotbeds.ca/city.html?city=Oakville)
+- [Ottawa Hotel Deals](https://hotbeds.ca/city.html?city=Ottawa)
+- [Quebec City Hotel Deals](https://hotbeds.ca/city.html?city=Quebec-City)
+- [Saskatoon Hotel Deals](https://hotbeds.ca/city.html?city=Saskatoon)
+- [Toronto Hotel Deals](https://hotbeds.ca/city.html?city=Toronto)
+- [Vancouver Hotel Deals](https://hotbeds.ca/city.html?city=Vancouver)
+- [Victoria Hotel Deals](https://hotbeds.ca/city.html?city=Victoria)
+- [Whistler Hotel Deals](https://hotbeds.ca/city.html?city=Whistler)
+- [Winnipeg Hotel Deals](https://hotbeds.ca/city.html?city=Winnipeg)
